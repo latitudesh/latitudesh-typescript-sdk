@@ -12,44 +12,17 @@ import {
   FilesystemData$Outbound,
   FilesystemData$outboundSchema,
 } from "./filesystemdata.js";
-
-export type FilesystemsMeta = {};
+import {
+  PaginationMeta,
+  PaginationMeta$inboundSchema,
+  PaginationMeta$Outbound,
+  PaginationMeta$outboundSchema,
+} from "./paginationmeta.js";
 
 export type Filesystems = {
   data?: Array<FilesystemData> | undefined;
-  meta?: FilesystemsMeta | undefined;
+  meta?: PaginationMeta | undefined;
 };
-
-/** @internal */
-export const FilesystemsMeta$inboundSchema: z.ZodType<
-  FilesystemsMeta,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-/** @internal */
-export type FilesystemsMeta$Outbound = {};
-
-/** @internal */
-export const FilesystemsMeta$outboundSchema: z.ZodType<
-  FilesystemsMeta$Outbound,
-  z.ZodTypeDef,
-  FilesystemsMeta
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
-
-export function filesystemsMetaToJSON(
-  filesystemsMeta: FilesystemsMeta,
-): string {
-  return JSON.stringify(FilesystemsMeta$outboundSchema.parse(filesystemsMeta));
-}
-export function filesystemsMetaFromJSON(
-  jsonString: string,
-): SafeParseResult<FilesystemsMeta, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => FilesystemsMeta$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'FilesystemsMeta' from JSON`,
-  );
-}
 
 /** @internal */
 export const Filesystems$inboundSchema: z.ZodType<
@@ -59,13 +32,13 @@ export const Filesystems$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: z.array(FilesystemData$inboundSchema).optional(),
-    meta: z.lazy(() => FilesystemsMeta$inboundSchema).optional(),
+    meta: PaginationMeta$inboundSchema.optional(),
   })
 );
 /** @internal */
 export type Filesystems$Outbound = {
   data?: Array<FilesystemData$Outbound> | undefined;
-  meta?: FilesystemsMeta$Outbound | undefined;
+  meta?: PaginationMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -76,7 +49,7 @@ export const Filesystems$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: z.array(FilesystemData$outboundSchema).optional(),
-    meta: z.lazy(() => FilesystemsMeta$outboundSchema).optional(),
+    meta: PaginationMeta$outboundSchema.optional(),
   })
 );
 

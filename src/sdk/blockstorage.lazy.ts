@@ -6,6 +6,7 @@ import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 let blockStorageListVolumes$module:
   | Promise<typeof import("../funcs/blockStorageListVolumes.js")>
@@ -163,8 +164,8 @@ export class BlockStorage extends ClientSDK {
   async listVolumes(
     request?: operations.ListVolumesRequest | undefined,
     options?: RequestOptions,
-  ): Promise<operations.ListVolumesResponse> {
-    return unwrapAsync(blockStorageListVolumes(
+  ): Promise<PageIterator<operations.ListVolumesResponse, { page: number }>> {
+    return unwrapResultIterator(blockStorageListVolumes(
       this,
       request,
       options,

@@ -36,11 +36,14 @@ export type PatchCurrentTeamRequest = {
   requestBody: PatchCurrentTeamRequestBody2;
 };
 
+export type PatchCurrentTeamMeta = {};
+
 /**
  * Success
  */
 export type PatchCurrentTeamResponse = {
   data?: models.Team | undefined;
+  meta?: PatchCurrentTeamMeta | undefined;
 };
 
 /** @internal */
@@ -264,6 +267,39 @@ export function patchCurrentTeamRequestFromJSON(
 }
 
 /** @internal */
+export const PatchCurrentTeamMeta$inboundSchema: z.ZodType<
+  PatchCurrentTeamMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PatchCurrentTeamMeta$Outbound = {};
+
+/** @internal */
+export const PatchCurrentTeamMeta$outboundSchema: z.ZodType<
+  PatchCurrentTeamMeta$Outbound,
+  z.ZodTypeDef,
+  PatchCurrentTeamMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function patchCurrentTeamMetaToJSON(
+  patchCurrentTeamMeta: PatchCurrentTeamMeta,
+): string {
+  return JSON.stringify(
+    PatchCurrentTeamMeta$outboundSchema.parse(patchCurrentTeamMeta),
+  );
+}
+export function patchCurrentTeamMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<PatchCurrentTeamMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PatchCurrentTeamMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PatchCurrentTeamMeta' from JSON`,
+  );
+}
+
+/** @internal */
 export const PatchCurrentTeamResponse$inboundSchema: z.ZodType<
   PatchCurrentTeamResponse,
   z.ZodTypeDef,
@@ -271,11 +307,13 @@ export const PatchCurrentTeamResponse$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.Team$inboundSchema.optional(),
+    meta: z.lazy(() => PatchCurrentTeamMeta$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type PatchCurrentTeamResponse$Outbound = {
   data?: models.Team$Outbound | undefined;
+  meta?: PatchCurrentTeamMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -286,6 +324,7 @@ export const PatchCurrentTeamResponse$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.Team$outboundSchema.optional(),
+    meta: z.lazy(() => PatchCurrentTeamMeta$outboundSchema).optional(),
   })
 );
 

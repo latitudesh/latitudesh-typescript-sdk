@@ -943,13 +943,14 @@ run();
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.ErrorObject            | 404                           | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## createElasticIpBgpSession
 
 Announce an elastic IP from a server over BGP
 
-### Example Usage
+### Example Usage: Accepted
 
 <!-- UsageSnippet language="typescript" operationID="create-elastic-ip-bgp-session" method="post" path="/elastic_ips/{elastic_ip_id}/bgp_sessions" example="Accepted" -->
 ```typescript
@@ -1014,6 +1015,65 @@ async function run() {
 
 run();
 ```
+### Example Usage: Unprocessable Entity
+
+<!-- UsageSnippet language="typescript" operationID="create-elastic-ip-bgp-session" method="post" path="/elastic_ips/{elastic_ip_id}/bgp_sessions" example="Unprocessable Entity" -->
+```typescript
+import { Latitudesh } from "latitudesh-typescript-sdk";
+
+const latitudesh = new Latitudesh({
+  bearer: process.env["LATITUDESH_BEARER"] ?? "",
+});
+
+async function run() {
+  const result = await latitudesh.elasticIps.createElasticIpBgpSession({
+    elasticIpId: "<id>",
+    createBgpSession: {
+      data: {
+        type: "bgp_sessions",
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { LatitudeshCore } from "latitudesh-typescript-sdk/core.js";
+import { elasticIpsCreateElasticIpBgpSession } from "latitudesh-typescript-sdk/funcs/elasticIpsCreateElasticIpBgpSession.js";
+
+// Use `LatitudeshCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const latitudesh = new LatitudeshCore({
+  bearer: process.env["LATITUDESH_BEARER"] ?? "",
+});
+
+async function run() {
+  const res = await elasticIpsCreateElasticIpBgpSession(latitudesh, {
+    elasticIpId: "<id>",
+    createBgpSession: {
+      data: {
+        type: "bgp_sessions",
+      },
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("elasticIpsCreateElasticIpBgpSession failed:", res.error);
+  }
+}
+
+run();
+```
 
 ### Parameters
 
@@ -1032,6 +1092,7 @@ run();
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.ErrorObject            | 403, 404, 422                 | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## getElasticIpBgpSession
@@ -1107,6 +1168,7 @@ run();
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.ErrorObject            | 404                           | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## deleteElasticIpBgpSession
@@ -1182,4 +1244,5 @@ run();
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.ErrorObject            | 403, 404                      | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |

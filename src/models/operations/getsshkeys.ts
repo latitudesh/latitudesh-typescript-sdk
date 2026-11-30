@@ -7,6 +7,7 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import * as models from "../index.js";
 
 export type GetSshKeysRequest = {
   /**
@@ -26,13 +27,17 @@ export type GetSshKeysRequest = {
    */
   statsTotal?: string | undefined;
   /**
-   * Page number for pagination
+   * Page number to return (starts at 1)
    */
   pageNumber?: number | undefined;
   /**
-   * Number of items per page
+   * Number of items to return per page
    */
   pageSize?: number | undefined;
+};
+
+export type GetSshKeysResponse = {
+  result: models.SshKeys;
 };
 
 /** @internal */
@@ -46,8 +51,8 @@ export const GetSshKeysRequest$inboundSchema: z.ZodType<
     "filter[scope]": z.string().optional(),
     "filter[tags]": z.string().optional(),
     "stats[total]": z.string().optional(),
-    "page[number]": z.number().int().optional(),
-    "page[size]": z.number().int().optional(),
+    "page[number]": z.number().int().default(1),
+    "page[size]": z.number().int().default(20),
   }).transform((v) => {
     return remap$(v, {
       "filter[project]": "filterProject",
@@ -65,8 +70,8 @@ export type GetSshKeysRequest$Outbound = {
   "filter[scope]"?: string | undefined;
   "filter[tags]"?: string | undefined;
   "stats[total]"?: string | undefined;
-  "page[number]"?: number | undefined;
-  "page[size]"?: number | undefined;
+  "page[number]": number;
+  "page[size]": number;
 };
 
 /** @internal */
@@ -80,8 +85,8 @@ export const GetSshKeysRequest$outboundSchema: z.ZodType<
     filterScope: z.string().optional(),
     filterTags: z.string().optional(),
     statsTotal: z.string().optional(),
-    pageNumber: z.number().int().optional(),
-    pageSize: z.number().int().optional(),
+    pageNumber: z.number().int().default(1),
+    pageSize: z.number().int().default(20),
   }).transform((v) => {
     return remap$(v, {
       filterProject: "filter[project]",
@@ -108,5 +113,56 @@ export function getSshKeysRequestFromJSON(
     jsonString,
     (x) => GetSshKeysRequest$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'GetSshKeysRequest' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetSshKeysResponse$inboundSchema: z.ZodType<
+  GetSshKeysResponse,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Result: models.SshKeys$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Result": "result",
+    });
+  })
+);
+/** @internal */
+export type GetSshKeysResponse$Outbound = {
+  Result: models.SshKeys$Outbound;
+};
+
+/** @internal */
+export const GetSshKeysResponse$outboundSchema: z.ZodType<
+  GetSshKeysResponse$Outbound,
+  z.ZodTypeDef,
+  GetSshKeysResponse
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    result: models.SshKeys$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      result: "Result",
+    });
+  })
+);
+
+export function getSshKeysResponseToJSON(
+  getSshKeysResponse: GetSshKeysResponse,
+): string {
+  return JSON.stringify(
+    GetSshKeysResponse$outboundSchema.parse(getSshKeysResponse),
+  );
+}
+export function getSshKeysResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<GetSshKeysResponse, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetSshKeysResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetSshKeysResponse' from JSON`,
   );
 }

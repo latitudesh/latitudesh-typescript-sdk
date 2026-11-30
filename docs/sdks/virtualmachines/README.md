@@ -14,6 +14,8 @@
 * [listVirtualMachineNetworkAttachments](#listvirtualmachinenetworkattachments) - List VM network attachments
 * [createVirtualMachineNetworkAttachment](#createvirtualmachinenetworkattachment) - Attach a network to a VM
 * [destroyVirtualMachineNetworkAttachment](#destroyvirtualmachinenetworkattachment) - Detach a network from a VM
+* [lockVirtualMachine](#lockvirtualmachine) - Lock virtual machine
+* [unlockVirtualMachine](#unlockvirtualmachine) - Unlock virtual machine
 
 ## create
 
@@ -464,7 +466,8 @@ run();
 
 ## updateVirtualMachine
 
-Updates a Virtual Machine's display name (hostname).
+Updates a Virtual Machine: its display name (hostname), tags or billing cycle (200), or, sent on its
+own, its `plan` for a vertical upgrade (202).
 
 
 ### Example Usage
@@ -1032,6 +1035,152 @@ run();
 ### Response
 
 **Promise\<[operations.DestroyVirtualMachineNetworkAttachmentResponse](../../models/operations/destroyvirtualmachinenetworkattachmentresponse.md)\>**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
+
+## lockVirtualMachine
+
+Locks the virtual machine. A locked virtual machine cannot be deleted or modified and no actions can be performed on it.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="lock-virtual-machine" method="post" path="/virtual_machines/{virtual_machine_id}/lock" example="Success" -->
+```typescript
+import { Latitudesh } from "latitudesh-typescript-sdk";
+
+const latitudesh = new Latitudesh({
+  bearer: process.env["LATITUDESH_BEARER"] ?? "",
+});
+
+async function run() {
+  const result = await latitudesh.virtualMachines.lockVirtualMachine({
+    virtualMachineId: "vm_GMy1DbW0ON50m",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { LatitudeshCore } from "latitudesh-typescript-sdk/core.js";
+import { virtualMachinesLockVirtualMachine } from "latitudesh-typescript-sdk/funcs/virtualMachinesLockVirtualMachine.js";
+
+// Use `LatitudeshCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const latitudesh = new LatitudeshCore({
+  bearer: process.env["LATITUDESH_BEARER"] ?? "",
+});
+
+async function run() {
+  const res = await virtualMachinesLockVirtualMachine(latitudesh, {
+    virtualMachineId: "vm_GMy1DbW0ON50m",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("virtualMachinesLockVirtualMachine failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.LockVirtualMachineRequest](../../models/operations/lockvirtualmachinerequest.md)                                                                                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.VirtualMachine](../../models/virtualmachine.md)\>**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
+
+## unlockVirtualMachine
+
+Unlocks the virtual machine. A locked virtual machine cannot be deleted or modified and no actions can be performed on it.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="unlock-virtual-machine" method="post" path="/virtual_machines/{virtual_machine_id}/unlock" example="Success" -->
+```typescript
+import { Latitudesh } from "latitudesh-typescript-sdk";
+
+const latitudesh = new Latitudesh({
+  bearer: process.env["LATITUDESH_BEARER"] ?? "",
+});
+
+async function run() {
+  const result = await latitudesh.virtualMachines.unlockVirtualMachine({
+    virtualMachineId: "vm_0MoLqJZ0q57pY",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { LatitudeshCore } from "latitudesh-typescript-sdk/core.js";
+import { virtualMachinesUnlockVirtualMachine } from "latitudesh-typescript-sdk/funcs/virtualMachinesUnlockVirtualMachine.js";
+
+// Use `LatitudeshCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const latitudesh = new LatitudeshCore({
+  bearer: process.env["LATITUDESH_BEARER"] ?? "",
+});
+
+async function run() {
+  const res = await virtualMachinesUnlockVirtualMachine(latitudesh, {
+    virtualMachineId: "vm_0MoLqJZ0q57pY",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("virtualMachinesUnlockVirtualMachine failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.UnlockVirtualMachineRequest](../../models/operations/unlockvirtualmachinerequest.md)                                                                               | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[models.VirtualMachine](../../models/virtualmachine.md)\>**
 
 ### Errors
 

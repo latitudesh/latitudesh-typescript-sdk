@@ -17,7 +17,7 @@ export type UpdateFilesystemType2 = ClosedEnum<typeof UpdateFilesystemType2>;
 
 export type UpdateFilesystemAttributes2 = {
   /**
-   * Size in GB (not required, default is 1500)
+   * New size in GB. Filesystems can only grow.
    */
   sizeInGb: number;
 };

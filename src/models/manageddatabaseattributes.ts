@@ -74,6 +74,9 @@ export type ManagedDatabaseAttributesCredentials = {
   password?: string | null | undefined;
 };
 
+/**
+ * Omitted on list.
+ */
 export type ManagedDatabaseAttributesRecovery = {
   enabled?: boolean | null | undefined;
 };
@@ -85,6 +88,9 @@ export type Supabase = {
 export type ManagedDatabaseAttributesAttributes = {
   name?: string | undefined;
   engine?: string | undefined;
+  /**
+   * On show, derived from database health: `running` (all instances ready), `degraded` (some instances ready), `restoring` (restore from backup in progress), `provisioning`, `error` (no instance ready), `deleting`, `not_found` or `unknown`. On list, derived from the inventory status: `running`, `provisioning`, `stopped` or `error`. Treat as an open string; new values may be added.
+   */
   status?: string | undefined;
   namespace?: string | null | undefined;
   createdAt?: string | null | undefined;
@@ -100,17 +106,20 @@ export type ManagedDatabaseAttributesAttributes = {
   playUrl?: string | null | undefined;
   credentials?: ManagedDatabaseAttributesCredentials | null | undefined;
   /**
-   * Custom PostgreSQL parameters
+   * Custom PostgreSQL parameters. Omitted on list.
    */
   parameters?: { [k: string]: string } | undefined;
   /**
-   * PgBouncer pooler configuration
+   * PgBouncer pooler configuration. Omitted on list.
    */
   pooler?: { [k: string]: any } | undefined;
   /**
-   * Scheduled backup configuration
+   * Scheduled backup configuration. On list, only `enabled` is returned.
    */
   backup?: { [k: string]: any } | undefined;
+  /**
+   * Omitted on list.
+   */
   recovery?: ManagedDatabaseAttributesRecovery | undefined;
   supabase?: Supabase | undefined;
 };

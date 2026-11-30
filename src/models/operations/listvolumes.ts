@@ -14,13 +14,34 @@ export type ListVolumesRequest = {
    * The project ID or Slug to filter by
    */
   filterProject?: string | undefined;
+  /**
+   * The name to filter by (case-insensitive exact match)
+   */
+  filterName?: string | undefined;
+  /**
+   * Number of items to return per page
+   */
+  pageSize?: number | undefined;
+  /**
+   * Page number to return (starts at 1)
+   */
+  pageNumber?: number | undefined;
+  /**
+   * Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`.
+   */
+  statsTotal?: string | undefined;
 };
 
 /**
  * Success
  */
-export type ListVolumesResponse = {
+export type ListVolumesResponseBody = {
   data?: Array<models.VolumeData> | undefined;
+  meta?: models.PaginationMeta | undefined;
+};
+
+export type ListVolumesResponse = {
+  result: ListVolumesResponseBody;
 };
 
 /** @internal */
@@ -31,15 +52,27 @@ export const ListVolumesRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "filter[project]": z.string().optional(),
+    "filter[name]": z.string().optional(),
+    "page[size]": z.number().int().default(50),
+    "page[number]": z.number().int().default(1),
+    "stats[total]": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "filter[project]": "filterProject",
+      "filter[name]": "filterName",
+      "page[size]": "pageSize",
+      "page[number]": "pageNumber",
+      "stats[total]": "statsTotal",
     });
   })
 );
 /** @internal */
 export type ListVolumesRequest$Outbound = {
   "filter[project]"?: string | undefined;
+  "filter[name]"?: string | undefined;
+  "page[size]": number;
+  "page[number]": number;
+  "stats[total]"?: string | undefined;
 };
 
 /** @internal */
@@ -50,9 +83,17 @@ export const ListVolumesRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     filterProject: z.string().optional(),
+    filterName: z.string().optional(),
+    pageSize: z.number().int().default(50),
+    pageNumber: z.number().int().default(1),
+    statsTotal: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       filterProject: "filter[project]",
+      filterName: "filter[name]",
+      pageSize: "page[size]",
+      pageNumber: "page[number]",
+      statsTotal: "stats[total]",
     });
   })
 );
@@ -75,18 +116,68 @@ export function listVolumesRequestFromJSON(
 }
 
 /** @internal */
+export const ListVolumesResponseBody$inboundSchema: z.ZodType<
+  ListVolumesResponseBody,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.array(models.VolumeData$inboundSchema).optional(),
+    meta: models.PaginationMeta$inboundSchema.optional(),
+  })
+);
+/** @internal */
+export type ListVolumesResponseBody$Outbound = {
+  data?: Array<models.VolumeData$Outbound> | undefined;
+  meta?: models.PaginationMeta$Outbound | undefined;
+};
+
+/** @internal */
+export const ListVolumesResponseBody$outboundSchema: z.ZodType<
+  ListVolumesResponseBody$Outbound,
+  z.ZodTypeDef,
+  ListVolumesResponseBody
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    data: z.array(models.VolumeData$outboundSchema).optional(),
+    meta: models.PaginationMeta$outboundSchema.optional(),
+  })
+);
+
+export function listVolumesResponseBodyToJSON(
+  listVolumesResponseBody: ListVolumesResponseBody,
+): string {
+  return JSON.stringify(
+    ListVolumesResponseBody$outboundSchema.parse(listVolumesResponseBody),
+  );
+}
+export function listVolumesResponseBodyFromJSON(
+  jsonString: string,
+): SafeParseResult<ListVolumesResponseBody, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ListVolumesResponseBody$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListVolumesResponseBody' from JSON`,
+  );
+}
+
+/** @internal */
 export const ListVolumesResponse$inboundSchema: z.ZodType<
   ListVolumesResponse,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    data: z.array(models.VolumeData$inboundSchema).optional(),
+    Result: z.lazy(() => ListVolumesResponseBody$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "Result": "result",
+    });
   })
 );
 /** @internal */
 export type ListVolumesResponse$Outbound = {
-  data?: Array<models.VolumeData$Outbound> | undefined;
+  Result: ListVolumesResponseBody$Outbound;
 };
 
 /** @internal */
@@ -96,7 +187,11 @@ export const ListVolumesResponse$outboundSchema: z.ZodType<
   ListVolumesResponse
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    data: z.array(models.VolumeData$outboundSchema).optional(),
+    result: z.lazy(() => ListVolumesResponseBody$outboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      result: "Result",
+    });
   })
 );
 

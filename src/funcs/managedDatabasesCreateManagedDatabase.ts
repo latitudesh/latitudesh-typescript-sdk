@@ -18,6 +18,7 @@ import {
   RequestTimeoutError,
   UnexpectedClientError,
 } from "../models/errors/httpclienterrors.js";
+import * as errors from "../models/errors/index.js";
 import { LatitudeshError } from "../models/errors/latitudesherror.js";
 import { ResponseValidationError } from "../models/errors/responsevalidationerror.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
@@ -27,6 +28,11 @@ import { Result } from "../types/fp.js";
 
 /**
  * Create a managed database
+ *
+ * @remarks
+ * Managed Databases is in maintenance mode: new databases can no longer be created. This endpoint only accepts restores, which require `recovery.sourceDatabaseName` pointing to an existing database in the project.
+ *
+ * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
  */
 export function managedDatabasesCreateManagedDatabase(
   client: LatitudeshCore,
@@ -35,6 +41,7 @@ export function managedDatabasesCreateManagedDatabase(
 ): APIPromise<
   Result<
     models.ManagedDatabase,
+    | errors.ErrorObject
     | LatitudeshError
     | ResponseValidationError
     | ConnectionError
@@ -60,6 +67,7 @@ async function $do(
   [
     Result<
       models.ManagedDatabase,
+      | errors.ErrorObject
       | LatitudeshError
       | ResponseValidationError
       | ConnectionError
@@ -136,8 +144,13 @@ async function $do(
   }
   const response = doResult.value;
 
+  const responseFields = {
+    HttpMeta: { Response: response, Request: req },
+  };
+
   const [result] = await M.match<
     models.ManagedDatabase,
+    | errors.ErrorObject
     | LatitudeshError
     | ResponseValidationError
     | ConnectionError
@@ -150,9 +163,12 @@ async function $do(
     M.json(201, models.ManagedDatabase$inboundSchema, {
       ctype: "application/vnd.api+json",
     }),
+    M.jsonErr(403, errors.ErrorObject$inboundSchema, {
+      ctype: "application/vnd.api+json",
+    }),
     M.fail("4XX"),
     M.fail("5XX"),
-  )(response, req);
+  )(response, req, { extraFields: responseFields });
   if (!result.ok) {
     return [result, { status: "complete", request: req, response }];
   }

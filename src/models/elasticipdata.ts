@@ -59,7 +59,7 @@ export type ElasticIpDataStatus = ClosedEnum<typeof ElasticIpDataStatus>;
 export type ElasticIpDataServer = {
   id?: string | undefined;
   hostname?: string | undefined;
-  primaryIpv4?: string | undefined;
+  primaryIpv4?: string | null | undefined;
   operatingSystem?: string | null | undefined;
 };
 
@@ -140,7 +140,7 @@ export type ElasticIpDataAttributes = {
   /**
    * The project this Elastic IP belongs to
    */
-  project?: ElasticIpDataProject | undefined;
+  project?: ElasticIpDataProject | null | undefined;
   /**
    * The region where this Elastic IP is located
    */
@@ -201,7 +201,7 @@ export const ElasticIpDataServer$inboundSchema: z.ZodType<
   z.object({
     id: z.string().optional(),
     hostname: z.string().optional(),
-    primary_ipv4: z.string().optional(),
+    primary_ipv4: z.nullable(z.string()).optional(),
     operating_system: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -214,7 +214,7 @@ export const ElasticIpDataServer$inboundSchema: z.ZodType<
 export type ElasticIpDataServer$Outbound = {
   id?: string | undefined;
   hostname?: string | undefined;
-  primary_ipv4?: string | undefined;
+  primary_ipv4?: string | null | undefined;
   operating_system?: string | null | undefined;
 };
 
@@ -227,7 +227,7 @@ export const ElasticIpDataServer$outboundSchema: z.ZodType<
   z.object({
     id: z.string().optional(),
     hostname: z.string().optional(),
-    primaryIpv4: z.string().optional(),
+    primaryIpv4: z.nullable(z.string()).optional(),
     operatingSystem: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -418,7 +418,8 @@ export const ElasticIpDataAttributes$inboundSchema: z.ZodType<
     ).optional(),
     server: z.nullable(z.lazy(() => ElasticIpDataServer$inboundSchema))
       .optional(),
-    project: z.lazy(() => ElasticIpDataProject$inboundSchema).optional(),
+    project: z.nullable(z.lazy(() => ElasticIpDataProject$inboundSchema))
+      .optional(),
     region: z.nullable(z.lazy(() => ElasticIpDataRegion$inboundSchema))
       .optional(),
   }).transform((v) => {
@@ -437,7 +438,7 @@ export type ElasticIpDataAttributes$Outbound = {
   status?: string | undefined;
   created_at?: string | undefined;
   server?: ElasticIpDataServer$Outbound | null | undefined;
-  project?: ElasticIpDataProject$Outbound | undefined;
+  project?: ElasticIpDataProject$Outbound | null | undefined;
   region?: ElasticIpDataRegion$Outbound | null | undefined;
 };
 
@@ -456,7 +457,8 @@ export const ElasticIpDataAttributes$outboundSchema: z.ZodType<
     createdAt: z.date().transform(v => v.toISOString()).optional(),
     server: z.nullable(z.lazy(() => ElasticIpDataServer$outboundSchema))
       .optional(),
-    project: z.lazy(() => ElasticIpDataProject$outboundSchema).optional(),
+    project: z.nullable(z.lazy(() => ElasticIpDataProject$outboundSchema))
+      .optional(),
     region: z.nullable(z.lazy(() => ElasticIpDataRegion$outboundSchema))
       .optional(),
   }).transform((v) => {

@@ -74,18 +74,16 @@ export type UpdateServerDeployConfigRaidLevel2 = ClosedEnum<
   typeof UpdateServerDeployConfigRaidLevel2
 >;
 
-export const UpdateServerDeployConfigFilesystem2 = {
+export const Filesystem2 = {
   Ext4: "ext4",
 } as const;
-export type UpdateServerDeployConfigFilesystem2 = ClosedEnum<
-  typeof UpdateServerDeployConfigFilesystem2
->;
+export type Filesystem2 = ClosedEnum<typeof Filesystem2>;
 
 export type UpdateServerDeployConfigDiskLayout2 = {
   count: number;
   role: UpdateServerDeployConfigRole2;
   raidLevel?: UpdateServerDeployConfigRaidLevel2 | null | undefined;
-  filesystem?: UpdateServerDeployConfigFilesystem2 | null | undefined;
+  filesystem?: Filesystem2 | null | undefined;
   mountPoint?: string | null | undefined;
 };
 
@@ -198,15 +196,11 @@ export const UpdateServerDeployConfigRaidLevel2$outboundSchema: z.ZodNativeEnum<
 > = UpdateServerDeployConfigRaidLevel2$inboundSchema;
 
 /** @internal */
-export const UpdateServerDeployConfigFilesystem2$inboundSchema: z.ZodNativeEnum<
-  typeof UpdateServerDeployConfigFilesystem2
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(UpdateServerDeployConfigFilesystem2)
-);
+export const Filesystem2$inboundSchema: z.ZodNativeEnum<typeof Filesystem2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Filesystem2));
 /** @internal */
-export const UpdateServerDeployConfigFilesystem2$outboundSchema:
-  z.ZodNativeEnum<typeof UpdateServerDeployConfigFilesystem2> =
-    UpdateServerDeployConfigFilesystem2$inboundSchema;
+export const Filesystem2$outboundSchema: z.ZodNativeEnum<typeof Filesystem2> =
+  Filesystem2$inboundSchema;
 
 /** @internal */
 export const UpdateServerDeployConfigDiskLayout2$inboundSchema: z.ZodType<
@@ -219,8 +213,7 @@ export const UpdateServerDeployConfigDiskLayout2$inboundSchema: z.ZodType<
     role: UpdateServerDeployConfigRole2$inboundSchema,
     raid_level: z.nullable(UpdateServerDeployConfigRaidLevel2$inboundSchema)
       .optional(),
-    filesystem: z.nullable(UpdateServerDeployConfigFilesystem2$inboundSchema)
-      .optional(),
+    filesystem: z.nullable(Filesystem2$inboundSchema).optional(),
     mount_point: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -249,8 +242,7 @@ export const UpdateServerDeployConfigDiskLayout2$outboundSchema: z.ZodType<
     role: UpdateServerDeployConfigRole2$outboundSchema,
     raidLevel: z.nullable(UpdateServerDeployConfigRaidLevel2$outboundSchema)
       .optional(),
-    filesystem: z.nullable(UpdateServerDeployConfigFilesystem2$outboundSchema)
-      .optional(),
+    filesystem: z.nullable(Filesystem2$outboundSchema).optional(),
     mountPoint: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {

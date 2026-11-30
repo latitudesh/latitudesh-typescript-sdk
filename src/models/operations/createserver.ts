@@ -138,19 +138,11 @@ export const CreateServerRaidLevel2 = {
 } as const;
 export type CreateServerRaidLevel2 = ClosedEnum<typeof CreateServerRaidLevel2>;
 
-export const CreateServerFilesystem2 = {
-  Ext4: "ext4",
-  Xfs: "xfs",
-} as const;
-export type CreateServerFilesystem2 = ClosedEnum<
-  typeof CreateServerFilesystem2
->;
-
 export type CreateServerDiskLayout2 = {
   count: number;
   role: CreateServerRole2;
   raidLevel?: CreateServerRaidLevel2 | null | undefined;
-  filesystem?: CreateServerFilesystem2 | null | undefined;
+  filesystem?: string | null | undefined;
   mountPoint?: string | null | undefined;
 };
 
@@ -200,9 +192,12 @@ export type CreateServerAttributes2 = {
    * RAID mode for the server. Set to 'raid-0' for RAID 0, 'raid-1' for RAID 1, 'raid-10' for RAID 10 on the data disks (only at locations with the `raid_ten` feature), or omit/null for no RAID configuration
    */
   raid?: CreateServerCreateServerRaid | null | undefined;
+  /**
+   * Per-group disk layout. Mutually exclusive with `raid`.
+   */
   diskLayout?: Array<CreateServerDiskLayout2> | null | undefined;
   /**
-   * URL where iPXE script is stored on, OR the iPXE script encoded in base64. This attribute is required when iPXE is selected as operating system.
+   * URL where iPXE script is stored on, OR the iPXE script encoded in base64. This attribute is required when iPXE is selected as operating system. Scripts may include the placeholders `{{ PUBLIC_IP }}`, `{{ PUBLIC_GW }}` and `{{ NETMASK }}`, which are rendered with the assigned server values.
    */
   ipxe?: string | null | undefined;
   /**
@@ -316,15 +311,6 @@ export const CreateServerRaidLevel2$outboundSchema: z.ZodNativeEnum<
 > = CreateServerRaidLevel2$inboundSchema;
 
 /** @internal */
-export const CreateServerFilesystem2$inboundSchema: z.ZodNativeEnum<
-  typeof CreateServerFilesystem2
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CreateServerFilesystem2));
-/** @internal */
-export const CreateServerFilesystem2$outboundSchema: z.ZodNativeEnum<
-  typeof CreateServerFilesystem2
-> = CreateServerFilesystem2$inboundSchema;
-
-/** @internal */
 export const CreateServerDiskLayout2$inboundSchema: z.ZodType<
   CreateServerDiskLayout2,
   z.ZodTypeDef,
@@ -334,7 +320,7 @@ export const CreateServerDiskLayout2$inboundSchema: z.ZodType<
     count: z.number().int(),
     role: CreateServerRole2$inboundSchema,
     raid_level: z.nullable(CreateServerRaidLevel2$inboundSchema).optional(),
-    filesystem: z.nullable(CreateServerFilesystem2$inboundSchema).optional(),
+    filesystem: z.nullable(z.string()).optional(),
     mount_point: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -362,7 +348,7 @@ export const CreateServerDiskLayout2$outboundSchema: z.ZodType<
     count: z.number().int(),
     role: CreateServerRole2$outboundSchema,
     raidLevel: z.nullable(CreateServerRaidLevel2$outboundSchema).optional(),
-    filesystem: z.nullable(CreateServerFilesystem2$outboundSchema).optional(),
+    filesystem: z.nullable(z.string()).optional(),
     mountPoint: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {

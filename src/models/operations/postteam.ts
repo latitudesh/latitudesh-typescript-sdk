@@ -41,12 +41,7 @@ export type PostTeamRequest = {
   data: PostTeamData2;
 };
 
-export type PostTeamMeta = {
-  /**
-   * Create-only session token to authenticate follow-up requests against the new team
-   */
-  sessionToken?: string | undefined;
-};
+export type PostTeamMeta = {};
 
 /**
  * Created
@@ -225,34 +220,16 @@ export const PostTeamMeta$inboundSchema: z.ZodType<
   PostTeamMeta,
   z.ZodTypeDef,
   unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    session_token: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "session_token": "sessionToken",
-    });
-  })
-);
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
-export type PostTeamMeta$Outbound = {
-  session_token?: string | undefined;
-};
+export type PostTeamMeta$Outbound = {};
 
 /** @internal */
 export const PostTeamMeta$outboundSchema: z.ZodType<
   PostTeamMeta$Outbound,
   z.ZodTypeDef,
   PostTeamMeta
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    sessionToken: z.string().optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      sessionToken: "session_token",
-    });
-  })
-);
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
 
 export function postTeamMetaToJSON(postTeamMeta: PostTeamMeta): string {
   return JSON.stringify(PostTeamMeta$outboundSchema.parse(postTeamMeta));

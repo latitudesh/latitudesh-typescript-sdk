@@ -68,6 +68,7 @@ export type VirtualNetworkDataAttributes = {
    * Whether this is an auto-provisioned storage service VLAN
    */
   storage?: boolean | undefined;
+  site?: string | null | undefined;
 };
 
 export type VirtualNetworkData = {
@@ -256,6 +257,7 @@ export const VirtualNetworkDataAttributes$inboundSchema: z.ZodType<
     assignments_count: z.number().int().optional(),
     tags: z.array(z.lazy(() => VirtualNetworkDataTag$inboundSchema)).optional(),
     storage: z.boolean().optional(),
+    site: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "created_at": "createdAt",
@@ -274,6 +276,7 @@ export type VirtualNetworkDataAttributes$Outbound = {
   assignments_count?: number | undefined;
   tags?: Array<VirtualNetworkDataTag$Outbound> | undefined;
   storage?: boolean | undefined;
+  site?: string | null | undefined;
 };
 
 /** @internal */
@@ -293,6 +296,7 @@ export const VirtualNetworkDataAttributes$outboundSchema: z.ZodType<
     tags: z.array(z.lazy(() => VirtualNetworkDataTag$outboundSchema))
       .optional(),
     storage: z.boolean().optional(),
+    site: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       createdAt: "created_at",

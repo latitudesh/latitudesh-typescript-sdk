@@ -7,11 +7,7 @@ Accepted
 ```typescript
 import { DestroyVirtualMachineNetworkAttachmentResponse } from "latitudesh-typescript-sdk/models/operations";
 
-let value: DestroyVirtualMachineNetworkAttachmentResponse = {
-  meta: {
-    status: "accepted",
-  },
-};
+let value: DestroyVirtualMachineNetworkAttachmentResponse = {};
 ```
 
 ## Fields

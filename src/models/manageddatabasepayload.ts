@@ -31,10 +31,10 @@ export type ManagedDatabasePayloadBilling = ClosedEnum<
 >;
 
 /**
- * Restore from a source database backup at create (postgres only)
+ * Restore from a source database backup (postgres only). Required: Managed Databases no longer accepts new databases, only restores.
  */
 export type ManagedDatabasePayloadRecovery = {
-  sourceDatabaseName?: string | undefined;
+  sourceDatabaseName: string;
   backupId?: string | undefined;
 };
 
@@ -76,9 +76,9 @@ export type ManagedDatabasePayloadAttributes = {
    */
   backup?: { [k: string]: any } | undefined;
   /**
-   * Restore from a source database backup at create (postgres only)
+   * Restore from a source database backup (postgres only). Required: Managed Databases no longer accepts new databases, only restores.
    */
-  recovery?: ManagedDatabasePayloadRecovery | undefined;
+  recovery: ManagedDatabasePayloadRecovery;
   /**
    * Optional. Reserved for cross-region read replicas (postgres only): accepted and validated, but replica provisioning is not yet active.
    */
@@ -121,13 +121,13 @@ export const ManagedDatabasePayloadRecovery$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    sourceDatabaseName: z.string().optional(),
+    sourceDatabaseName: z.string(),
     backupId: z.string().optional(),
   })
 );
 /** @internal */
 export type ManagedDatabasePayloadRecovery$Outbound = {
-  sourceDatabaseName?: string | undefined;
+  sourceDatabaseName: string;
   backupId?: string | undefined;
 };
 
@@ -138,7 +138,7 @@ export const ManagedDatabasePayloadRecovery$outboundSchema: z.ZodType<
   ManagedDatabasePayloadRecovery
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    sourceDatabaseName: z.string().optional(),
+    sourceDatabaseName: z.string(),
     backupId: z.string().optional(),
   })
 );
@@ -178,8 +178,7 @@ export const ManagedDatabasePayloadAttributes$inboundSchema: z.ZodType<
     parameters: z.record(z.any()).optional(),
     pooler: z.record(z.any()).optional(),
     backup: z.record(z.any()).optional(),
-    recovery: z.lazy(() => ManagedDatabasePayloadRecovery$inboundSchema)
-      .optional(),
+    recovery: z.lazy(() => ManagedDatabasePayloadRecovery$inboundSchema),
     replica_regions: z.array(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -199,7 +198,7 @@ export type ManagedDatabasePayloadAttributes$Outbound = {
   parameters?: { [k: string]: any } | undefined;
   pooler?: { [k: string]: any } | undefined;
   backup?: { [k: string]: any } | undefined;
-  recovery?: ManagedDatabasePayloadRecovery$Outbound | undefined;
+  recovery: ManagedDatabasePayloadRecovery$Outbound;
   replica_regions?: Array<string> | undefined;
 };
 
@@ -219,8 +218,7 @@ export const ManagedDatabasePayloadAttributes$outboundSchema: z.ZodType<
     parameters: z.record(z.any()).optional(),
     pooler: z.record(z.any()).optional(),
     backup: z.record(z.any()).optional(),
-    recovery: z.lazy(() => ManagedDatabasePayloadRecovery$outboundSchema)
-      .optional(),
+    recovery: z.lazy(() => ManagedDatabasePayloadRecovery$outboundSchema),
     replicaRegions: z.array(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {

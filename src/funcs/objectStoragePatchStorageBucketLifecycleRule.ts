@@ -89,7 +89,9 @@ async function $do(
     return [parsed, { status: "invalid" }];
   }
   const payload = parsed.value;
-  const body = encodeJSON("body", payload.RequestBody, { explode: true });
+  const body = encodeJSON("body", payload.lifecycle_rule_update_payload, {
+    explode: true,
+  });
 
   const pathParams = {
     bucket_id: encodeSimple("bucket_id", payload.bucket_id, {
@@ -111,7 +113,7 @@ async function $do(
   const path = pathResult.value;
 
   const headers = new Headers(compactMap({
-    "Content-Type": "application/vnd.api+json",
+    "Content-Type": "application/json",
     Accept: "application/vnd.api+json",
   }));
 

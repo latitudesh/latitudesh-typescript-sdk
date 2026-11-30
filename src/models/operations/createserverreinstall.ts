@@ -80,19 +80,11 @@ export type CreateServerReinstallRaidLevel2 = ClosedEnum<
   typeof CreateServerReinstallRaidLevel2
 >;
 
-export const CreateServerReinstallFilesystem2 = {
-  Ext4: "ext4",
-  Xfs: "xfs",
-} as const;
-export type CreateServerReinstallFilesystem2 = ClosedEnum<
-  typeof CreateServerReinstallFilesystem2
->;
-
 export type CreateServerReinstallDiskLayout2 = {
   count: number;
   role: CreateServerReinstallRole2;
   raidLevel?: CreateServerReinstallRaidLevel2 | null | undefined;
-  filesystem?: CreateServerReinstallFilesystem2 | null | undefined;
+  filesystem?: string | null | undefined;
   mountPoint?: string | null | undefined;
 };
 
@@ -125,9 +117,12 @@ export type CreateServerReinstallAttributes2 = {
    * RAID mode for the server. Set to 'raid-0' for RAID 0, 'raid-1' for RAID 1, 'raid-10' for RAID 10 on the data disks (only at locations with the `raid_ten` feature), or omit/null for no RAID configuration
    */
   raid?: CreateServerReinstallRaid2 | null | undefined;
+  /**
+   * Per-group disk layout. Cannot be sent together with `raid` in the same request; a `raid` already stored on the server is superseded.
+   */
   diskLayout?: Array<CreateServerReinstallDiskLayout2> | null | undefined;
   /**
-   * URL where iPXE script is stored on, OR the iPXE script encoded in base64. This attribute is required when operating system iPXE is selected.
+   * URL where iPXE script is stored on, OR the iPXE script encoded in base64. This attribute is required when operating system iPXE is selected. Scripts may include the placeholders `{{ PUBLIC_IP }}`, `{{ PUBLIC_GW }}` and `{{ NETMASK }}`, which are rendered with the assigned server values.
    */
   ipxe?: string | null | undefined;
   /**
@@ -143,7 +138,7 @@ export type CreateServerReinstallAttributes2 = {
    */
   publicNetworkId?: string | null | undefined;
   /**
-   * **Preview.** Available to teams with custom BIOS settings enabled. Custom BIOS settings applied before the OS is installed. Keys are BIOS setting names (e.g. `cpu_virtualization`, `simultaneous_multithreading`, `iommu`, `sr_iov`); only the settings listed in the server specs `supported_bios_settings` are accepted. Values are `enabled` or `disabled`. The settings are kept and reapplied on later reinstalls that omit `bios`; send `null` or `{}` to stop applying them. The reinstall fails if the settings cannot be applied.
+   * **Preview.** Available to teams with custom BIOS settings enabled. Custom BIOS settings applied before the OS is installed. Keys are BIOS setting names (e.g. `cpu_virtualization`, `simultaneous_multithreading`, `iommu`, `sr_iov`); only the settings listed in the server specs `supported_bios_settings` are accepted. Values are `enabled` or `disabled`. Applied only by the reinstall that sends them; they persist in the firmware, and a later reinstall that omits `bios` leaves them as they are. The reinstall fails if the settings cannot be applied.
    */
   bios?: { [k: string]: CreateServerReinstallBios2 } | null | undefined;
 };
@@ -212,17 +207,6 @@ export const CreateServerReinstallRaidLevel2$outboundSchema: z.ZodNativeEnum<
 > = CreateServerReinstallRaidLevel2$inboundSchema;
 
 /** @internal */
-export const CreateServerReinstallFilesystem2$inboundSchema: z.ZodNativeEnum<
-  typeof CreateServerReinstallFilesystem2
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(CreateServerReinstallFilesystem2)
-);
-/** @internal */
-export const CreateServerReinstallFilesystem2$outboundSchema: z.ZodNativeEnum<
-  typeof CreateServerReinstallFilesystem2
-> = CreateServerReinstallFilesystem2$inboundSchema;
-
-/** @internal */
 export const CreateServerReinstallDiskLayout2$inboundSchema: z.ZodType<
   CreateServerReinstallDiskLayout2,
   z.ZodTypeDef,
@@ -233,8 +217,7 @@ export const CreateServerReinstallDiskLayout2$inboundSchema: z.ZodType<
     role: CreateServerReinstallRole2$inboundSchema,
     raid_level: z.nullable(CreateServerReinstallRaidLevel2$inboundSchema)
       .optional(),
-    filesystem: z.nullable(CreateServerReinstallFilesystem2$inboundSchema)
-      .optional(),
+    filesystem: z.nullable(z.string()).optional(),
     mount_point: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -263,8 +246,7 @@ export const CreateServerReinstallDiskLayout2$outboundSchema: z.ZodType<
     role: CreateServerReinstallRole2$outboundSchema,
     raidLevel: z.nullable(CreateServerReinstallRaidLevel2$outboundSchema)
       .optional(),
-    filesystem: z.nullable(CreateServerReinstallFilesystem2$outboundSchema)
-      .optional(),
+    filesystem: z.nullable(z.string()).optional(),
     mountPoint: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {

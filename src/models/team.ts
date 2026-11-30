@@ -5,6 +5,7 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import {
@@ -59,9 +60,15 @@ export type TeamAttributes = {
   limits?: TeamLimits | undefined;
 };
 
+export const TeamType = {
+  Teams: "teams",
+} as const;
+export type TeamType = ClosedEnum<typeof TeamType>;
+
 export type Team = {
   id?: string | undefined;
   attributes?: TeamAttributes | undefined;
+  type?: TeamType | undefined;
 };
 
 /** @internal */
@@ -313,17 +320,26 @@ export function teamAttributesFromJSON(
 }
 
 /** @internal */
+export const TeamType$inboundSchema: z.ZodNativeEnum<typeof TeamType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TeamType));
+/** @internal */
+export const TeamType$outboundSchema: z.ZodNativeEnum<typeof TeamType> =
+  TeamType$inboundSchema;
+
+/** @internal */
 export const Team$inboundSchema: z.ZodType<Team, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
       id: z.string().optional(),
       attributes: z.lazy(() => TeamAttributes$inboundSchema).optional(),
+      type: TeamType$inboundSchema.optional(),
     })
   );
 /** @internal */
 export type Team$Outbound = {
   id?: string | undefined;
   attributes?: TeamAttributes$Outbound | undefined;
+  type?: string | undefined;
 };
 
 /** @internal */
@@ -332,6 +348,7 @@ export const Team$outboundSchema: z.ZodType<Team$Outbound, z.ZodTypeDef, Team> =
     z.object({
       id: z.string().optional(),
       attributes: z.lazy(() => TeamAttributes$outboundSchema).optional(),
+      type: TeamType$outboundSchema.optional(),
     })
   );
 

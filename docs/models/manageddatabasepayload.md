@@ -9,11 +9,14 @@ let value: ManagedDatabasePayload = {
   data: {
     type: "managed_databases",
     attributes: {
-      name: "my-postgres-db",
+      name: "my-restored-db",
       projectId: "proj_ABC123",
       region: "ASH",
       plan: "db.psql.small",
       engine: "postgres",
+      recovery: {
+        sourceDatabaseName: "my-postgres-db",
+      },
     },
   },
 };

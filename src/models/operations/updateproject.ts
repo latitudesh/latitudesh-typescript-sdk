@@ -50,11 +50,14 @@ export type UpdateProjectRequest = {
   requestBody?: UpdateProjectRequestBody2 | undefined;
 };
 
+export type UpdateProjectMeta = {};
+
 /**
  * Success
  */
 export type UpdateProjectResponse = {
   data?: models.Project | undefined;
+  meta?: UpdateProjectMeta | undefined;
 };
 
 /** @internal */
@@ -290,6 +293,39 @@ export function updateProjectRequestFromJSON(
 }
 
 /** @internal */
+export const UpdateProjectMeta$inboundSchema: z.ZodType<
+  UpdateProjectMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type UpdateProjectMeta$Outbound = {};
+
+/** @internal */
+export const UpdateProjectMeta$outboundSchema: z.ZodType<
+  UpdateProjectMeta$Outbound,
+  z.ZodTypeDef,
+  UpdateProjectMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function updateProjectMetaToJSON(
+  updateProjectMeta: UpdateProjectMeta,
+): string {
+  return JSON.stringify(
+    UpdateProjectMeta$outboundSchema.parse(updateProjectMeta),
+  );
+}
+export function updateProjectMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateProjectMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateProjectMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateProjectMeta' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateProjectResponse$inboundSchema: z.ZodType<
   UpdateProjectResponse,
   z.ZodTypeDef,
@@ -297,11 +333,13 @@ export const UpdateProjectResponse$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.Project$inboundSchema.optional(),
+    meta: z.lazy(() => UpdateProjectMeta$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type UpdateProjectResponse$Outbound = {
   data?: models.Project$Outbound | undefined;
+  meta?: UpdateProjectMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -312,6 +350,7 @@ export const UpdateProjectResponse$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.Project$outboundSchema.optional(),
+    meta: z.lazy(() => UpdateProjectMeta$outboundSchema).optional(),
   })
 );
 

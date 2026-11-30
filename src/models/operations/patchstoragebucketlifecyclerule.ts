@@ -5,53 +5,9 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
-import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as models from "../index.js";
-
-export const PatchStorageBucketLifecycleRuleType = {
-  LifecycleRules: "lifecycle_rules",
-} as const;
-export type PatchStorageBucketLifecycleRuleType = ClosedEnum<
-  typeof PatchStorageBucketLifecycleRuleType
->;
-
-export type PatchStorageBucketLifecycleRuleAttributes = {
-  /**
-   * Name of the lifecycle rule
-   */
-  name: string;
-  /**
-   * Whether the rule is active
-   */
-  enabled?: boolean | undefined;
-  /**
-   * Object key prefix to filter which objects the rule applies to
-   */
-  prefix?: string | null | undefined;
-  /**
-   * Number of days after object creation when the object expires
-   */
-  expirationDays?: number | undefined;
-  /**
-   * Number of days after which noncurrent object versions expire
-   */
-  noncurrentDays?: number | null | undefined;
-  /**
-   * Number of days after initiation to abort incomplete multipart uploads
-   */
-  abortMpuDaysAfterInitiation?: number | null | undefined;
-};
-
-export type PatchStorageBucketLifecycleRuleData = {
-  type: PatchStorageBucketLifecycleRuleType;
-  attributes: PatchStorageBucketLifecycleRuleAttributes;
-};
-
-export type PatchStorageBucketLifecycleRuleRequestBody = {
-  data: PatchStorageBucketLifecycleRuleData;
-};
 
 export type PatchStorageBucketLifecycleRuleRequest = {
   /**
@@ -62,7 +18,7 @@ export type PatchStorageBucketLifecycleRuleRequest = {
    * The lifecycle rule ID
    */
   id: string;
-  requestBody: PatchStorageBucketLifecycleRuleRequestBody;
+  lifecycleRuleUpdatePayload: models.LifecycleRuleUpdatePayload;
 };
 
 /**
@@ -73,201 +29,6 @@ export type PatchStorageBucketLifecycleRuleResponse = {
 };
 
 /** @internal */
-export const PatchStorageBucketLifecycleRuleType$inboundSchema: z.ZodNativeEnum<
-  typeof PatchStorageBucketLifecycleRuleType
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(PatchStorageBucketLifecycleRuleType)
-);
-/** @internal */
-export const PatchStorageBucketLifecycleRuleType$outboundSchema:
-  z.ZodNativeEnum<typeof PatchStorageBucketLifecycleRuleType> =
-    PatchStorageBucketLifecycleRuleType$inboundSchema;
-
-/** @internal */
-export const PatchStorageBucketLifecycleRuleAttributes$inboundSchema: z.ZodType<
-  PatchStorageBucketLifecycleRuleAttributes,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    name: z.string(),
-    enabled: z.boolean().optional(),
-    prefix: z.nullable(z.string()).optional(),
-    expiration_days: z.number().int().optional(),
-    noncurrent_days: z.nullable(z.number().int()).optional(),
-    abort_mpu_days_after_initiation: z.nullable(z.number().int()).optional(),
-  }).transform((v) => {
-    return remap$(v, {
-      "expiration_days": "expirationDays",
-      "noncurrent_days": "noncurrentDays",
-      "abort_mpu_days_after_initiation": "abortMpuDaysAfterInitiation",
-    });
-  })
-);
-/** @internal */
-export type PatchStorageBucketLifecycleRuleAttributes$Outbound = {
-  name: string;
-  enabled?: boolean | undefined;
-  prefix?: string | null | undefined;
-  expiration_days?: number | undefined;
-  noncurrent_days?: number | null | undefined;
-  abort_mpu_days_after_initiation?: number | null | undefined;
-};
-
-/** @internal */
-export const PatchStorageBucketLifecycleRuleAttributes$outboundSchema:
-  z.ZodType<
-    PatchStorageBucketLifecycleRuleAttributes$Outbound,
-    z.ZodTypeDef,
-    PatchStorageBucketLifecycleRuleAttributes
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      name: z.string(),
-      enabled: z.boolean().optional(),
-      prefix: z.nullable(z.string()).optional(),
-      expirationDays: z.number().int().optional(),
-      noncurrentDays: z.nullable(z.number().int()).optional(),
-      abortMpuDaysAfterInitiation: z.nullable(z.number().int()).optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        expirationDays: "expiration_days",
-        noncurrentDays: "noncurrent_days",
-        abortMpuDaysAfterInitiation: "abort_mpu_days_after_initiation",
-      });
-    })
-  );
-
-export function patchStorageBucketLifecycleRuleAttributesToJSON(
-  patchStorageBucketLifecycleRuleAttributes:
-    PatchStorageBucketLifecycleRuleAttributes,
-): string {
-  return JSON.stringify(
-    PatchStorageBucketLifecycleRuleAttributes$outboundSchema.parse(
-      patchStorageBucketLifecycleRuleAttributes,
-    ),
-  );
-}
-export function patchStorageBucketLifecycleRuleAttributesFromJSON(
-  jsonString: string,
-): SafeParseResult<
-  PatchStorageBucketLifecycleRuleAttributes,
-  SDKValidationError
-> {
-  return safeParse(
-    jsonString,
-    (x) =>
-      PatchStorageBucketLifecycleRuleAttributes$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'PatchStorageBucketLifecycleRuleAttributes' from JSON`,
-  );
-}
-
-/** @internal */
-export const PatchStorageBucketLifecycleRuleData$inboundSchema: z.ZodType<
-  PatchStorageBucketLifecycleRuleData,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    type: PatchStorageBucketLifecycleRuleType$inboundSchema,
-    attributes: z.lazy(() =>
-      PatchStorageBucketLifecycleRuleAttributes$inboundSchema
-    ),
-  })
-);
-/** @internal */
-export type PatchStorageBucketLifecycleRuleData$Outbound = {
-  type: string;
-  attributes: PatchStorageBucketLifecycleRuleAttributes$Outbound;
-};
-
-/** @internal */
-export const PatchStorageBucketLifecycleRuleData$outboundSchema: z.ZodType<
-  PatchStorageBucketLifecycleRuleData$Outbound,
-  z.ZodTypeDef,
-  PatchStorageBucketLifecycleRuleData
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    type: PatchStorageBucketLifecycleRuleType$outboundSchema,
-    attributes: z.lazy(() =>
-      PatchStorageBucketLifecycleRuleAttributes$outboundSchema
-    ),
-  })
-);
-
-export function patchStorageBucketLifecycleRuleDataToJSON(
-  patchStorageBucketLifecycleRuleData: PatchStorageBucketLifecycleRuleData,
-): string {
-  return JSON.stringify(
-    PatchStorageBucketLifecycleRuleData$outboundSchema.parse(
-      patchStorageBucketLifecycleRuleData,
-    ),
-  );
-}
-export function patchStorageBucketLifecycleRuleDataFromJSON(
-  jsonString: string,
-): SafeParseResult<PatchStorageBucketLifecycleRuleData, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) =>
-      PatchStorageBucketLifecycleRuleData$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PatchStorageBucketLifecycleRuleData' from JSON`,
-  );
-}
-
-/** @internal */
-export const PatchStorageBucketLifecycleRuleRequestBody$inboundSchema:
-  z.ZodType<PatchStorageBucketLifecycleRuleRequestBody, z.ZodTypeDef, unknown> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.object({
-        data: z.lazy(() => PatchStorageBucketLifecycleRuleData$inboundSchema),
-      })
-    );
-/** @internal */
-export type PatchStorageBucketLifecycleRuleRequestBody$Outbound = {
-  data: PatchStorageBucketLifecycleRuleData$Outbound;
-};
-
-/** @internal */
-export const PatchStorageBucketLifecycleRuleRequestBody$outboundSchema:
-  z.ZodType<
-    PatchStorageBucketLifecycleRuleRequestBody$Outbound,
-    z.ZodTypeDef,
-    PatchStorageBucketLifecycleRuleRequestBody
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      data: z.lazy(() => PatchStorageBucketLifecycleRuleData$outboundSchema),
-    })
-  );
-
-export function patchStorageBucketLifecycleRuleRequestBodyToJSON(
-  patchStorageBucketLifecycleRuleRequestBody:
-    PatchStorageBucketLifecycleRuleRequestBody,
-): string {
-  return JSON.stringify(
-    PatchStorageBucketLifecycleRuleRequestBody$outboundSchema.parse(
-      patchStorageBucketLifecycleRuleRequestBody,
-    ),
-  );
-}
-export function patchStorageBucketLifecycleRuleRequestBodyFromJSON(
-  jsonString: string,
-): SafeParseResult<
-  PatchStorageBucketLifecycleRuleRequestBody,
-  SDKValidationError
-> {
-  return safeParse(
-    jsonString,
-    (x) =>
-      PatchStorageBucketLifecycleRuleRequestBody$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'PatchStorageBucketLifecycleRuleRequestBody' from JSON`,
-  );
-}
-
-/** @internal */
 export const PatchStorageBucketLifecycleRuleRequest$inboundSchema: z.ZodType<
   PatchStorageBucketLifecycleRuleRequest,
   z.ZodTypeDef,
@@ -276,13 +37,12 @@ export const PatchStorageBucketLifecycleRuleRequest$inboundSchema: z.ZodType<
   z.object({
     bucket_id: z.string(),
     id: z.string(),
-    RequestBody: z.lazy(() =>
-      PatchStorageBucketLifecycleRuleRequestBody$inboundSchema
-    ),
+    lifecycle_rule_update_payload:
+      models.LifecycleRuleUpdatePayload$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "bucket_id": "bucketId",
-      "RequestBody": "requestBody",
+      "lifecycle_rule_update_payload": "lifecycleRuleUpdatePayload",
     });
   })
 );
@@ -290,7 +50,7 @@ export const PatchStorageBucketLifecycleRuleRequest$inboundSchema: z.ZodType<
 export type PatchStorageBucketLifecycleRuleRequest$Outbound = {
   bucket_id: string;
   id: string;
-  RequestBody: PatchStorageBucketLifecycleRuleRequestBody$Outbound;
+  lifecycle_rule_update_payload: models.LifecycleRuleUpdatePayload$Outbound;
 };
 
 /** @internal */
@@ -302,13 +62,12 @@ export const PatchStorageBucketLifecycleRuleRequest$outboundSchema: z.ZodType<
   z.object({
     bucketId: z.string(),
     id: z.string(),
-    requestBody: z.lazy(() =>
-      PatchStorageBucketLifecycleRuleRequestBody$outboundSchema
-    ),
+    lifecycleRuleUpdatePayload:
+      models.LifecycleRuleUpdatePayload$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       bucketId: "bucket_id",
-      requestBody: "RequestBody",
+      lifecycleRuleUpdatePayload: "lifecycle_rule_update_payload",
     });
   })
 );

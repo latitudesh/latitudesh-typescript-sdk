@@ -119,6 +119,9 @@ export type VirtualMachineAttributesCredentials = {
    * The SSH username for the VM, determined by the operating system (e.g., ubuntu, centos, ec2-user). Defaults to ubuntu if not specified by the OS. Returns null when the VM is not running.
    */
   username?: string | null | undefined;
+  /**
+   * The address to connect to the VM.
+   */
   host?: string | null | undefined;
   password?: string | null | undefined;
   sshKeys?: Array<VirtualMachineAttributesSshKey> | null | undefined;
@@ -152,6 +155,26 @@ export type VirtualMachineAttributesTag = {
   name?: string | undefined;
   description?: string | null | undefined;
   color?: string | null | undefined;
+};
+
+/**
+ * How the VM holds its public IP: `direct`, a BGP-announced address on its own NIC (every VM outside a VPC); `floating`, a public address the VPC router maps onto the private address of the VM; null when the VM has no public IP.
+ */
+export const PublicIpType = {
+  Direct: "direct",
+  Floating: "floating",
+} as const;
+/**
+ * How the VM holds its public IP: `direct`, a BGP-announced address on its own NIC (every VM outside a VPC); `floating`, a public address the VPC router maps onto the private address of the VM; null when the VM has no public IP.
+ */
+export type PublicIpType = ClosedEnum<typeof PublicIpType>;
+
+/**
+ * The VPC this virtual machine is in and its private address there, or null
+ */
+export type VirtualMachineAttributesVpc = {
+  id?: string | undefined;
+  privateIpv4?: string | undefined;
 };
 
 export type VirtualMachineAttributesAttributes = {
@@ -193,6 +216,18 @@ export type VirtualMachineAttributesAttributes = {
    * Deprecated, always false. Opt-in extra field, requested via `extra_fields[virtual_machines]=pending_restart`. Attaching and detaching restart the VM automatically.
    */
   pendingRestart?: boolean | undefined;
+  /**
+   * How the VM holds its public IP: `direct`, a BGP-announced address on its own NIC (every VM outside a VPC); `floating`, a public address the VPC router maps onto the private address of the VM; null when the VM has no public IP.
+   */
+  publicIpType?: PublicIpType | null | undefined;
+  /**
+   * The VPC this virtual machine is in and its private address there, or null
+   */
+  vpc?: VirtualMachineAttributesVpc | null | undefined;
+  /**
+   * Whether the VM is locked. A locked VM cannot be updated, deleted, powered on/off, rebooted, or have networks attached/detached until it is unlocked.
+   */
+  locked?: boolean | undefined;
 };
 
 export type VirtualMachineAttributes = {
@@ -756,6 +791,69 @@ export function virtualMachineAttributesTagFromJSON(
 }
 
 /** @internal */
+export const PublicIpType$inboundSchema: z.ZodNativeEnum<typeof PublicIpType> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PublicIpType));
+/** @internal */
+export const PublicIpType$outboundSchema: z.ZodNativeEnum<typeof PublicIpType> =
+  PublicIpType$inboundSchema;
+
+/** @internal */
+export const VirtualMachineAttributesVpc$inboundSchema: z.ZodType<
+  VirtualMachineAttributesVpc,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string().optional(),
+    private_ipv4: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "private_ipv4": "privateIpv4",
+    });
+  })
+);
+/** @internal */
+export type VirtualMachineAttributesVpc$Outbound = {
+  id?: string | undefined;
+  private_ipv4?: string | undefined;
+};
+
+/** @internal */
+export const VirtualMachineAttributesVpc$outboundSchema: z.ZodType<
+  VirtualMachineAttributesVpc$Outbound,
+  z.ZodTypeDef,
+  VirtualMachineAttributesVpc
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string().optional(),
+    privateIpv4: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      privateIpv4: "private_ipv4",
+    });
+  })
+);
+
+export function virtualMachineAttributesVpcToJSON(
+  virtualMachineAttributesVpc: VirtualMachineAttributesVpc,
+): string {
+  return JSON.stringify(
+    VirtualMachineAttributesVpc$outboundSchema.parse(
+      virtualMachineAttributesVpc,
+    ),
+  );
+}
+export function virtualMachineAttributesVpcFromJSON(
+  jsonString: string,
+): SafeParseResult<VirtualMachineAttributesVpc, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => VirtualMachineAttributesVpc$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'VirtualMachineAttributesVpc' from JSON`,
+  );
+}
+
+/** @internal */
 export const VirtualMachineAttributesAttributes$inboundSchema: z.ZodType<
   VirtualMachineAttributesAttributes,
   z.ZodTypeDef,
@@ -786,6 +884,10 @@ export const VirtualMachineAttributesAttributes$inboundSchema: z.ZodType<
     project: ProjectInclude$inboundSchema.optional(),
     apply_network_on_boot: z.boolean().optional(),
     pending_restart: z.boolean().optional(),
+    public_ip_type: z.nullable(PublicIpType$inboundSchema).optional(),
+    vpc: z.nullable(z.lazy(() => VirtualMachineAttributesVpc$inboundSchema))
+      .optional(),
+    locked: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       "created_at": "createdAt",
@@ -795,6 +897,7 @@ export const VirtualMachineAttributesAttributes$inboundSchema: z.ZodType<
       "marketplace_app": "marketplaceApp",
       "apply_network_on_boot": "applyNetworkOnBoot",
       "pending_restart": "pendingRestart",
+      "public_ip_type": "publicIpType",
     });
   })
 );
@@ -823,6 +926,9 @@ export type VirtualMachineAttributesAttributes$Outbound = {
   project?: ProjectInclude$Outbound | undefined;
   apply_network_on_boot?: boolean | undefined;
   pending_restart?: boolean | undefined;
+  public_ip_type?: string | null | undefined;
+  vpc?: VirtualMachineAttributesVpc$Outbound | null | undefined;
+  locked?: boolean | undefined;
 };
 
 /** @internal */
@@ -857,6 +963,10 @@ export const VirtualMachineAttributesAttributes$outboundSchema: z.ZodType<
     project: ProjectInclude$outboundSchema.optional(),
     applyNetworkOnBoot: z.boolean().optional(),
     pendingRestart: z.boolean().optional(),
+    publicIpType: z.nullable(PublicIpType$outboundSchema).optional(),
+    vpc: z.nullable(z.lazy(() => VirtualMachineAttributesVpc$outboundSchema))
+      .optional(),
+    locked: z.boolean().optional(),
   }).transform((v) => {
     return remap$(v, {
       createdAt: "created_at",
@@ -866,6 +976,7 @@ export const VirtualMachineAttributesAttributes$outboundSchema: z.ZodType<
       marketplaceApp: "marketplace_app",
       applyNetworkOnBoot: "apply_network_on_boot",
       pendingRestart: "pending_restart",
+      publicIpType: "public_ip_type",
     });
   })
 );

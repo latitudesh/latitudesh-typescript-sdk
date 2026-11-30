@@ -14,3 +14,4 @@ let value: Team = {};
 | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
 | `id`                                                 | *string*                                             | :heavy_minus_sign:                                   | N/A                                                  |
 | `attributes`                                         | [models.TeamAttributes](../models/teamattributes.md) | :heavy_minus_sign:                                   | N/A                                                  |
+| `type`                                               | [models.TeamType](../models/teamtype.md)             | :heavy_minus_sign:                                   | N/A                                                  |

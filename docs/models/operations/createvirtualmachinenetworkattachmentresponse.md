@@ -7,11 +7,7 @@ Accepted
 ```typescript
 import { CreateVirtualMachineNetworkAttachmentResponse } from "latitudesh-typescript-sdk/models/operations";
 
-let value: CreateVirtualMachineNetworkAttachmentResponse = {
-  meta: {
-    status: "accepted",
-  },
-};
+let value: CreateVirtualMachineNetworkAttachmentResponse = {};
 ```
 
 ## Fields

@@ -7,6 +7,7 @@ import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 let objectStorageGetStorageUsage$module:
   | Promise<typeof import("../funcs/objectStorageGetStorageUsage.js")>
@@ -28,26 +29,6 @@ const objectStorageGetStorageUsage =
       ),
     )) as typeof import("../funcs/objectStorageGetStorageUsage.js").objectStorageGetStorageUsage;
 
-let objectStoragePostStorageAccessKeys$module:
-  | Promise<typeof import("../funcs/objectStoragePostStorageAccessKeys.js")>
-  | undefined;
-const objectStoragePostStorageAccessKeys =
-  ((
-    ...args: Parameters<
-      typeof import("../funcs/objectStoragePostStorageAccessKeys.js").objectStoragePostStorageAccessKeys
-    >
-  ) =>
-    new APIPromise(
-      (objectStoragePostStorageAccessKeys$module ??= import(
-        "../funcs/objectStoragePostStorageAccessKeys.js"
-      ).catch((error: unknown) => {
-        objectStoragePostStorageAccessKeys$module = undefined;
-        throw error;
-      })).then((module) =>
-        module.objectStoragePostStorageAccessKeys(...args).$inspect()
-      ),
-    )) as typeof import("../funcs/objectStoragePostStorageAccessKeys.js").objectStoragePostStorageAccessKeys;
-
 let objectStorageGetStorageAccessKeys$module:
   | Promise<typeof import("../funcs/objectStorageGetStorageAccessKeys.js")>
   | undefined;
@@ -67,6 +48,26 @@ const objectStorageGetStorageAccessKeys =
         module.objectStorageGetStorageAccessKeys(...args).$inspect()
       ),
     )) as typeof import("../funcs/objectStorageGetStorageAccessKeys.js").objectStorageGetStorageAccessKeys;
+
+let objectStoragePostStorageAccessKeys$module:
+  | Promise<typeof import("../funcs/objectStoragePostStorageAccessKeys.js")>
+  | undefined;
+const objectStoragePostStorageAccessKeys =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/objectStoragePostStorageAccessKeys.js").objectStoragePostStorageAccessKeys
+    >
+  ) =>
+    new APIPromise(
+      (objectStoragePostStorageAccessKeys$module ??= import(
+        "../funcs/objectStoragePostStorageAccessKeys.js"
+      ).catch((error: unknown) => {
+        objectStoragePostStorageAccessKeys$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.objectStoragePostStorageAccessKeys(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/objectStoragePostStorageAccessKeys.js").objectStoragePostStorageAccessKeys;
 
 let objectStorageDeleteStorageAccessKeysUsername$module:
   | Promise<
@@ -191,6 +192,26 @@ const objectStorageDeleteStorageBuckets =
         module.objectStorageDeleteStorageBuckets(...args).$inspect()
       ),
     )) as typeof import("../funcs/objectStorageDeleteStorageBuckets.js").objectStorageDeleteStorageBuckets;
+
+let objectStoragePatchStorageBuckets$module:
+  | Promise<typeof import("../funcs/objectStoragePatchStorageBuckets.js")>
+  | undefined;
+const objectStoragePatchStorageBuckets =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/objectStoragePatchStorageBuckets.js").objectStoragePatchStorageBuckets
+    >
+  ) =>
+    new APIPromise(
+      (objectStoragePatchStorageBuckets$module ??= import(
+        "../funcs/objectStoragePatchStorageBuckets.js"
+      ).catch((error: unknown) => {
+        objectStoragePatchStorageBuckets$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.objectStoragePatchStorageBuckets(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/objectStoragePatchStorageBuckets.js").objectStoragePatchStorageBuckets;
 
 let objectStorageGetStorageBucketLifecycleRules$module:
   | Promise<
@@ -341,23 +362,6 @@ export class ObjectStorage extends ClientSDK {
   }
 
   /**
-   * Create access key
-   *
-   * @remarks
-   * Creates an object storage IAM access key for a project. The secret is returned only once, in this response, and cannot be retrieved again. The provider is selected by `storage_class`: `standard` provisions the key on Wasabi and `high_performance` provisions it on VAST.
-   */
-  async postStorageAccessKeys(
-    request: operations.PostStorageAccessKeysRequest,
-    options?: RequestOptions,
-  ): Promise<operations.PostStorageAccessKeysResponse> {
-    return unwrapAsync(objectStoragePostStorageAccessKeys(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  /**
    * List access keys
    *
    * @remarks
@@ -368,6 +372,23 @@ export class ObjectStorage extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.GetStorageAccessKeysResponse> {
     return unwrapAsync(objectStorageGetStorageAccessKeys(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create access key
+   *
+   * @remarks
+   * Creates an object storage IAM access key for a project. The secret is returned only once, in this response, and cannot be retrieved again. The provider is selected by `storage_class`: `standard` provisions the key on Wasabi and `high_performance` provisions it on VAST.
+   */
+  async postStorageAccessKeys(
+    request: models.ObjectStorageAccessKeyPayload,
+    options?: RequestOptions,
+  ): Promise<operations.PostStorageAccessKeysResponse> {
+    return unwrapAsync(objectStoragePostStorageAccessKeys(
       this,
       request,
       options,
@@ -417,8 +438,10 @@ export class ObjectStorage extends ClientSDK {
   async getStorageBuckets(
     request?: operations.GetStorageBucketsRequest | undefined,
     options?: RequestOptions,
-  ): Promise<models.ObjectStorages> {
-    return unwrapAsync(objectStorageGetStorageBuckets(
+  ): Promise<
+    PageIterator<operations.GetStorageBucketsResponse, { page: number }>
+  > {
+    return unwrapResultIterator(objectStorageGetStorageBuckets(
       this,
       request,
       options,
@@ -432,7 +455,7 @@ export class ObjectStorage extends ClientSDK {
    * Creates a new object storage bucket for a project.
    */
   async postStorageBuckets(
-    request: operations.PostStorageBucketsRequest,
+    request: models.ObjectStoragePayload,
     options?: RequestOptions,
   ): Promise<operations.PostStorageBucketsResponse> {
     return unwrapAsync(objectStoragePostStorageBuckets(
@@ -470,6 +493,23 @@ export class ObjectStorage extends ClientSDK {
     options?: RequestOptions,
   ): Promise<void> {
     return unwrapAsync(objectStorageDeleteStorageBuckets(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update bucket
+   *
+   * @remarks
+   * Updates versioning, locking and bucket logging settings for an object storage bucket.
+   */
+  async patchStorageBuckets(
+    request: operations.PatchStorageBucketsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.PatchStorageBucketsResponse> {
+    return unwrapAsync(objectStoragePatchStorageBuckets(
       this,
       request,
       options,

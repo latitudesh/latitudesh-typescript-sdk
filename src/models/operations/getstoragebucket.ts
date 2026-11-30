@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v3";
+import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
@@ -13,6 +14,10 @@ export type GetStorageBucketRequest = {
    * The object storage ID
    */
   id: string;
+  /**
+   * The `credentials` are provided as extra attributes that are lazy loaded. Only the storage creator may request them. To request, set `extra_fields[object_storages]=credentials` in the query string.
+   */
+  extraFieldsObjectStorages?: string | undefined;
 };
 
 /**
@@ -30,11 +35,17 @@ export const GetStorageBucketRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: z.string(),
+    "extra_fields[object_storages]": z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "extra_fields[object_storages]": "extraFieldsObjectStorages",
+    });
   })
 );
 /** @internal */
 export type GetStorageBucketRequest$Outbound = {
   id: string;
+  "extra_fields[object_storages]"?: string | undefined;
 };
 
 /** @internal */
@@ -45,6 +56,11 @@ export const GetStorageBucketRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     id: z.string(),
+    extraFieldsObjectStorages: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      extraFieldsObjectStorages: "extra_fields[object_storages]",
+    });
   })
 );
 

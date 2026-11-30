@@ -21,7 +21,7 @@ export type KubernetesClusterKubeconfigAttributes = {
 
 export type KubernetesClusterKubeconfigData = {
   /**
-   * The cluster name
+   * The cluster ID in hashed format (kc_<hash>)
    */
   id?: string | undefined;
   type?: string | undefined;

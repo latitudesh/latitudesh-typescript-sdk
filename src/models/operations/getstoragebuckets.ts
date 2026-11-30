@@ -7,12 +7,37 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import * as models from "../index.js";
 
 export type GetStorageBucketsRequest = {
   /**
    * The project ID or Slug to filter by
    */
   filterProject?: string | undefined;
+  /**
+   * The name to filter by (case-insensitive exact match)
+   */
+  filterName?: string | undefined;
+  /**
+   * Number of items to return per page
+   */
+  pageSize?: number | undefined;
+  /**
+   * Page number to return (starts at 1)
+   */
+  pageNumber?: number | undefined;
+  /**
+   * Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`.
+   */
+  statsTotal?: string | undefined;
+  /**
+   * The `credentials` are provided as extra attributes that are lazy loaded. Only storages where the requesting user is the creator will include them. To request, set `extra_fields[object_storages]=credentials` in the query string.
+   */
+  extraFieldsObjectStorages?: string | undefined;
+};
+
+export type GetStorageBucketsResponse = {
+  result: models.ObjectStorages;
 };
 
 /** @internal */
@@ -23,15 +48,30 @@ export const GetStorageBucketsRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "filter[project]": z.string().optional(),
+    "filter[name]": z.string().optional(),
+    "page[size]": z.number().int().default(50),
+    "page[number]": z.number().int().default(1),
+    "stats[total]": z.string().optional(),
+    "extra_fields[object_storages]": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "filter[project]": "filterProject",
+      "filter[name]": "filterName",
+      "page[size]": "pageSize",
+      "page[number]": "pageNumber",
+      "stats[total]": "statsTotal",
+      "extra_fields[object_storages]": "extraFieldsObjectStorages",
     });
   })
 );
 /** @internal */
 export type GetStorageBucketsRequest$Outbound = {
   "filter[project]"?: string | undefined;
+  "filter[name]"?: string | undefined;
+  "page[size]": number;
+  "page[number]": number;
+  "stats[total]"?: string | undefined;
+  "extra_fields[object_storages]"?: string | undefined;
 };
 
 /** @internal */
@@ -42,9 +82,19 @@ export const GetStorageBucketsRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     filterProject: z.string().optional(),
+    filterName: z.string().optional(),
+    pageSize: z.number().int().default(50),
+    pageNumber: z.number().int().default(1),
+    statsTotal: z.string().optional(),
+    extraFieldsObjectStorages: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       filterProject: "filter[project]",
+      filterName: "filter[name]",
+      pageSize: "page[size]",
+      pageNumber: "page[number]",
+      statsTotal: "stats[total]",
+      extraFieldsObjectStorages: "extra_fields[object_storages]",
     });
   })
 );
@@ -63,5 +113,56 @@ export function getStorageBucketsRequestFromJSON(
     jsonString,
     (x) => GetStorageBucketsRequest$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'GetStorageBucketsRequest' from JSON`,
+  );
+}
+
+/** @internal */
+export const GetStorageBucketsResponse$inboundSchema: z.ZodType<
+  GetStorageBucketsResponse,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Result: models.ObjectStorages$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Result": "result",
+    });
+  })
+);
+/** @internal */
+export type GetStorageBucketsResponse$Outbound = {
+  Result: models.ObjectStorages$Outbound;
+};
+
+/** @internal */
+export const GetStorageBucketsResponse$outboundSchema: z.ZodType<
+  GetStorageBucketsResponse$Outbound,
+  z.ZodTypeDef,
+  GetStorageBucketsResponse
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    result: models.ObjectStorages$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      result: "Result",
+    });
+  })
+);
+
+export function getStorageBucketsResponseToJSON(
+  getStorageBucketsResponse: GetStorageBucketsResponse,
+): string {
+  return JSON.stringify(
+    GetStorageBucketsResponse$outboundSchema.parse(getStorageBucketsResponse),
+  );
+}
+export function getStorageBucketsResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<GetStorageBucketsResponse, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetStorageBucketsResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetStorageBucketsResponse' from JSON`,
   );
 }

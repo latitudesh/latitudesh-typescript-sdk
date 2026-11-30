@@ -24,7 +24,7 @@ export type CreateSandboxAttributes2 = {
    */
   name?: string | undefined;
   /**
-   * Container image to run. The runtime default is used when omitted
+   * Container image to run. Defaults to the Latitude sandbox image when omitted
    */
   image?: string | undefined;
   /**

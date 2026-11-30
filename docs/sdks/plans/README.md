@@ -74,7 +74,7 @@ run();
 
 ### Response
 
-**Promise\<[operations.GetPlansResponse](../../models/operations/getplansresponse.md)\>**
+**Promise\<[models.Plans](../../models/plans.md)\>**
 
 ### Errors
 

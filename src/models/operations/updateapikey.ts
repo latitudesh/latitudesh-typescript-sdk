@@ -14,11 +14,14 @@ export type UpdateApiKeyRequest = {
   updateApiKey: models.UpdateApiKey;
 };
 
+export type UpdateApiKeyMeta = {};
+
 /**
  * Success - Update name without rotating token
  */
 export type UpdateApiKeyResponse = {
   data?: models.ApiKey | undefined;
+  meta?: UpdateApiKeyMeta | undefined;
 };
 
 /** @internal */
@@ -78,6 +81,39 @@ export function updateApiKeyRequestFromJSON(
 }
 
 /** @internal */
+export const UpdateApiKeyMeta$inboundSchema: z.ZodType<
+  UpdateApiKeyMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type UpdateApiKeyMeta$Outbound = {};
+
+/** @internal */
+export const UpdateApiKeyMeta$outboundSchema: z.ZodType<
+  UpdateApiKeyMeta$Outbound,
+  z.ZodTypeDef,
+  UpdateApiKeyMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function updateApiKeyMetaToJSON(
+  updateApiKeyMeta: UpdateApiKeyMeta,
+): string {
+  return JSON.stringify(
+    UpdateApiKeyMeta$outboundSchema.parse(updateApiKeyMeta),
+  );
+}
+export function updateApiKeyMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateApiKeyMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateApiKeyMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateApiKeyMeta' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateApiKeyResponse$inboundSchema: z.ZodType<
   UpdateApiKeyResponse,
   z.ZodTypeDef,
@@ -85,11 +121,13 @@ export const UpdateApiKeyResponse$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.ApiKey$inboundSchema.optional(),
+    meta: z.lazy(() => UpdateApiKeyMeta$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type UpdateApiKeyResponse$Outbound = {
   data?: models.ApiKey$Outbound | undefined;
+  meta?: UpdateApiKeyMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -100,6 +138,7 @@ export const UpdateApiKeyResponse$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.ApiKey$outboundSchema.optional(),
+    meta: z.lazy(() => UpdateApiKeyMeta$outboundSchema).optional(),
   })
 );
 

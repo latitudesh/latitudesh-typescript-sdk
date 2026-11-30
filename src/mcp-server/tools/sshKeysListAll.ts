@@ -31,7 +31,7 @@ List all SSH Keys in the project. These keys can be used to access servers after
       };
     }
 
-    const value = result.value;
+    const value = result.value.result;
 
     return formatResult(value, apiCall);
   },

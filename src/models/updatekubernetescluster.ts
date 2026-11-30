@@ -36,6 +36,10 @@ export type UpdateKubernetesClusterAttributes = {
    * Target Kubernetes version for upgrade (e.g., v1.35.0+rke2r1). Mutually exclusive with scaling operations. Must be one minor version higher than current.
    */
   kubernetesVersion?: string | undefined;
+  /**
+   * Operating system slug for worker nodes when scaling from 0. Falls back to the worker plan default (auto-resolves to ubuntu24_ml_in_a_box for GPU plans).
+   */
+  workerOperatingSystem?: string | null | undefined;
 };
 
 export type UpdateKubernetesClusterData = {
@@ -72,12 +76,14 @@ export const UpdateKubernetesClusterAttributes$inboundSchema: z.ZodType<
     control_plane_count: z.number().int().optional(),
     worker_plan: z.nullable(z.string()).optional(),
     kubernetes_version: z.string().optional(),
+    worker_operating_system: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "worker_count": "workerCount",
       "control_plane_count": "controlPlaneCount",
       "worker_plan": "workerPlan",
       "kubernetes_version": "kubernetesVersion",
+      "worker_operating_system": "workerOperatingSystem",
     });
   })
 );
@@ -87,6 +93,7 @@ export type UpdateKubernetesClusterAttributes$Outbound = {
   control_plane_count?: number | undefined;
   worker_plan?: string | null | undefined;
   kubernetes_version?: string | undefined;
+  worker_operating_system?: string | null | undefined;
 };
 
 /** @internal */
@@ -100,12 +107,14 @@ export const UpdateKubernetesClusterAttributes$outboundSchema: z.ZodType<
     controlPlaneCount: z.number().int().optional(),
     workerPlan: z.nullable(z.string()).optional(),
     kubernetesVersion: z.string().optional(),
+    workerOperatingSystem: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       workerCount: "worker_count",
       controlPlaneCount: "control_plane_count",
       workerPlan: "worker_plan",
       kubernetesVersion: "kubernetes_version",
+      workerOperatingSystem: "worker_operating_system",
     });
   })
 );

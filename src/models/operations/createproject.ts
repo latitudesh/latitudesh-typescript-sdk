@@ -61,11 +61,14 @@ export type CreateProjectRequest = {
   data?: CreateProjectData2 | undefined;
 };
 
+export type CreateProjectMeta = {};
+
 /**
  * Created
  */
 export type CreateProjectResponse = {
   data?: models.Project | undefined;
+  meta?: CreateProjectMeta | undefined;
 };
 
 /** @internal */
@@ -246,6 +249,39 @@ export function createProjectRequestFromJSON(
 }
 
 /** @internal */
+export const CreateProjectMeta$inboundSchema: z.ZodType<
+  CreateProjectMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type CreateProjectMeta$Outbound = {};
+
+/** @internal */
+export const CreateProjectMeta$outboundSchema: z.ZodType<
+  CreateProjectMeta$Outbound,
+  z.ZodTypeDef,
+  CreateProjectMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function createProjectMetaToJSON(
+  createProjectMeta: CreateProjectMeta,
+): string {
+  return JSON.stringify(
+    CreateProjectMeta$outboundSchema.parse(createProjectMeta),
+  );
+}
+export function createProjectMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateProjectMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CreateProjectMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateProjectMeta' from JSON`,
+  );
+}
+
+/** @internal */
 export const CreateProjectResponse$inboundSchema: z.ZodType<
   CreateProjectResponse,
   z.ZodTypeDef,
@@ -253,11 +289,13 @@ export const CreateProjectResponse$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.Project$inboundSchema.optional(),
+    meta: z.lazy(() => CreateProjectMeta$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type CreateProjectResponse$Outbound = {
   data?: models.Project$Outbound | undefined;
+  meta?: CreateProjectMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -268,6 +306,7 @@ export const CreateProjectResponse$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.Project$outboundSchema.optional(),
+    meta: z.lazy(() => CreateProjectMeta$outboundSchema).optional(),
   })
 );
 

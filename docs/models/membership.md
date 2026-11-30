@@ -13,3 +13,4 @@ let value: Membership = {};
 | Field                                                | Type                                                 | Required                                             | Description                                          |
 | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
 | `data`                                               | [models.MembershipData](../models/membershipdata.md) | :heavy_minus_sign:                                   | N/A                                                  |
+| `meta`                                               | [models.MembershipMeta](../models/membershipmeta.md) | :heavy_minus_sign:                                   | N/A                                                  |

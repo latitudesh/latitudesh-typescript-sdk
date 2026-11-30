@@ -30,6 +30,7 @@ export type VirtualNetworkAssignmentDataAttributes = {
   description?: string | undefined;
   status?: string | undefined;
   server?: VirtualNetworkAssignmentDataServer | undefined;
+  serverId?: string | null | undefined;
 };
 
 export type VirtualNetworkAssignmentData = {
@@ -120,9 +121,11 @@ export const VirtualNetworkAssignmentDataAttributes$inboundSchema: z.ZodType<
     status: z.string().optional(),
     server: z.lazy(() => VirtualNetworkAssignmentDataServer$inboundSchema)
       .optional(),
+    server_id: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "virtual_network_id": "virtualNetworkId",
+      "server_id": "serverId",
     });
   })
 );
@@ -133,6 +136,7 @@ export type VirtualNetworkAssignmentDataAttributes$Outbound = {
   description?: string | undefined;
   status?: string | undefined;
   server?: VirtualNetworkAssignmentDataServer$Outbound | undefined;
+  server_id?: string | null | undefined;
 };
 
 /** @internal */
@@ -148,9 +152,11 @@ export const VirtualNetworkAssignmentDataAttributes$outboundSchema: z.ZodType<
     status: z.string().optional(),
     server: z.lazy(() => VirtualNetworkAssignmentDataServer$outboundSchema)
       .optional(),
+    serverId: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       virtualNetworkId: "virtual_network_id",
+      serverId: "server_id",
     });
   })
 );

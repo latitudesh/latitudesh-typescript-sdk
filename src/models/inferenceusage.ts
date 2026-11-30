@@ -8,21 +8,64 @@ import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 
+/**
+ * estimated_cost split by billing meter; input covers the uncached input tokens
+ */
+export type EstimatedCostByMeter = {
+  /**
+   * Estimated USD for the meter at its current price; null when its tokens have no price
+   */
+  input?: string | null | undefined;
+  /**
+   * Estimated USD for the meter at its current price; null when its tokens have no price
+   */
+  cachedInput?: string | null | undefined;
+  /**
+   * Estimated USD for the meter at its current price; null when its tokens have no price
+   */
+  output?: string | null | undefined;
+};
+
+/**
+ * Time to first token in milliseconds over the range, measured at the cluster gateway for streamed requests
+ */
+export type TtftMs = {
+  /**
+   * Median; null when there is no streamed request
+   */
+  p50?: number | null | undefined;
+};
+
 export type ByModel = {
   model?: string | undefined;
   requests?: number | undefined;
+  /**
+   * Input tokens, including cached input tokens
+   */
   inputTokens?: number | undefined;
   outputTokens?: number | undefined;
   /**
-   * Estimated USD at current model prices; null when the model has no price
+   * Estimated USD at current model prices; null when tokens were used on a meter without a price
    */
   estimatedCost?: string | null | undefined;
+  /**
+   * Part of input_tokens served from the prompt cache
+   */
+  cachedInputTokens?: number | undefined;
+  /**
+   * estimated_cost split by billing meter; input covers the uncached input tokens
+   */
+  estimatedCostByMeter?: EstimatedCostByMeter | undefined;
+  /**
+   * Time to first token in milliseconds over the range, measured at the cluster gateway for streamed requests
+   */
+  ttftMs?: TtftMs | undefined;
 };
 
 export type Models = {
   requests?: number | undefined;
   /**
-   * Estimated USD at current model prices; null when the model has no price
+   * Estimated USD at current model prices; null when tokens were used on a meter without a price
    */
   estimatedCost?: string | null | undefined;
 };
@@ -50,6 +93,99 @@ export type InferenceUsage = {
 };
 
 /** @internal */
+export const EstimatedCostByMeter$inboundSchema: z.ZodType<
+  EstimatedCostByMeter,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    input: z.nullable(z.string()).optional(),
+    cached_input: z.nullable(z.string()).optional(),
+    output: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "cached_input": "cachedInput",
+    });
+  })
+);
+/** @internal */
+export type EstimatedCostByMeter$Outbound = {
+  input?: string | null | undefined;
+  cached_input?: string | null | undefined;
+  output?: string | null | undefined;
+};
+
+/** @internal */
+export const EstimatedCostByMeter$outboundSchema: z.ZodType<
+  EstimatedCostByMeter$Outbound,
+  z.ZodTypeDef,
+  EstimatedCostByMeter
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    input: z.nullable(z.string()).optional(),
+    cachedInput: z.nullable(z.string()).optional(),
+    output: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      cachedInput: "cached_input",
+    });
+  })
+);
+
+export function estimatedCostByMeterToJSON(
+  estimatedCostByMeter: EstimatedCostByMeter,
+): string {
+  return JSON.stringify(
+    EstimatedCostByMeter$outboundSchema.parse(estimatedCostByMeter),
+  );
+}
+export function estimatedCostByMeterFromJSON(
+  jsonString: string,
+): SafeParseResult<EstimatedCostByMeter, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EstimatedCostByMeter$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EstimatedCostByMeter' from JSON`,
+  );
+}
+
+/** @internal */
+export const TtftMs$inboundSchema: z.ZodType<TtftMs, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      p50: z.nullable(z.number().int()).optional(),
+    })
+  );
+/** @internal */
+export type TtftMs$Outbound = {
+  p50?: number | null | undefined;
+};
+
+/** @internal */
+export const TtftMs$outboundSchema: z.ZodType<
+  TtftMs$Outbound,
+  z.ZodTypeDef,
+  TtftMs
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    p50: z.nullable(z.number().int()).optional(),
+  })
+);
+
+export function ttftMsToJSON(ttftMs: TtftMs): string {
+  return JSON.stringify(TtftMs$outboundSchema.parse(ttftMs));
+}
+export function ttftMsFromJSON(
+  jsonString: string,
+): SafeParseResult<TtftMs, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => TtftMs$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'TtftMs' from JSON`,
+  );
+}
+
+/** @internal */
 export const ByModel$inboundSchema: z.ZodType<ByModel, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
@@ -58,11 +194,18 @@ export const ByModel$inboundSchema: z.ZodType<ByModel, z.ZodTypeDef, unknown> =
       input_tokens: z.number().int().optional(),
       output_tokens: z.number().int().optional(),
       estimated_cost: z.nullable(z.string()).optional(),
+      cached_input_tokens: z.number().int().optional(),
+      estimated_cost_by_meter: z.lazy(() => EstimatedCostByMeter$inboundSchema)
+        .optional(),
+      ttft_ms: z.lazy(() => TtftMs$inboundSchema).optional(),
     }).transform((v) => {
       return remap$(v, {
         "input_tokens": "inputTokens",
         "output_tokens": "outputTokens",
         "estimated_cost": "estimatedCost",
+        "cached_input_tokens": "cachedInputTokens",
+        "estimated_cost_by_meter": "estimatedCostByMeter",
+        "ttft_ms": "ttftMs",
       });
     })
   );
@@ -73,6 +216,9 @@ export type ByModel$Outbound = {
   input_tokens?: number | undefined;
   output_tokens?: number | undefined;
   estimated_cost?: string | null | undefined;
+  cached_input_tokens?: number | undefined;
+  estimated_cost_by_meter?: EstimatedCostByMeter$Outbound | undefined;
+  ttft_ms?: TtftMs$Outbound | undefined;
 };
 
 /** @internal */
@@ -87,11 +233,18 @@ export const ByModel$outboundSchema: z.ZodType<
     inputTokens: z.number().int().optional(),
     outputTokens: z.number().int().optional(),
     estimatedCost: z.nullable(z.string()).optional(),
+    cachedInputTokens: z.number().int().optional(),
+    estimatedCostByMeter: z.lazy(() => EstimatedCostByMeter$outboundSchema)
+      .optional(),
+    ttftMs: z.lazy(() => TtftMs$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       inputTokens: "input_tokens",
       outputTokens: "output_tokens",
       estimatedCost: "estimated_cost",
+      cachedInputTokens: "cached_input_tokens",
+      estimatedCostByMeter: "estimated_cost_by_meter",
+      ttftMs: "ttft_ms",
     });
   })
 );

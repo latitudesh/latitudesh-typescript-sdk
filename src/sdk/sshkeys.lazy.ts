@@ -7,6 +7,7 @@ import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 let sshKeysList$module:
   | Promise<typeof import("../funcs/sshKeysList.js")>
@@ -250,8 +251,8 @@ export class SSHKeys extends ClientSDK {
   async listAll(
     request?: operations.GetSshKeysRequest | undefined,
     options?: RequestOptions,
-  ): Promise<models.SshKeys> {
-    return unwrapAsync(sshKeysListAll(
+  ): Promise<PageIterator<operations.GetSshKeysResponse, { page: number }>> {
+    return unwrapResultIterator(sshKeysListAll(
       this,
       request,
       options,

@@ -31,7 +31,7 @@ Lists all object storages from a team.`,
         };
       }
 
-      const value = result.value;
+      const value = result.value.result;
 
       return formatResult(value, apiCall);
     },

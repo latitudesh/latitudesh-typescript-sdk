@@ -170,6 +170,15 @@ export type ServerDataCredentials = {
   expiresAt?: Date | null | undefined;
 };
 
+/**
+ * **Preview.** The VPC this server is in, or null.
+ */
+export type ServerDataVpc = {
+  id?: string | undefined;
+  privateIpv4?: string | undefined;
+  name?: string | undefined;
+};
+
 export type ServerDataAttributes = {
   tags?: Array<ServerDataTag> | undefined;
   hostname?: string | undefined;
@@ -229,6 +238,9 @@ export type ServerDataAttributes = {
    */
   features?: Array<string> | null | undefined;
   rescueAllowed?: boolean | undefined;
+  /**
+   * The public IPv4. For a server in a VPC, its floating public IP, or null without one.
+   */
   primaryIpv4?: string | null | undefined;
   primaryIpv6?: string | null | undefined;
   createdAt?: string | null | undefined;
@@ -244,6 +256,10 @@ export type ServerDataAttributes = {
   credentials?: ServerDataCredentials | null | undefined;
   project?: ProjectInclude | undefined;
   team?: TeamInclude | undefined;
+  /**
+   * **Preview.** The VPC this server is in, or null.
+   */
+  vpc?: ServerDataVpc | null | undefined;
 };
 
 export type ServerData = {
@@ -848,6 +864,59 @@ export function serverDataCredentialsFromJSON(
 }
 
 /** @internal */
+export const ServerDataVpc$inboundSchema: z.ZodType<
+  ServerDataVpc,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string().optional(),
+    private_ipv4: z.string().optional(),
+    name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "private_ipv4": "privateIpv4",
+    });
+  })
+);
+/** @internal */
+export type ServerDataVpc$Outbound = {
+  id?: string | undefined;
+  private_ipv4?: string | undefined;
+  name?: string | undefined;
+};
+
+/** @internal */
+export const ServerDataVpc$outboundSchema: z.ZodType<
+  ServerDataVpc$Outbound,
+  z.ZodTypeDef,
+  ServerDataVpc
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string().optional(),
+    privateIpv4: z.string().optional(),
+    name: z.string().optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      privateIpv4: "private_ipv4",
+    });
+  })
+);
+
+export function serverDataVpcToJSON(serverDataVpc: ServerDataVpc): string {
+  return JSON.stringify(ServerDataVpc$outboundSchema.parse(serverDataVpc));
+}
+export function serverDataVpcFromJSON(
+  jsonString: string,
+): SafeParseResult<ServerDataVpc, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ServerDataVpc$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ServerDataVpc' from JSON`,
+  );
+}
+
+/** @internal */
 export const ServerDataAttributes$inboundSchema: z.ZodType<
   ServerDataAttributes,
   z.ZodTypeDef,
@@ -886,6 +955,7 @@ export const ServerDataAttributes$inboundSchema: z.ZodType<
       .optional(),
     project: ProjectInclude$inboundSchema.optional(),
     team: TeamInclude$inboundSchema.optional(),
+    vpc: z.nullable(z.lazy(() => ServerDataVpc$inboundSchema)).optional(),
   }).transform((v) => {
     return remap$(v, {
       "ipmi_status": "ipmiStatus",
@@ -933,6 +1003,7 @@ export type ServerDataAttributes$Outbound = {
   credentials?: ServerDataCredentials$Outbound | null | undefined;
   project?: ProjectInclude$Outbound | undefined;
   team?: TeamInclude$Outbound | undefined;
+  vpc?: ServerDataVpc$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -974,6 +1045,7 @@ export const ServerDataAttributes$outboundSchema: z.ZodType<
       .optional(),
     project: ProjectInclude$outboundSchema.optional(),
     team: TeamInclude$outboundSchema.optional(),
+    vpc: z.nullable(z.lazy(() => ServerDataVpc$outboundSchema)).optional(),
   }).transform((v) => {
     return remap$(v, {
       ipmiStatus: "ipmi_status",

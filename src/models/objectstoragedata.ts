@@ -29,19 +29,21 @@ export type ObjectStorageDataType = ClosedEnum<typeof ObjectStorageDataType>;
 /**
  * Storage class tier
  */
-export const StorageClass = {
+export const ObjectStorageDataStorageClass = {
   Standard: "standard",
   HighPerformance: "high_performance",
 } as const;
 /**
  * Storage class tier
  */
-export type StorageClass = ClosedEnum<typeof StorageClass>;
+export type ObjectStorageDataStorageClass = ClosedEnum<
+  typeof ObjectStorageDataStorageClass
+>;
 
 /**
  * Object lock retention mode
  */
-export const RetentionMode = {
+export const ObjectStorageDataRetentionMode = {
   None: "NONE",
   Compliance: "COMPLIANCE",
   Governance: "GOVERNANCE",
@@ -49,7 +51,16 @@ export const RetentionMode = {
 /**
  * Object lock retention mode
  */
-export type RetentionMode = ClosedEnum<typeof RetentionMode>;
+export type ObjectStorageDataRetentionMode = ClosedEnum<
+  typeof ObjectStorageDataRetentionMode
+>;
+
+export type ObjectStorageDataSite = {
+  id?: string | undefined;
+  name?: string | undefined;
+  slug?: string | undefined;
+  facility?: string | undefined;
+};
 
 /**
  * Region information where the object storage is located
@@ -67,6 +78,7 @@ export type ObjectStorageDataRegion = {
    * Country name
    */
   country?: string | null | undefined;
+  site?: ObjectStorageDataSite | null | undefined;
 };
 
 /**
@@ -77,6 +89,24 @@ export type ObjectStorageDataCredentials = {
    * S3 access key for authentication
    */
   accessKey?: string | undefined;
+};
+
+/**
+ * Delivery of this bucket's access logs to another bucket. Only present when bucket logging is configured.
+ */
+export type ObjectStorageDataBucketLogging = {
+  /**
+   * Bucket that receives the access logs.
+   */
+  storageId?: string | undefined;
+  /**
+   * Prefix for the log objects.
+   */
+  prefix?: string | null | undefined;
+  /**
+   * Format of the log object keys: `SIMPLE_PREFIX`, `PARTITIONED_PREFIX_EVENT_TIME` or `PARTITIONED_PREFIX_DELIVERY_TIME`.
+   */
+  keyFormat?: string | null | undefined;
 };
 
 export type ObjectStorageDataAttributes = {
@@ -91,7 +121,7 @@ export type ObjectStorageDataAttributes = {
   /**
    * Storage class tier
    */
-  storageClass?: StorageClass | undefined;
+  storageClass?: ObjectStorageDataStorageClass | undefined;
   /**
    * Timestamp when the object storage was created
    */
@@ -115,7 +145,7 @@ export type ObjectStorageDataAttributes = {
   /**
    * Object lock retention mode
    */
-  retentionMode?: RetentionMode | null | undefined;
+  retentionMode?: ObjectStorageDataRetentionMode | null | undefined;
   /**
    * Default retention period in days when object lock is enabled
    */
@@ -134,6 +164,10 @@ export type ObjectStorageDataAttributes = {
   credentials?: ObjectStorageDataCredentials | null | undefined;
   project?: ProjectInclude | undefined;
   team?: TeamInclude | undefined;
+  /**
+   * Delivery of this bucket's access logs to another bucket. Only present when bucket logging is configured.
+   */
+  bucketLogging?: ObjectStorageDataBucketLogging | undefined;
 };
 
 export type ObjectStorageData = {
@@ -155,20 +189,78 @@ export const ObjectStorageDataType$outboundSchema: z.ZodNativeEnum<
 > = ObjectStorageDataType$inboundSchema;
 
 /** @internal */
-export const StorageClass$inboundSchema: z.ZodNativeEnum<typeof StorageClass> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(StorageClass));
+export const ObjectStorageDataStorageClass$inboundSchema: z.ZodNativeEnum<
+  typeof ObjectStorageDataStorageClass
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ObjectStorageDataStorageClass)
+);
 /** @internal */
-export const StorageClass$outboundSchema: z.ZodNativeEnum<typeof StorageClass> =
-  StorageClass$inboundSchema;
+export const ObjectStorageDataStorageClass$outboundSchema: z.ZodNativeEnum<
+  typeof ObjectStorageDataStorageClass
+> = ObjectStorageDataStorageClass$inboundSchema;
 
 /** @internal */
-export const RetentionMode$inboundSchema: z.ZodNativeEnum<
-  typeof RetentionMode
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(RetentionMode));
+export const ObjectStorageDataRetentionMode$inboundSchema: z.ZodNativeEnum<
+  typeof ObjectStorageDataRetentionMode
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ObjectStorageDataRetentionMode)
+);
 /** @internal */
-export const RetentionMode$outboundSchema: z.ZodNativeEnum<
-  typeof RetentionMode
-> = RetentionMode$inboundSchema;
+export const ObjectStorageDataRetentionMode$outboundSchema: z.ZodNativeEnum<
+  typeof ObjectStorageDataRetentionMode
+> = ObjectStorageDataRetentionMode$inboundSchema;
+
+/** @internal */
+export const ObjectStorageDataSite$inboundSchema: z.ZodType<
+  ObjectStorageDataSite,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string().optional(),
+    name: z.string().optional(),
+    slug: z.string().optional(),
+    facility: z.string().optional(),
+  })
+);
+/** @internal */
+export type ObjectStorageDataSite$Outbound = {
+  id?: string | undefined;
+  name?: string | undefined;
+  slug?: string | undefined;
+  facility?: string | undefined;
+};
+
+/** @internal */
+export const ObjectStorageDataSite$outboundSchema: z.ZodType<
+  ObjectStorageDataSite$Outbound,
+  z.ZodTypeDef,
+  ObjectStorageDataSite
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    id: z.string().optional(),
+    name: z.string().optional(),
+    slug: z.string().optional(),
+    facility: z.string().optional(),
+  })
+);
+
+export function objectStorageDataSiteToJSON(
+  objectStorageDataSite: ObjectStorageDataSite,
+): string {
+  return JSON.stringify(
+    ObjectStorageDataSite$outboundSchema.parse(objectStorageDataSite),
+  );
+}
+export function objectStorageDataSiteFromJSON(
+  jsonString: string,
+): SafeParseResult<ObjectStorageDataSite, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ObjectStorageDataSite$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ObjectStorageDataSite' from JSON`,
+  );
+}
 
 /** @internal */
 export const ObjectStorageDataRegion$inboundSchema: z.ZodType<
@@ -180,6 +272,8 @@ export const ObjectStorageDataRegion$inboundSchema: z.ZodType<
     id: z.string().optional(),
     city: z.string().optional(),
     country: z.nullable(z.string()).optional(),
+    site: z.nullable(z.lazy(() => ObjectStorageDataSite$inboundSchema))
+      .optional(),
   })
 );
 /** @internal */
@@ -187,6 +281,7 @@ export type ObjectStorageDataRegion$Outbound = {
   id?: string | undefined;
   city?: string | undefined;
   country?: string | null | undefined;
+  site?: ObjectStorageDataSite$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -199,6 +294,8 @@ export const ObjectStorageDataRegion$outboundSchema: z.ZodType<
     id: z.string().optional(),
     city: z.string().optional(),
     country: z.nullable(z.string()).optional(),
+    site: z.nullable(z.lazy(() => ObjectStorageDataSite$outboundSchema))
+      .optional(),
   })
 );
 
@@ -273,6 +370,67 @@ export function objectStorageDataCredentialsFromJSON(
 }
 
 /** @internal */
+export const ObjectStorageDataBucketLogging$inboundSchema: z.ZodType<
+  ObjectStorageDataBucketLogging,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    storage_id: z.string().optional(),
+    prefix: z.nullable(z.string()).optional(),
+    key_format: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "storage_id": "storageId",
+      "key_format": "keyFormat",
+    });
+  })
+);
+/** @internal */
+export type ObjectStorageDataBucketLogging$Outbound = {
+  storage_id?: string | undefined;
+  prefix?: string | null | undefined;
+  key_format?: string | null | undefined;
+};
+
+/** @internal */
+export const ObjectStorageDataBucketLogging$outboundSchema: z.ZodType<
+  ObjectStorageDataBucketLogging$Outbound,
+  z.ZodTypeDef,
+  ObjectStorageDataBucketLogging
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    storageId: z.string().optional(),
+    prefix: z.nullable(z.string()).optional(),
+    keyFormat: z.nullable(z.string()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      storageId: "storage_id",
+      keyFormat: "key_format",
+    });
+  })
+);
+
+export function objectStorageDataBucketLoggingToJSON(
+  objectStorageDataBucketLogging: ObjectStorageDataBucketLogging,
+): string {
+  return JSON.stringify(
+    ObjectStorageDataBucketLogging$outboundSchema.parse(
+      objectStorageDataBucketLogging,
+    ),
+  );
+}
+export function objectStorageDataBucketLoggingFromJSON(
+  jsonString: string,
+): SafeParseResult<ObjectStorageDataBucketLogging, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ObjectStorageDataBucketLogging$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ObjectStorageDataBucketLogging' from JSON`,
+  );
+}
+
+/** @internal */
 export const ObjectStorageDataAttributes$inboundSchema: z.ZodType<
   ObjectStorageDataAttributes,
   z.ZodTypeDef,
@@ -281,7 +439,7 @@ export const ObjectStorageDataAttributes$inboundSchema: z.ZodType<
   z.object({
     name: z.string().optional(),
     storage_type: z.string().optional(),
-    storage_class: StorageClass$inboundSchema.optional(),
+    storage_class: ObjectStorageDataStorageClass$inboundSchema.optional(),
     created_at: z.nullable(
       z.string().datetime({ offset: true }).transform(v => new Date(v)),
     ).optional(),
@@ -289,7 +447,8 @@ export const ObjectStorageDataAttributes$inboundSchema: z.ZodType<
     endpoint: z.string().optional(),
     versioning: z.nullable(z.boolean()).optional(),
     locking: z.nullable(z.boolean()).optional(),
-    retention_mode: z.nullable(RetentionMode$inboundSchema).optional(),
+    retention_mode: z.nullable(ObjectStorageDataRetentionMode$inboundSchema)
+      .optional(),
     retention_period: z.nullable(z.number().int()).optional(),
     source: z.string().optional(),
     region: z.nullable(z.lazy(() => ObjectStorageDataRegion$inboundSchema))
@@ -299,6 +458,8 @@ export const ObjectStorageDataAttributes$inboundSchema: z.ZodType<
     ).optional(),
     project: ProjectInclude$inboundSchema.optional(),
     team: TeamInclude$inboundSchema.optional(),
+    bucket_logging: z.lazy(() => ObjectStorageDataBucketLogging$inboundSchema)
+      .optional(),
   }).transform((v) => {
     return remap$(v, {
       "storage_type": "storageType",
@@ -307,6 +468,7 @@ export const ObjectStorageDataAttributes$inboundSchema: z.ZodType<
       "bucket_name": "bucketName",
       "retention_mode": "retentionMode",
       "retention_period": "retentionPeriod",
+      "bucket_logging": "bucketLogging",
     });
   })
 );
@@ -327,6 +489,7 @@ export type ObjectStorageDataAttributes$Outbound = {
   credentials?: ObjectStorageDataCredentials$Outbound | null | undefined;
   project?: ProjectInclude$Outbound | undefined;
   team?: TeamInclude$Outbound | undefined;
+  bucket_logging?: ObjectStorageDataBucketLogging$Outbound | undefined;
 };
 
 /** @internal */
@@ -338,13 +501,14 @@ export const ObjectStorageDataAttributes$outboundSchema: z.ZodType<
   z.object({
     name: z.string().optional(),
     storageType: z.string().optional(),
-    storageClass: StorageClass$outboundSchema.optional(),
+    storageClass: ObjectStorageDataStorageClass$outboundSchema.optional(),
     createdAt: z.nullable(z.date().transform(v => v.toISOString())).optional(),
     bucketName: z.string().optional(),
     endpoint: z.string().optional(),
     versioning: z.nullable(z.boolean()).optional(),
     locking: z.nullable(z.boolean()).optional(),
-    retentionMode: z.nullable(RetentionMode$outboundSchema).optional(),
+    retentionMode: z.nullable(ObjectStorageDataRetentionMode$outboundSchema)
+      .optional(),
     retentionPeriod: z.nullable(z.number().int()).optional(),
     source: z.string().optional(),
     region: z.nullable(z.lazy(() => ObjectStorageDataRegion$outboundSchema))
@@ -354,6 +518,8 @@ export const ObjectStorageDataAttributes$outboundSchema: z.ZodType<
     ).optional(),
     project: ProjectInclude$outboundSchema.optional(),
     team: TeamInclude$outboundSchema.optional(),
+    bucketLogging: z.lazy(() => ObjectStorageDataBucketLogging$outboundSchema)
+      .optional(),
   }).transform((v) => {
     return remap$(v, {
       storageType: "storage_type",
@@ -362,6 +528,7 @@ export const ObjectStorageDataAttributes$outboundSchema: z.ZodType<
       bucketName: "bucket_name",
       retentionMode: "retention_mode",
       retentionPeriod: "retention_period",
+      bucketLogging: "bucket_logging",
     });
   })
 );

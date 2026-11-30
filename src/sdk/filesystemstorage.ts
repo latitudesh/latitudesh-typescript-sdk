@@ -10,9 +10,9 @@ import { filesystemStorageGetFilesystemAttachment } from "../funcs/filesystemSto
 import { filesystemStorageListFilesystems } from "../funcs/filesystemStorageListFilesystems.js";
 import { filesystemStorageUpdateFilesystem } from "../funcs/filesystemStorageUpdateFilesystem.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
-import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 export class FilesystemStorage extends ClientSDK {
   /**
@@ -41,8 +41,10 @@ export class FilesystemStorage extends ClientSDK {
   async listFilesystems(
     request?: operations.ListFilesystemsRequest | undefined,
     options?: RequestOptions,
-  ): Promise<models.Filesystems> {
-    return unwrapAsync(filesystemStorageListFilesystems(
+  ): Promise<
+    PageIterator<operations.ListFilesystemsResponse, { page: number }>
+  > {
+    return unwrapResultIterator(filesystemStorageListFilesystems(
       this,
       request,
       options,
@@ -70,7 +72,7 @@ export class FilesystemStorage extends ClientSDK {
    * Update filesystem
    *
    * @remarks
-   * Allow you to upgrade the size of a filesystem.
+   * Increases the size of a filesystem. Filesystems cannot be shrunk.
    */
   async updateFilesystem(
     request: operations.UpdateFilesystemRequest,

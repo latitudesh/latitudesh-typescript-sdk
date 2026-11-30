@@ -164,9 +164,6 @@ async function $do(
     M.jsonErr(422, errors.ErrorObject$inboundSchema, {
       ctype: "application/vnd.api+json",
     }),
-    M.jsonErr(503, errors.ErrorObject$inboundSchema, {
-      ctype: "application/vnd.api+json",
-    }),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

@@ -315,6 +315,11 @@ run();
 * [postInferenceApiKey](docs/sdks/inference/README.md#postinferenceapikey) - Create an inference API key
 * [deleteInferenceApiKey](docs/sdks/inference/README.md#deleteinferenceapikey) - Revoke an inference API key
 * [getInferenceUsage](docs/sdks/inference/README.md#getinferenceusage) - Get inference usage for a project
+* [getInferenceEndpoints](docs/sdks/inference/README.md#getinferenceendpoints) - List dedicated inference endpoints
+* [postInferenceEndpoint](docs/sdks/inference/README.md#postinferenceendpoint) - Order a dedicated inference endpoint
+* [getInferenceEndpoint](docs/sdks/inference/README.md#getinferenceendpoint) - Retrieve a dedicated inference endpoint
+* [deleteInferenceEndpoint](docs/sdks/inference/README.md#deleteinferenceendpoint) - Delete a dedicated inference endpoint
+* [patchInferenceEndpoint](docs/sdks/inference/README.md#patchinferenceendpoint) - Scale a dedicated inference endpoint
 
 ### [IpAddresses](docs/sdks/ipaddresses/README.md)
 
@@ -353,7 +358,7 @@ run();
 
 * [showManagedDatabaseMetrics](docs/sdks/manageddatabases/README.md#showmanageddatabasemetrics) - Show managed database metrics
 * [listManagedDatabases](docs/sdks/manageddatabases/README.md#listmanageddatabases) - List managed databases
-* [createManagedDatabase](docs/sdks/manageddatabases/README.md#createmanageddatabase) - Create a managed database
+* [~~createManagedDatabase~~](docs/sdks/manageddatabases/README.md#createmanageddatabase) - Create a managed database :warning: **Deprecated**
 * [showManagedDatabase](docs/sdks/manageddatabases/README.md#showmanageddatabase) - Show a managed database
 * [destroyManagedDatabase](docs/sdks/manageddatabases/README.md#destroymanageddatabase) - Destroy a managed database
 * [updateManagedDatabase](docs/sdks/manageddatabases/README.md#updatemanageddatabase) - Update a managed database
@@ -367,14 +372,15 @@ run();
 ### [ObjectStorage](docs/sdks/objectstorage/README.md)
 
 * [getStorageUsage](docs/sdks/objectstorage/README.md#getstorageusage) - List storage usage
-* [postStorageAccessKeys](docs/sdks/objectstorage/README.md#poststorageaccesskeys) - Create access key
 * [getStorageAccessKeys](docs/sdks/objectstorage/README.md#getstorageaccesskeys) - List access keys
+* [postStorageAccessKeys](docs/sdks/objectstorage/README.md#poststorageaccesskeys) - Create access key
 * [deleteStorageAccessKeysUsername](docs/sdks/objectstorage/README.md#deletestorageaccesskeysusername) - Delete access key
 * [getStorageBucketAccessKeys](docs/sdks/objectstorage/README.md#getstoragebucketaccesskeys) - List bucket access keys
 * [getStorageBuckets](docs/sdks/objectstorage/README.md#getstoragebuckets) - List buckets
 * [postStorageBuckets](docs/sdks/objectstorage/README.md#poststoragebuckets) - Create bucket
 * [getStorageBucket](docs/sdks/objectstorage/README.md#getstoragebucket) - Retrieve bucket
 * [deleteStorageBuckets](docs/sdks/objectstorage/README.md#deletestoragebuckets) - Delete bucket
+* [patchStorageBuckets](docs/sdks/objectstorage/README.md#patchstoragebuckets) - Update bucket
 * [getStorageBucketLifecycleRules](docs/sdks/objectstorage/README.md#getstoragebucketlifecyclerules) - List lifecycle rules
 * [postStorageBucketLifecycleRules](docs/sdks/objectstorage/README.md#poststoragebucketlifecyclerules) - Create lifecycle rule
 * [getStorageBucketLifecycleRule](docs/sdks/objectstorage/README.md#getstoragebucketlifecyclerule) - Retrieve lifecycle rule
@@ -557,6 +563,8 @@ run();
 * [listVirtualMachineNetworkAttachments](docs/sdks/virtualmachines/README.md#listvirtualmachinenetworkattachments) - List VM network attachments
 * [createVirtualMachineNetworkAttachment](docs/sdks/virtualmachines/README.md#createvirtualmachinenetworkattachment) - Attach a network to a VM
 * [destroyVirtualMachineNetworkAttachment](docs/sdks/virtualmachines/README.md#destroyvirtualmachinenetworkattachment) - Detach a network from a VM
+* [lockVirtualMachine](docs/sdks/virtualmachines/README.md#lockvirtualmachine) - Lock virtual machine
+* [unlockVirtualMachine](docs/sdks/virtualmachines/README.md#unlockvirtualmachine) - Unlock virtual machine
 
 ### [VirtualNetworks](docs/sdks/virtualnetworks/README.md)
 
@@ -632,10 +640,15 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`firewallsListAssignments`](docs/sdks/firewalls/README.md#listassignments) - Firewall assignments
 - [`firewallsUpdate`](docs/sdks/firewalls/README.md#update) - Update firewall
 - [`inferenceDeleteInferenceApiKey`](docs/sdks/inference/README.md#deleteinferenceapikey) - Revoke an inference API key
+- [`inferenceDeleteInferenceEndpoint`](docs/sdks/inference/README.md#deleteinferenceendpoint) - Delete a dedicated inference endpoint
 - [`inferenceGetInferenceApiKeys`](docs/sdks/inference/README.md#getinferenceapikeys) - List inference API keys
+- [`inferenceGetInferenceEndpoint`](docs/sdks/inference/README.md#getinferenceendpoint) - Retrieve a dedicated inference endpoint
+- [`inferenceGetInferenceEndpoints`](docs/sdks/inference/README.md#getinferenceendpoints) - List dedicated inference endpoints
 - [`inferenceGetInferenceModels`](docs/sdks/inference/README.md#getinferencemodels) - List available inference models
 - [`inferenceGetInferenceUsage`](docs/sdks/inference/README.md#getinferenceusage) - Get inference usage for a project
+- [`inferencePatchInferenceEndpoint`](docs/sdks/inference/README.md#patchinferenceendpoint) - Scale a dedicated inference endpoint
 - [`inferencePostInferenceApiKey`](docs/sdks/inference/README.md#postinferenceapikey) - Create an inference API key
+- [`inferencePostInferenceEndpoint`](docs/sdks/inference/README.md#postinferenceendpoint) - Order a dedicated inference endpoint
 - [`ipAddressesGet`](docs/sdks/ipaddresses/README.md#get) - Retrieve an IP
 - [`ipAddressesList`](docs/sdks/ipaddresses/README.md#list) - List IPs
 - [`lksCreateLKSCluster`](docs/sdks/lks/README.md#createlkscluster) - Create an LKS cluster
@@ -653,7 +666,6 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`lksListLKSSites`](docs/sdks/lks/README.md#listlkssites) - List sites available for LKS
 - [`lksUpdateLKSCluster`](docs/sdks/lks/README.md#updatelkscluster) - Update an LKS cluster
 - [`lksUpdateLKSNodePool`](docs/sdks/lks/README.md#updatelksnodepool) - Update a node pool
-- [`managedDatabasesCreateManagedDatabase`](docs/sdks/manageddatabases/README.md#createmanageddatabase) - Create a managed database
 - [`managedDatabasesDestroyManagedDatabase`](docs/sdks/manageddatabases/README.md#destroymanageddatabase) - Destroy a managed database
 - [`managedDatabasesListManagedDatabaseBackups`](docs/sdks/manageddatabases/README.md#listmanageddatabasebackups) - List managed database backups
 - [`managedDatabasesListManagedDatabases`](docs/sdks/manageddatabases/README.md#listmanageddatabases) - List managed databases
@@ -674,6 +686,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`objectStorageGetStorageBuckets`](docs/sdks/objectstorage/README.md#getstoragebuckets) - List buckets
 - [`objectStorageGetStorageUsage`](docs/sdks/objectstorage/README.md#getstorageusage) - List storage usage
 - [`objectStoragePatchStorageBucketLifecycleRule`](docs/sdks/objectstorage/README.md#patchstoragebucketlifecyclerule) - Update lifecycle rule
+- [`objectStoragePatchStorageBuckets`](docs/sdks/objectstorage/README.md#patchstoragebuckets) - Update bucket
 - [`objectStoragePostStorageAccessKeys`](docs/sdks/objectstorage/README.md#poststorageaccesskeys) - Create access key
 - [`objectStoragePostStorageBucketLifecycleRules`](docs/sdks/objectstorage/README.md#poststoragebucketlifecyclerules) - Create lifecycle rule
 - [`objectStoragePostStorageBuckets`](docs/sdks/objectstorage/README.md#poststoragebuckets) - Create bucket
@@ -775,7 +788,9 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`virtualMachinesGet`](docs/sdks/virtualmachines/README.md#get) - Retrieve VM
 - [`virtualMachinesList`](docs/sdks/virtualmachines/README.md#list) - List VMs
 - [`virtualMachinesListVirtualMachineNetworkAttachments`](docs/sdks/virtualmachines/README.md#listvirtualmachinenetworkattachments) - List VM network attachments
+- [`virtualMachinesLockVirtualMachine`](docs/sdks/virtualmachines/README.md#lockvirtualmachine) - Lock virtual machine
 - [`virtualMachinesShowVirtualMachineMetrics`](docs/sdks/virtualmachines/README.md#showvirtualmachinemetrics) - Retrieve VM metrics
+- [`virtualMachinesUnlockVirtualMachine`](docs/sdks/virtualmachines/README.md#unlockvirtualmachine) - Unlock virtual machine
 - [`virtualMachinesUpdateVirtualMachine`](docs/sdks/virtualmachines/README.md#updatevirtualmachine) - Update VM
 - [`virtualNetworksDelete`](docs/sdks/virtualnetworks/README.md#delete) - Delete VLAN
 - ~~[`blockStorageMountVolume`](docs/sdks/blockstorage/README.md#mountvolume)~~ - Mount volume (deprecated) :warning: **Deprecated**
@@ -786,6 +801,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - ~~[`kubernetesClustersListKubernetesAvailableVersions`](docs/sdks/kubernetesclusters/README.md#listkubernetesavailableversions)~~ - List Available Kubernetes Versions :warning: **Deprecated**
 - ~~[`kubernetesClustersListKubernetesClusters`](docs/sdks/kubernetesclusters/README.md#listkubernetesclusters)~~ - List Kubernetes Clusters :warning: **Deprecated**
 - ~~[`kubernetesClustersUpdateKubernetesCluster`](docs/sdks/kubernetesclusters/README.md#updatekubernetescluster)~~ - Update Kubernetes Cluster :warning: **Deprecated**
+- ~~[`managedDatabasesCreateManagedDatabase`](docs/sdks/manageddatabases/README.md#createmanageddatabase)~~ - Create a managed database :warning: **Deprecated**
 - ~~[`projectsSshKeysPostProjectSshKey`](docs/sdks/projectssshkeys/README.md#postprojectsshkey)~~ - Create SSH Key :warning: **Deprecated**
 - ~~[`sshKeysGet`](docs/sdks/sshkeys/README.md#get)~~ - Retrieve Project SSH Key :warning: **Deprecated**
 - ~~[`sshKeysList`](docs/sdks/sshkeys/README.md#list)~~ - List SSH Keys :warning: **Deprecated**
@@ -820,7 +836,9 @@ const latitudesh = new Latitudesh({
 });
 
 async function run() {
-  const result = await latitudesh.events.list({});
+  const result = await latitudesh.inference.getInferenceEndpoints({
+    projectId: "proj_vYAZqG3pqMQ94",
+  });
 
   for await (const page of result) {
     console.log(page);
@@ -962,7 +980,7 @@ run();
 
 
 **Inherit from [`LatitudeshError`](./src/models/errors/latitudesherror.ts)**:
-* [`ErrorObject`](./src/models/errors/errorobject.ts): Applicable to 74 of 216 methods.*
+* [`ErrorObject`](./src/models/errors/errorobject.ts): Applicable to 70 of 224 methods.*
 * [`ResponseValidationError`](./src/models/errors/responsevalidationerror.ts): Type mismatch between the data returned from the server and the structure expected by the SDK. See `error.rawValue` for the raw value and `error.pretty()` for a nicely formatted multi-line string.
 
 </details>

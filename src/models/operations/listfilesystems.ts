@@ -7,12 +7,33 @@ import { remap as remap$ } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import * as models from "../index.js";
 
 export type ListFilesystemsRequest = {
   /**
    * The project ID or Slug to filter by
    */
   filterProject?: string | undefined;
+  /**
+   * The name to filter by (case-insensitive exact match)
+   */
+  filterName?: string | undefined;
+  /**
+   * Number of items to return per page
+   */
+  pageSize?: number | undefined;
+  /**
+   * Page number to return (starts at 1)
+   */
+  pageNumber?: number | undefined;
+  /**
+   * Request aggregate stats in the response `meta`. Use `count` to get the total number of records, returned as `meta.stats.total.count`.
+   */
+  statsTotal?: string | undefined;
+};
+
+export type ListFilesystemsResponse = {
+  result: models.Filesystems;
 };
 
 /** @internal */
@@ -23,15 +44,27 @@ export const ListFilesystemsRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     "filter[project]": z.string().optional(),
+    "filter[name]": z.string().optional(),
+    "page[size]": z.number().int().default(50),
+    "page[number]": z.number().int().default(1),
+    "stats[total]": z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       "filter[project]": "filterProject",
+      "filter[name]": "filterName",
+      "page[size]": "pageSize",
+      "page[number]": "pageNumber",
+      "stats[total]": "statsTotal",
     });
   })
 );
 /** @internal */
 export type ListFilesystemsRequest$Outbound = {
   "filter[project]"?: string | undefined;
+  "filter[name]"?: string | undefined;
+  "page[size]": number;
+  "page[number]": number;
+  "stats[total]"?: string | undefined;
 };
 
 /** @internal */
@@ -42,9 +75,17 @@ export const ListFilesystemsRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     filterProject: z.string().optional(),
+    filterName: z.string().optional(),
+    pageSize: z.number().int().default(50),
+    pageNumber: z.number().int().default(1),
+    statsTotal: z.string().optional(),
   }).transform((v) => {
     return remap$(v, {
       filterProject: "filter[project]",
+      filterName: "filter[name]",
+      pageSize: "page[size]",
+      pageNumber: "page[number]",
+      statsTotal: "stats[total]",
     });
   })
 );
@@ -63,5 +104,56 @@ export function listFilesystemsRequestFromJSON(
     jsonString,
     (x) => ListFilesystemsRequest$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'ListFilesystemsRequest' from JSON`,
+  );
+}
+
+/** @internal */
+export const ListFilesystemsResponse$inboundSchema: z.ZodType<
+  ListFilesystemsResponse,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    Result: models.Filesystems$inboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      "Result": "result",
+    });
+  })
+);
+/** @internal */
+export type ListFilesystemsResponse$Outbound = {
+  Result: models.Filesystems$Outbound;
+};
+
+/** @internal */
+export const ListFilesystemsResponse$outboundSchema: z.ZodType<
+  ListFilesystemsResponse$Outbound,
+  z.ZodTypeDef,
+  ListFilesystemsResponse
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    result: models.Filesystems$outboundSchema,
+  }).transform((v) => {
+    return remap$(v, {
+      result: "Result",
+    });
+  })
+);
+
+export function listFilesystemsResponseToJSON(
+  listFilesystemsResponse: ListFilesystemsResponse,
+): string {
+  return JSON.stringify(
+    ListFilesystemsResponse$outboundSchema.parse(listFilesystemsResponse),
+  );
+}
+export function listFilesystemsResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<ListFilesystemsResponse, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ListFilesystemsResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListFilesystemsResponse' from JSON`,
   );
 }

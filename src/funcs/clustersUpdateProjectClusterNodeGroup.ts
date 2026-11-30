@@ -29,7 +29,7 @@ import { Result } from "../types/fp.js";
  * Update a cluster node group
  *
  * @remarks
- * Changes the attributes sent of one of your cluster's node groups. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements need to be signed again. Needs an owner, administrator or collaborator.
+ * Changes the attributes sent of one of your cluster's node groups. Only available for projects that have a GPU cluster; any other project answers 404 PROJECT_NOT_A_CLUSTER. Signed requirements are locked and answer 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them. Needs an owner, administrator or collaborator.
  */
 export function clustersUpdateProjectClusterNodeGroup(
   client: LatitudeshCore,
@@ -175,7 +175,7 @@ async function $do(
     M.json(200, models.ClusterNodeGroup$inboundSchema, {
       ctype: "application/vnd.api+json",
     }),
-    M.fail([403, 404, 422, "4XX"]),
+    M.fail([403, 404, 409, 422, "4XX"]),
     M.fail("5XX"),
   )(response, req);
   if (!result.ok) {

@@ -12,6 +12,7 @@ let value: GetUserProfileResponse = {};
 
 ## Fields
 
-| Field                               | Type                                | Required                            | Description                         |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| `data`                              | [models.User](../../models/user.md) | :heavy_minus_sign:                  | N/A                                 |
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `data`                                                                         | [models.User](../../models/user.md)                                            | :heavy_minus_sign:                                                             | N/A                                                                            |
+| `meta`                                                                         | [operations.GetUserProfileMeta](../../models/operations/getuserprofilemeta.md) | :heavy_minus_sign:                                                             | N/A                                                                            |
