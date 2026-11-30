@@ -9,6 +9,9 @@ let value: ManagedDatabases = {
   data: [
     {
       id: "db_a1b2c3d4",
+      attributes: {
+        status: "running",
+      },
     },
   ],
 };

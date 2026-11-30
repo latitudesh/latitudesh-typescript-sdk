@@ -15,6 +15,7 @@ import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 export class SSHKeys extends ClientSDK {
   /**
@@ -102,8 +103,8 @@ export class SSHKeys extends ClientSDK {
   async listAll(
     request?: operations.GetSshKeysRequest | undefined,
     options?: RequestOptions,
-  ): Promise<models.SshKeys> {
-    return unwrapAsync(sshKeysListAll(
+  ): Promise<PageIterator<operations.GetSshKeysResponse, { page: number }>> {
+    return unwrapResultIterator(sshKeysListAll(
       this,
       request,
       options,

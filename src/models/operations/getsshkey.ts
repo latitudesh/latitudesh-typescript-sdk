@@ -13,11 +13,14 @@ export type GetSshKeyRequest = {
   sshKeyId: string;
 };
 
+export type GetSshKeyMeta = {};
+
 /**
  * Success
  */
 export type GetSshKeyResponse = {
   data?: models.SshKeyData | undefined;
+  meta?: GetSshKeyMeta | undefined;
 };
 
 /** @internal */
@@ -72,6 +75,35 @@ export function getSshKeyRequestFromJSON(
 }
 
 /** @internal */
+export const GetSshKeyMeta$inboundSchema: z.ZodType<
+  GetSshKeyMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type GetSshKeyMeta$Outbound = {};
+
+/** @internal */
+export const GetSshKeyMeta$outboundSchema: z.ZodType<
+  GetSshKeyMeta$Outbound,
+  z.ZodTypeDef,
+  GetSshKeyMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function getSshKeyMetaToJSON(getSshKeyMeta: GetSshKeyMeta): string {
+  return JSON.stringify(GetSshKeyMeta$outboundSchema.parse(getSshKeyMeta));
+}
+export function getSshKeyMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<GetSshKeyMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetSshKeyMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetSshKeyMeta' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetSshKeyResponse$inboundSchema: z.ZodType<
   GetSshKeyResponse,
   z.ZodTypeDef,
@@ -79,11 +111,13 @@ export const GetSshKeyResponse$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.SshKeyData$inboundSchema.optional(),
+    meta: z.lazy(() => GetSshKeyMeta$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type GetSshKeyResponse$Outbound = {
   data?: models.SshKeyData$Outbound | undefined;
+  meta?: GetSshKeyMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -94,6 +128,7 @@ export const GetSshKeyResponse$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.SshKeyData$outboundSchema.optional(),
+    meta: z.lazy(() => GetSshKeyMeta$outboundSchema).optional(),
   })
 );
 

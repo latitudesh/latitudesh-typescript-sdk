@@ -52,6 +52,10 @@ export type VirtualMachineBackupAttributesAttributes = {
   virtualMachine?: VirtualMachineBackupAttributesVirtualMachine | undefined;
   team?: TeamInclude | undefined;
   project?: ProjectInclude | undefined;
+  /**
+   * Backup completion percentage (0-100) reported by the hypervisor. Null until the first progress update is recorded.
+   */
+  progress?: number | null | undefined;
 };
 
 export type VirtualMachineBackupAttributes = {
@@ -156,6 +160,7 @@ export const VirtualMachineBackupAttributesAttributes$inboundSchema: z.ZodType<
     ).optional(),
     team: TeamInclude$inboundSchema.optional(),
     project: ProjectInclude$inboundSchema.optional(),
+    progress: z.nullable(z.number().int()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "size_bytes": "sizeBytes",
@@ -178,6 +183,7 @@ export type VirtualMachineBackupAttributesAttributes$Outbound = {
     | undefined;
   team?: TeamInclude$Outbound | undefined;
   project?: ProjectInclude$Outbound | undefined;
+  progress?: number | null | undefined;
 };
 
 /** @internal */
@@ -197,6 +203,7 @@ export const VirtualMachineBackupAttributesAttributes$outboundSchema: z.ZodType<
     ).optional(),
     team: TeamInclude$outboundSchema.optional(),
     project: ProjectInclude$outboundSchema.optional(),
+    progress: z.nullable(z.number().int()).optional(),
   }).transform((v) => {
     return remap$(v, {
       sizeBytes: "size_bytes",

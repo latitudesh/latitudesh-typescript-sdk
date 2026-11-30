@@ -12,6 +12,9 @@ let value: ManagedDatabasePayloadData = {
     region: "ASH",
     plan: "db.psql.small",
     engine: "postgres",
+    recovery: {
+      sourceDatabaseName: "<value>",
+    },
     replicaRegions: [
       "MIA",
       "DAL",

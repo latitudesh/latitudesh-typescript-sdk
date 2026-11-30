@@ -3,11 +3,11 @@
  */
 
 import { objectStoragePostStorageAccessKeys } from "../../funcs/objectStoragePostStorageAccessKeys.js";
-import * as operations from "../../models/operations/index.js";
+import * as models from "../../models/index.js";
 import { formatResult, ToolDefinition } from "../tools.js";
 
 const args = {
-  request: operations.PostStorageAccessKeysRequest$inboundSchema,
+  request: models.ObjectStorageAccessKeyPayload$inboundSchema,
 };
 
 export const tool$objectStoragePostStorageAccessKeys: ToolDefinition<

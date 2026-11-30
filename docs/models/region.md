@@ -25,3 +25,4 @@ let value: Region = {
 | Field                                          | Type                                           | Required                                       | Description                                    |
 | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
 | `data`                                         | [models.DataRegions](../models/dataregions.md) | :heavy_minus_sign:                             | N/A                                            |
+| `meta`                                         | [models.RegionMeta](../models/regionmeta.md)   | :heavy_minus_sign:                             | N/A                                            |

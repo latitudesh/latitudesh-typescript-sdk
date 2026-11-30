@@ -45,6 +45,11 @@ export class ManagedDatabases extends ClientSDK {
 
   /**
    * Create a managed database
+   *
+   * @remarks
+   * Managed Databases is in maintenance mode: new databases can no longer be created. This endpoint only accepts restores, which require `recovery.sourceDatabaseName` pointing to an existing database in the project.
+   *
+   * @deprecated method: This will be removed in a future release, please migrate away from it as soon as possible.
    */
   async createManagedDatabase(
     request: models.ManagedDatabasePayload,

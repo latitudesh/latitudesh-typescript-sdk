@@ -12,9 +12,16 @@ import {
   ObjectStorageData$Outbound,
   ObjectStorageData$outboundSchema,
 } from "./objectstoragedata.js";
+import {
+  PaginationMeta,
+  PaginationMeta$inboundSchema,
+  PaginationMeta$Outbound,
+  PaginationMeta$outboundSchema,
+} from "./paginationmeta.js";
 
 export type ObjectStorages = {
   data?: Array<ObjectStorageData> | undefined;
+  meta?: PaginationMeta | undefined;
 };
 
 /** @internal */
@@ -25,11 +32,13 @@ export const ObjectStorages$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: z.array(ObjectStorageData$inboundSchema).optional(),
+    meta: PaginationMeta$inboundSchema.optional(),
   })
 );
 /** @internal */
 export type ObjectStorages$Outbound = {
   data?: Array<ObjectStorageData$Outbound> | undefined;
+  meta?: PaginationMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -40,6 +49,7 @@ export const ObjectStorages$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: z.array(ObjectStorageData$outboundSchema).optional(),
+    meta: PaginationMeta$outboundSchema.optional(),
   })
 );
 

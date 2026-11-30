@@ -242,7 +242,6 @@ run();
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
 | errors.ErrorObject            | 422                           | application/vnd.api+json      |
-| errors.ErrorObject            | 503                           | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## listFilesystems
@@ -264,7 +263,9 @@ async function run() {
     filterProject: "small-rubber-shirt",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -290,7 +291,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("filesystemStorageListFilesystems failed:", res.error);
   }
@@ -310,7 +313,7 @@ run();
 
 ### Response
 
-**Promise\<[models.Filesystems](../../models/filesystems.md)\>**
+**Promise\<[operations.ListFilesystemsResponse](../../models/operations/listfilesystemsresponse.md)\>**
 
 ### Errors
 
@@ -393,7 +396,7 @@ run();
 
 ## updateFilesystem
 
-Allow you to upgrade the size of a filesystem.
+Increases the size of a filesystem. Filesystems cannot be shrunk.
 
 ### Example Usage
 

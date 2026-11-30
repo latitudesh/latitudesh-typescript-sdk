@@ -370,7 +370,9 @@ async function run() {
     filterTags: "tag_A06EMPEmKXhKBNKgWrv0CRZMN5a,tag_P7xlGZzYNZF4w3YXRrYMU7AjQEAX",
   });
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -396,7 +398,9 @@ async function run() {
   });
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("sshKeysListAll failed:", res.error);
   }
@@ -416,7 +420,7 @@ run();
 
 ### Response
 
-**Promise\<[models.SshKeys](../../models/sshkeys.md)\>**
+**Promise\<[operations.GetSshKeysResponse](../../models/operations/getsshkeysresponse.md)\>**
 
 ### Errors
 

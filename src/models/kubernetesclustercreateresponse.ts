@@ -5,18 +5,26 @@
 import * as z from "zod/v3";
 import { remap as remap$ } from "../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
+import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
+
+export const KubernetesClusterCreateResponseType = {
+  KubernetesClusters: "kubernetes_clusters",
+} as const;
+export type KubernetesClusterCreateResponseType = ClosedEnum<
+  typeof KubernetesClusterCreateResponseType
+>;
 
 export type KubernetesClusterCreateResponseAttributes = {
   /**
    * The cluster name
    */
-  name?: string | undefined;
+  name: string;
   /**
    * The cluster status (always 'provisioning' on creation)
    */
-  status?: string | undefined;
+  status: string;
   /**
    * The URL endpoint for the Kubernetes API server
    */
@@ -27,9 +35,9 @@ export type KubernetesClusterCreateResponseData = {
   /**
    * The cluster ID in hashed format (kc_<hash>)
    */
-  id?: string | undefined;
-  type?: string | undefined;
-  attributes?: KubernetesClusterCreateResponseAttributes | undefined;
+  id: string;
+  type: KubernetesClusterCreateResponseType;
+  attributes: KubernetesClusterCreateResponseAttributes;
 };
 
 /**
@@ -40,14 +48,25 @@ export type KubernetesClusterCreateResponse = {
 };
 
 /** @internal */
+export const KubernetesClusterCreateResponseType$inboundSchema: z.ZodNativeEnum<
+  typeof KubernetesClusterCreateResponseType
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(KubernetesClusterCreateResponseType)
+);
+/** @internal */
+export const KubernetesClusterCreateResponseType$outboundSchema:
+  z.ZodNativeEnum<typeof KubernetesClusterCreateResponseType> =
+    KubernetesClusterCreateResponseType$inboundSchema;
+
+/** @internal */
 export const KubernetesClusterCreateResponseAttributes$inboundSchema: z.ZodType<
   KubernetesClusterCreateResponseAttributes,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    name: z.string().optional(),
-    status: z.string().optional(),
+    name: z.string(),
+    status: z.string(),
     control_plane_endpoint: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -57,8 +76,8 @@ export const KubernetesClusterCreateResponseAttributes$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type KubernetesClusterCreateResponseAttributes$Outbound = {
-  name?: string | undefined;
-  status?: string | undefined;
+  name: string;
+  status: string;
   control_plane_endpoint?: string | null | undefined;
 };
 
@@ -70,8 +89,8 @@ export const KubernetesClusterCreateResponseAttributes$outboundSchema:
     KubernetesClusterCreateResponseAttributes
   > = /* @__PURE__ */ lazySchema$(() =>
     z.object({
-      name: z.string().optional(),
-      status: z.string().optional(),
+      name: z.string(),
+      status: z.string(),
       controlPlaneEndpoint: z.nullable(z.string()).optional(),
     }).transform((v) => {
       return remap$(v, {
@@ -113,18 +132,18 @@ export const KubernetesClusterCreateResponseData$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    id: z.string().optional(),
-    type: z.string().optional(),
+    id: z.string(),
+    type: KubernetesClusterCreateResponseType$inboundSchema,
     attributes: z.lazy(() =>
       KubernetesClusterCreateResponseAttributes$inboundSchema
-    ).optional(),
+    ),
   })
 );
 /** @internal */
 export type KubernetesClusterCreateResponseData$Outbound = {
-  id?: string | undefined;
-  type?: string | undefined;
-  attributes?: KubernetesClusterCreateResponseAttributes$Outbound | undefined;
+  id: string;
+  type: string;
+  attributes: KubernetesClusterCreateResponseAttributes$Outbound;
 };
 
 /** @internal */
@@ -134,11 +153,11 @@ export const KubernetesClusterCreateResponseData$outboundSchema: z.ZodType<
   KubernetesClusterCreateResponseData
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    id: z.string().optional(),
-    type: z.string().optional(),
+    id: z.string(),
+    type: KubernetesClusterCreateResponseType$outboundSchema,
     attributes: z.lazy(() =>
       KubernetesClusterCreateResponseAttributes$outboundSchema
-    ).optional(),
+    ),
   })
 );
 

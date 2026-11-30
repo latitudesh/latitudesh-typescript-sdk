@@ -31,10 +31,14 @@ export type MembershipAttributes = {
 export type MembershipData = {
   id?: string | undefined;
   attributes?: MembershipAttributes | undefined;
+  type?: string | undefined;
 };
+
+export type MembershipMeta = {};
 
 export type Membership = {
   data?: MembershipData | undefined;
+  meta?: MembershipMeta | undefined;
 };
 
 /** @internal */
@@ -143,12 +147,14 @@ export const MembershipData$inboundSchema: z.ZodType<
   z.object({
     id: z.string().optional(),
     attributes: z.lazy(() => MembershipAttributes$inboundSchema).optional(),
+    type: z.string().optional(),
   })
 );
 /** @internal */
 export type MembershipData$Outbound = {
   id?: string | undefined;
   attributes?: MembershipAttributes$Outbound | undefined;
+  type?: string | undefined;
 };
 
 /** @internal */
@@ -160,6 +166,7 @@ export const MembershipData$outboundSchema: z.ZodType<
   z.object({
     id: z.string().optional(),
     attributes: z.lazy(() => MembershipAttributes$outboundSchema).optional(),
+    type: z.string().optional(),
   })
 );
 
@@ -177,6 +184,35 @@ export function membershipDataFromJSON(
 }
 
 /** @internal */
+export const MembershipMeta$inboundSchema: z.ZodType<
+  MembershipMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type MembershipMeta$Outbound = {};
+
+/** @internal */
+export const MembershipMeta$outboundSchema: z.ZodType<
+  MembershipMeta$Outbound,
+  z.ZodTypeDef,
+  MembershipMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function membershipMetaToJSON(membershipMeta: MembershipMeta): string {
+  return JSON.stringify(MembershipMeta$outboundSchema.parse(membershipMeta));
+}
+export function membershipMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<MembershipMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MembershipMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MembershipMeta' from JSON`,
+  );
+}
+
+/** @internal */
 export const Membership$inboundSchema: z.ZodType<
   Membership,
   z.ZodTypeDef,
@@ -184,11 +220,13 @@ export const Membership$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: z.lazy(() => MembershipData$inboundSchema).optional(),
+    meta: z.lazy(() => MembershipMeta$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type Membership$Outbound = {
   data?: MembershipData$Outbound | undefined;
+  meta?: MembershipMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -199,6 +237,7 @@ export const Membership$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: z.lazy(() => MembershipData$outboundSchema).optional(),
+    meta: z.lazy(() => MembershipMeta$outboundSchema).optional(),
   })
 );
 

@@ -12,16 +12,14 @@ import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 /**
  * Backend storage tier of the access key. `standard` targets Wasabi; `high_performance` targets VAST.
  */
-export const DeleteStorageAccessKeysUsernameStorageClass = {
+export const PathParamStorageClass = {
   Standard: "standard",
   HighPerformance: "high_performance",
 } as const;
 /**
  * Backend storage tier of the access key. `standard` targets Wasabi; `high_performance` targets VAST.
  */
-export type DeleteStorageAccessKeysUsernameStorageClass = ClosedEnum<
-  typeof DeleteStorageAccessKeysUsernameStorageClass
->;
+export type PathParamStorageClass = ClosedEnum<typeof PathParamStorageClass>;
 
 export type DeleteStorageAccessKeysUsernameRequest = {
   /**
@@ -31,7 +29,7 @@ export type DeleteStorageAccessKeysUsernameRequest = {
   /**
    * Backend storage tier of the access key. `standard` targets Wasabi; `high_performance` targets VAST.
    */
-  storageClass: DeleteStorageAccessKeysUsernameStorageClass;
+  storageClass: PathParamStorageClass;
   /**
    * Project ID or slug the access key belongs to.
    */
@@ -43,15 +41,13 @@ export type DeleteStorageAccessKeysUsernameRequest = {
 };
 
 /** @internal */
-export const DeleteStorageAccessKeysUsernameStorageClass$inboundSchema:
-  z.ZodNativeEnum<typeof DeleteStorageAccessKeysUsernameStorageClass> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(DeleteStorageAccessKeysUsernameStorageClass)
-    );
+export const PathParamStorageClass$inboundSchema: z.ZodNativeEnum<
+  typeof PathParamStorageClass
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PathParamStorageClass));
 /** @internal */
-export const DeleteStorageAccessKeysUsernameStorageClass$outboundSchema:
-  z.ZodNativeEnum<typeof DeleteStorageAccessKeysUsernameStorageClass> =
-    DeleteStorageAccessKeysUsernameStorageClass$inboundSchema;
+export const PathParamStorageClass$outboundSchema: z.ZodNativeEnum<
+  typeof PathParamStorageClass
+> = PathParamStorageClass$inboundSchema;
 
 /** @internal */
 export const DeleteStorageAccessKeysUsernameRequest$inboundSchema: z.ZodType<
@@ -61,7 +57,7 @@ export const DeleteStorageAccessKeysUsernameRequest$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     username: z.string(),
-    storage_class: DeleteStorageAccessKeysUsernameStorageClass$inboundSchema,
+    storage_class: PathParamStorageClass$inboundSchema,
     project: z.string(),
     region: z.string().optional(),
   }).transform((v) => {
@@ -86,7 +82,7 @@ export const DeleteStorageAccessKeysUsernameRequest$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     username: z.string(),
-    storageClass: DeleteStorageAccessKeysUsernameStorageClass$outboundSchema,
+    storageClass: PathParamStorageClass$outboundSchema,
     project: z.string(),
     region: z.string().optional(),
   }).transform((v) => {

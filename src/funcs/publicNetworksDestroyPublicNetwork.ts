@@ -170,7 +170,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.nil(204, z.void()),
+    M.nil([202, 204], z.void()),
     M.jsonErr([403, 404, 422], errors.ErrorObject$inboundSchema, {
       ctype: "application/vnd.api+json",
     }),

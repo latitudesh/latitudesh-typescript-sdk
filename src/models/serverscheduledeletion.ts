@@ -27,8 +27,11 @@ export type ServerScheduleDeletionData = {
   attributes?: ServerScheduleDeletionAttributes | undefined;
 };
 
+export type ServerScheduleDeletionMeta = {};
+
 export type ServerScheduleDeletion = {
   data?: ServerScheduleDeletionData | undefined;
+  meta?: ServerScheduleDeletionMeta | undefined;
 };
 
 /** @internal */
@@ -150,6 +153,39 @@ export function serverScheduleDeletionDataFromJSON(
 }
 
 /** @internal */
+export const ServerScheduleDeletionMeta$inboundSchema: z.ZodType<
+  ServerScheduleDeletionMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type ServerScheduleDeletionMeta$Outbound = {};
+
+/** @internal */
+export const ServerScheduleDeletionMeta$outboundSchema: z.ZodType<
+  ServerScheduleDeletionMeta$Outbound,
+  z.ZodTypeDef,
+  ServerScheduleDeletionMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function serverScheduleDeletionMetaToJSON(
+  serverScheduleDeletionMeta: ServerScheduleDeletionMeta,
+): string {
+  return JSON.stringify(
+    ServerScheduleDeletionMeta$outboundSchema.parse(serverScheduleDeletionMeta),
+  );
+}
+export function serverScheduleDeletionMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<ServerScheduleDeletionMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ServerScheduleDeletionMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ServerScheduleDeletionMeta' from JSON`,
+  );
+}
+
+/** @internal */
 export const ServerScheduleDeletion$inboundSchema: z.ZodType<
   ServerScheduleDeletion,
   z.ZodTypeDef,
@@ -157,11 +193,13 @@ export const ServerScheduleDeletion$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: z.lazy(() => ServerScheduleDeletionData$inboundSchema).optional(),
+    meta: z.lazy(() => ServerScheduleDeletionMeta$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type ServerScheduleDeletion$Outbound = {
   data?: ServerScheduleDeletionData$Outbound | undefined;
+  meta?: ServerScheduleDeletionMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -172,6 +210,7 @@ export const ServerScheduleDeletion$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: z.lazy(() => ServerScheduleDeletionData$outboundSchema).optional(),
+    meta: z.lazy(() => ServerScheduleDeletionMeta$outboundSchema).optional(),
   })
 );
 

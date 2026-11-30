@@ -213,6 +213,46 @@ const virtualMachinesDestroyVirtualMachineNetworkAttachment =
       ),
     )) as typeof import("../funcs/virtualMachinesDestroyVirtualMachineNetworkAttachment.js").virtualMachinesDestroyVirtualMachineNetworkAttachment;
 
+let virtualMachinesLockVirtualMachine$module:
+  | Promise<typeof import("../funcs/virtualMachinesLockVirtualMachine.js")>
+  | undefined;
+const virtualMachinesLockVirtualMachine =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/virtualMachinesLockVirtualMachine.js").virtualMachinesLockVirtualMachine
+    >
+  ) =>
+    new APIPromise(
+      (virtualMachinesLockVirtualMachine$module ??= import(
+        "../funcs/virtualMachinesLockVirtualMachine.js"
+      ).catch((error: unknown) => {
+        virtualMachinesLockVirtualMachine$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.virtualMachinesLockVirtualMachine(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/virtualMachinesLockVirtualMachine.js").virtualMachinesLockVirtualMachine;
+
+let virtualMachinesUnlockVirtualMachine$module:
+  | Promise<typeof import("../funcs/virtualMachinesUnlockVirtualMachine.js")>
+  | undefined;
+const virtualMachinesUnlockVirtualMachine =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/virtualMachinesUnlockVirtualMachine.js").virtualMachinesUnlockVirtualMachine
+    >
+  ) =>
+    new APIPromise(
+      (virtualMachinesUnlockVirtualMachine$module ??= import(
+        "../funcs/virtualMachinesUnlockVirtualMachine.js"
+      ).catch((error: unknown) => {
+        virtualMachinesUnlockVirtualMachine$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.virtualMachinesUnlockVirtualMachine(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/virtualMachinesUnlockVirtualMachine.js").virtualMachinesUnlockVirtualMachine;
+
 export class VirtualMachines extends ClientSDK {
   /**
    * Create VM
@@ -288,7 +328,8 @@ export class VirtualMachines extends ClientSDK {
    * Update VM
    *
    * @remarks
-   * Updates a Virtual Machine's display name (hostname).
+   * Updates a Virtual Machine: its display name (hostname), tags or billing cycle (200), or, sent on its
+   * own, its `plan` for a vertical upgrade (202).
    */
   async updateVirtualMachine(
     request: operations.UpdateVirtualMachineRequest,
@@ -398,6 +439,40 @@ export class VirtualMachines extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.DestroyVirtualMachineNetworkAttachmentResponse> {
     return unwrapAsync(virtualMachinesDestroyVirtualMachineNetworkAttachment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Lock virtual machine
+   *
+   * @remarks
+   * Locks the virtual machine. A locked virtual machine cannot be deleted or modified and no actions can be performed on it.
+   */
+  async lockVirtualMachine(
+    request: operations.LockVirtualMachineRequest,
+    options?: RequestOptions,
+  ): Promise<models.VirtualMachine> {
+    return unwrapAsync(virtualMachinesLockVirtualMachine(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Unlock virtual machine
+   *
+   * @remarks
+   * Unlocks the virtual machine. A locked virtual machine cannot be deleted or modified and no actions can be performed on it.
+   */
+  async unlockVirtualMachine(
+    request: operations.UnlockVirtualMachineRequest,
+    options?: RequestOptions,
+  ): Promise<models.VirtualMachine> {
+    return unwrapAsync(virtualMachinesUnlockVirtualMachine(
       this,
       request,
       options,

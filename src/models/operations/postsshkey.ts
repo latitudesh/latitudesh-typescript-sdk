@@ -39,11 +39,14 @@ export type PostSshKeyRequest = {
   data: PostSshKeyData2;
 };
 
+export type PostSshKeyMeta = {};
+
 /**
  * Created
  */
 export type PostSshKeyResponse = {
   data?: models.SshKeyData | undefined;
+  meta?: PostSshKeyMeta | undefined;
 };
 
 /** @internal */
@@ -200,6 +203,35 @@ export function postSshKeyRequestFromJSON(
 }
 
 /** @internal */
+export const PostSshKeyMeta$inboundSchema: z.ZodType<
+  PostSshKeyMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PostSshKeyMeta$Outbound = {};
+
+/** @internal */
+export const PostSshKeyMeta$outboundSchema: z.ZodType<
+  PostSshKeyMeta$Outbound,
+  z.ZodTypeDef,
+  PostSshKeyMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function postSshKeyMetaToJSON(postSshKeyMeta: PostSshKeyMeta): string {
+  return JSON.stringify(PostSshKeyMeta$outboundSchema.parse(postSshKeyMeta));
+}
+export function postSshKeyMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<PostSshKeyMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PostSshKeyMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PostSshKeyMeta' from JSON`,
+  );
+}
+
+/** @internal */
 export const PostSshKeyResponse$inboundSchema: z.ZodType<
   PostSshKeyResponse,
   z.ZodTypeDef,
@@ -207,11 +239,13 @@ export const PostSshKeyResponse$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.SshKeyData$inboundSchema.optional(),
+    meta: z.lazy(() => PostSshKeyMeta$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type PostSshKeyResponse$Outbound = {
   data?: models.SshKeyData$Outbound | undefined;
+  meta?: PostSshKeyMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -222,6 +256,7 @@ export const PostSshKeyResponse$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.SshKeyData$outboundSchema.optional(),
+    meta: z.lazy(() => PostSshKeyMeta$outboundSchema).optional(),
   })
 );
 

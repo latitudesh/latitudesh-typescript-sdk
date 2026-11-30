@@ -14,6 +14,11 @@ let value: Servers = {
           ipv4: "10.90.0.0/26",
           ipv6: "2001:db8::/64",
         },
+        vpc: {
+          id: "vpc_2aBcDeFgH",
+          privateIpv4: "10.64.0.3",
+          name: "my-vpc",
+        },
       },
     },
   ],

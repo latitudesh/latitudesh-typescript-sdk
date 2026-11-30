@@ -170,7 +170,7 @@ async function $do(
     M.json(200, models.PublicNetwork$inboundSchema, {
       ctype: "application/vnd.api+json",
     }),
-    M.jsonErr([403, 404], errors.ErrorObject$inboundSchema, {
+    M.jsonErr(404, errors.ErrorObject$inboundSchema, {
       ctype: "application/vnd.api+json",
     }),
     M.fail("4XX"),

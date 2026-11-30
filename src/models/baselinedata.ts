@@ -67,9 +67,9 @@ export const Raid = {
 export type Raid = ClosedEnum<typeof Raid>;
 
 /**
- * Expected BIOS settings, keyed by setting id
+ * Expected BIOS settings, keyed by setting id. New baselines accept only 'enabled' or 'disabled' values
  */
-export type BaselineDataBios = {};
+export type Bios = {};
 
 export type BaselineDataAttributes = {
   /**
@@ -109,9 +109,9 @@ export type BaselineDataAttributes = {
    */
   raid?: Raid | null | undefined;
   /**
-   * Expected BIOS settings, keyed by setting id
+   * Expected BIOS settings, keyed by setting id. New baselines accept only 'enabled' or 'disabled' values
    */
-  bios?: BaselineDataBios | undefined;
+  bios?: Bios | undefined;
   /**
    * Date the baseline was created
    */
@@ -288,35 +288,25 @@ export const Raid$outboundSchema: z.ZodNativeEnum<typeof Raid> =
   Raid$inboundSchema;
 
 /** @internal */
-export const BaselineDataBios$inboundSchema: z.ZodType<
-  BaselineDataBios,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+export const Bios$inboundSchema: z.ZodType<Bios, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 /** @internal */
-export type BaselineDataBios$Outbound = {};
+export type Bios$Outbound = {};
 
 /** @internal */
-export const BaselineDataBios$outboundSchema: z.ZodType<
-  BaselineDataBios$Outbound,
-  z.ZodTypeDef,
-  BaselineDataBios
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+export const Bios$outboundSchema: z.ZodType<Bios$Outbound, z.ZodTypeDef, Bios> =
+  /* @__PURE__ */ lazySchema$(() => z.object({}));
 
-export function baselineDataBiosToJSON(
-  baselineDataBios: BaselineDataBios,
-): string {
-  return JSON.stringify(
-    BaselineDataBios$outboundSchema.parse(baselineDataBios),
-  );
+export function biosToJSON(bios: Bios): string {
+  return JSON.stringify(Bios$outboundSchema.parse(bios));
 }
-export function baselineDataBiosFromJSON(
+export function biosFromJSON(
   jsonString: string,
-): SafeParseResult<BaselineDataBios, SDKValidationError> {
+): SafeParseResult<Bios, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => BaselineDataBios$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'BaselineDataBios' from JSON`,
+    (x) => Bios$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Bios' from JSON`,
   );
 }
 
@@ -338,7 +328,7 @@ export const BaselineDataAttributes$inboundSchema: z.ZodType<
       .optional(),
     disk_layout: z.array(BaselineDiskLayoutGroup$inboundSchema).optional(),
     raid: z.nullable(Raid$inboundSchema).optional(),
-    bios: z.lazy(() => BaselineDataBios$inboundSchema).optional(),
+    bios: z.lazy(() => Bios$inboundSchema).optional(),
     created_at: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
@@ -362,7 +352,7 @@ export type BaselineDataAttributes$Outbound = {
   user_data?: BaselineDataUserData$Outbound | null | undefined;
   disk_layout?: Array<BaselineDiskLayoutGroup$Outbound> | undefined;
   raid?: string | null | undefined;
-  bios?: BaselineDataBios$Outbound | undefined;
+  bios?: Bios$Outbound | undefined;
   created_at?: string | null | undefined;
 };
 
@@ -384,7 +374,7 @@ export const BaselineDataAttributes$outboundSchema: z.ZodType<
       .optional(),
     diskLayout: z.array(BaselineDiskLayoutGroup$outboundSchema).optional(),
     raid: z.nullable(Raid$outboundSchema).optional(),
-    bios: z.lazy(() => BaselineDataBios$outboundSchema).optional(),
+    bios: z.lazy(() => Bios$outboundSchema).optional(),
     createdAt: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {

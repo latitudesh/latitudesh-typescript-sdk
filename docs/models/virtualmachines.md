@@ -5,7 +5,18 @@
 ```typescript
 import { VirtualMachines } from "latitudesh-typescript-sdk/models";
 
-let value: VirtualMachines = {};
+let value: VirtualMachines = {
+  data: [
+    {
+      attributes: {
+        vpc: {
+          id: "vpc_2Zb4yNOxK8w3",
+          privateIpv4: "10.64.0.5",
+        },
+      },
+    },
+  ],
+};
 ```
 
 ## Fields

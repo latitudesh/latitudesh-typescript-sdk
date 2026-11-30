@@ -14,4 +14,4 @@ let value: UpdateFilesystemAttributes2 = {
 
 | Field                                      | Type                                       | Required                                   | Description                                |
 | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ | ------------------------------------------ |
-| `sizeInGb`                                 | *number*                                   | :heavy_check_mark:                         | Size in GB (not required, default is 1500) |
+| `sizeInGb`                                 | *number*                                   | :heavy_check_mark:                         | New size in GB. Filesystems can only grow. |

@@ -23,7 +23,7 @@ export type IndexVirtualMachineRequest = {
    */
   extraFieldsVirtualMachines?: string | undefined;
   /**
-   * Comma-separated sort fields. Prefix a field with `-` for descending order. Supported fields: created_at, name, hostname, status. Example: `sort=status,-created_at` sorts by status ascending, then by creation date descending.
+   * Comma-separated sort fields. Prefix a field with `-` for descending order. Supported fields: created_at, status, name, hostname. Example: `sort=status,-created_at` sorts by status ascending, then by creation date descending.
    */
   sort?: string | undefined;
   /**

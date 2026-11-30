@@ -14,11 +14,14 @@ export type RotateApiKeyRequest = {
   updateApiKey: models.UpdateApiKey;
 };
 
+export type RotateApiKeyMeta = {};
+
 /**
  * Success
  */
 export type RotateApiKeyResponse = {
   data?: models.ApiKey | undefined;
+  meta?: RotateApiKeyMeta | undefined;
 };
 
 /** @internal */
@@ -78,6 +81,39 @@ export function rotateApiKeyRequestFromJSON(
 }
 
 /** @internal */
+export const RotateApiKeyMeta$inboundSchema: z.ZodType<
+  RotateApiKeyMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type RotateApiKeyMeta$Outbound = {};
+
+/** @internal */
+export const RotateApiKeyMeta$outboundSchema: z.ZodType<
+  RotateApiKeyMeta$Outbound,
+  z.ZodTypeDef,
+  RotateApiKeyMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function rotateApiKeyMetaToJSON(
+  rotateApiKeyMeta: RotateApiKeyMeta,
+): string {
+  return JSON.stringify(
+    RotateApiKeyMeta$outboundSchema.parse(rotateApiKeyMeta),
+  );
+}
+export function rotateApiKeyMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<RotateApiKeyMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RotateApiKeyMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RotateApiKeyMeta' from JSON`,
+  );
+}
+
+/** @internal */
 export const RotateApiKeyResponse$inboundSchema: z.ZodType<
   RotateApiKeyResponse,
   z.ZodTypeDef,
@@ -85,11 +121,13 @@ export const RotateApiKeyResponse$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.ApiKey$inboundSchema.optional(),
+    meta: z.lazy(() => RotateApiKeyMeta$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type RotateApiKeyResponse$Outbound = {
   data?: models.ApiKey$Outbound | undefined;
+  meta?: RotateApiKeyMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -100,6 +138,7 @@ export const RotateApiKeyResponse$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.ApiKey$outboundSchema.optional(),
+    meta: z.lazy(() => RotateApiKeyMeta$outboundSchema).optional(),
   })
 );
 

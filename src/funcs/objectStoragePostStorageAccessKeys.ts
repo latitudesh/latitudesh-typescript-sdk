@@ -22,6 +22,7 @@ import * as errors from "../models/errors/index.js";
 import { LatitudeshError } from "../models/errors/latitudesherror.js";
 import { ResponseValidationError } from "../models/errors/responsevalidationerror.js";
 import { SDKValidationError } from "../models/errors/sdkvalidationerror.js";
+import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { APICall, APIPromise } from "../types/async.js";
 import { Result } from "../types/fp.js";
@@ -34,7 +35,7 @@ import { Result } from "../types/fp.js";
  */
 export function objectStoragePostStorageAccessKeys(
   client: LatitudeshCore,
-  request: operations.PostStorageAccessKeysRequest,
+  request: models.ObjectStorageAccessKeyPayload,
   options?: RequestOptions,
 ): APIPromise<
   Result<
@@ -59,7 +60,7 @@ export function objectStoragePostStorageAccessKeys(
 
 async function $do(
   client: LatitudeshCore,
-  request: operations.PostStorageAccessKeysRequest,
+  request: models.ObjectStorageAccessKeyPayload,
   options?: RequestOptions,
 ): Promise<
   [
@@ -80,8 +81,7 @@ async function $do(
 > {
   const parsed = safeParse(
     request,
-    (value) =>
-      operations.PostStorageAccessKeysRequest$outboundSchema.parse(value),
+    (value) => models.ObjectStorageAccessKeyPayload$outboundSchema.parse(value),
     "Input validation failed",
   );
   if (!parsed.ok) {
@@ -93,7 +93,7 @@ async function $do(
   const path = pathToFunc("/storage/access_keys")();
 
   const headers = new Headers(compactMap({
-    "Content-Type": "application/vnd.api+json",
+    "Content-Type": "application/json",
     Accept: "application/vnd.api+json",
   }));
 

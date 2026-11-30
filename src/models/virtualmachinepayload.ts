@@ -46,6 +46,9 @@ export type VirtualMachinePayloadAttributes = {
    * The plan ID or Slug for the Virtual Machine
    */
   plan?: string | null | undefined;
+  /**
+   * IDs of the SSH keys to authorize on the VM. When SSH keys are sent the VM gets no password.
+   */
   sshKeys?: Array<string> | null | undefined;
   project?: string | undefined;
   /**

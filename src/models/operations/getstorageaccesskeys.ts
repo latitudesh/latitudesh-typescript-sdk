@@ -16,27 +16,59 @@ export type GetStorageAccessKeysRequest = {
 };
 
 /**
- * Access key metadata. Exact fields depend on the storage provider.
+ * Access key metadata.
  */
 export type Standard = {
-  name?: string | undefined;
+  /**
+   * Access key name.
+   */
+  name?: string | null | undefined;
+  /**
+   * Underlying IAM user the key belongs to.
+   */
   username?: string | undefined;
   accessKeyId?: string | undefined;
+  /**
+   * `Active` or `Inactive`.
+   */
   status?: string | undefined;
-  createdAt?: string | undefined;
   region?: string | null | undefined;
+  /**
+   * Buckets the key can access.
+   */
+  buckets?: Array<string> | undefined;
+  /**
+   * Access level across those buckets: `readonly`, `rw`, `fullaccess`, or `mixed_permissions` when it differs between buckets. Null for a key with no policy.
+   */
+  access?: string | null | undefined;
 };
 
 /**
- * Access key metadata. Exact fields depend on the storage provider.
+ * Access key metadata.
  */
 export type HighPerformance = {
-  name?: string | undefined;
+  /**
+   * Access key name.
+   */
+  name?: string | null | undefined;
+  /**
+   * Underlying IAM user the key belongs to.
+   */
   username?: string | undefined;
   accessKeyId?: string | undefined;
+  /**
+   * `Active` or `Inactive`.
+   */
   status?: string | undefined;
-  createdAt?: string | undefined;
   region?: string | undefined;
+  /**
+   * Buckets the key can access.
+   */
+  buckets?: Array<string> | undefined;
+  /**
+   * Access level across those buckets: `readonly`, `rw`, `fullaccess`, or `mixed_permissions` when it differs between buckets. Null for a key with no policy.
+   */
+  access?: string | null | undefined;
 };
 
 /**
@@ -115,27 +147,28 @@ export const Standard$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    name: z.string().optional(),
+    name: z.nullable(z.string()).optional(),
     username: z.string().optional(),
     access_key_id: z.string().optional(),
     status: z.string().optional(),
-    created_at: z.string().optional(),
     region: z.nullable(z.string()).optional(),
+    buckets: z.array(z.string()).optional(),
+    access: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "access_key_id": "accessKeyId",
-      "created_at": "createdAt",
     });
   })
 );
 /** @internal */
 export type Standard$Outbound = {
-  name?: string | undefined;
+  name?: string | null | undefined;
   username?: string | undefined;
   access_key_id?: string | undefined;
   status?: string | undefined;
-  created_at?: string | undefined;
   region?: string | null | undefined;
+  buckets?: Array<string> | undefined;
+  access?: string | null | undefined;
 };
 
 /** @internal */
@@ -145,16 +178,16 @@ export const Standard$outboundSchema: z.ZodType<
   Standard
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    name: z.string().optional(),
+    name: z.nullable(z.string()).optional(),
     username: z.string().optional(),
     accessKeyId: z.string().optional(),
     status: z.string().optional(),
-    createdAt: z.string().optional(),
     region: z.nullable(z.string()).optional(),
+    buckets: z.array(z.string()).optional(),
+    access: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       accessKeyId: "access_key_id",
-      createdAt: "created_at",
     });
   })
 );
@@ -179,27 +212,28 @@ export const HighPerformance$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    name: z.string().optional(),
+    name: z.nullable(z.string()).optional(),
     username: z.string().optional(),
     access_key_id: z.string().optional(),
     status: z.string().optional(),
-    created_at: z.string().optional(),
     region: z.string().optional(),
+    buckets: z.array(z.string()).optional(),
+    access: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "access_key_id": "accessKeyId",
-      "created_at": "createdAt",
     });
   })
 );
 /** @internal */
 export type HighPerformance$Outbound = {
-  name?: string | undefined;
+  name?: string | null | undefined;
   username?: string | undefined;
   access_key_id?: string | undefined;
   status?: string | undefined;
-  created_at?: string | undefined;
   region?: string | undefined;
+  buckets?: Array<string> | undefined;
+  access?: string | null | undefined;
 };
 
 /** @internal */
@@ -209,16 +243,16 @@ export const HighPerformance$outboundSchema: z.ZodType<
   HighPerformance
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    name: z.string().optional(),
+    name: z.nullable(z.string()).optional(),
     username: z.string().optional(),
     accessKeyId: z.string().optional(),
     status: z.string().optional(),
-    createdAt: z.string().optional(),
     region: z.string().optional(),
+    buckets: z.array(z.string()).optional(),
+    access: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       accessKeyId: "access_key_id",
-      createdAt: "created_at",
     });
   })
 );

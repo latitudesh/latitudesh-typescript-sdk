@@ -196,6 +196,10 @@ export type Node = {
    * External/public IP address
    */
   externalIp?: string | null | undefined;
+  /**
+   * The Kubernetes version the node runs
+   */
+  version?: string | null | undefined;
 };
 
 /**
@@ -596,6 +600,7 @@ export const Node$inboundSchema: z.ZodType<Node, z.ZodTypeDef, unknown> =
       ip: z.nullable(z.string()).optional(),
       internal_ip: z.nullable(z.string()).optional(),
       external_ip: z.nullable(z.string()).optional(),
+      version: z.nullable(z.string()).optional(),
     }).transform((v) => {
       return remap$(v, {
         "server_id": "serverId",
@@ -615,6 +620,7 @@ export type Node$Outbound = {
   ip?: string | null | undefined;
   internal_ip?: string | null | undefined;
   external_ip?: string | null | undefined;
+  version?: string | null | undefined;
 };
 
 /** @internal */
@@ -630,6 +636,7 @@ export const Node$outboundSchema: z.ZodType<Node$Outbound, z.ZodTypeDef, Node> =
       ip: z.nullable(z.string()).optional(),
       internalIp: z.nullable(z.string()).optional(),
       externalIp: z.nullable(z.string()).optional(),
+      version: z.nullable(z.string()).optional(),
     }).transform((v) => {
       return remap$(v, {
         serverId: "server_id",

@@ -43,11 +43,14 @@ export type PostProjectSshKeyRequest = {
   requestBody: PostProjectSshKeyRequestBody2;
 };
 
+export type PostProjectSshKeyMeta = {};
+
 /**
  * Created
  */
 export type PostProjectSshKeyResponse = {
   data?: models.SshKeyData | undefined;
+  meta?: PostProjectSshKeyMeta | undefined;
 };
 
 /** @internal */
@@ -265,6 +268,39 @@ export function postProjectSshKeyRequestFromJSON(
 }
 
 /** @internal */
+export const PostProjectSshKeyMeta$inboundSchema: z.ZodType<
+  PostProjectSshKeyMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PostProjectSshKeyMeta$Outbound = {};
+
+/** @internal */
+export const PostProjectSshKeyMeta$outboundSchema: z.ZodType<
+  PostProjectSshKeyMeta$Outbound,
+  z.ZodTypeDef,
+  PostProjectSshKeyMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function postProjectSshKeyMetaToJSON(
+  postProjectSshKeyMeta: PostProjectSshKeyMeta,
+): string {
+  return JSON.stringify(
+    PostProjectSshKeyMeta$outboundSchema.parse(postProjectSshKeyMeta),
+  );
+}
+export function postProjectSshKeyMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<PostProjectSshKeyMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PostProjectSshKeyMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PostProjectSshKeyMeta' from JSON`,
+  );
+}
+
+/** @internal */
 export const PostProjectSshKeyResponse$inboundSchema: z.ZodType<
   PostProjectSshKeyResponse,
   z.ZodTypeDef,
@@ -272,11 +308,13 @@ export const PostProjectSshKeyResponse$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.SshKeyData$inboundSchema.optional(),
+    meta: z.lazy(() => PostProjectSshKeyMeta$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type PostProjectSshKeyResponse$Outbound = {
   data?: models.SshKeyData$Outbound | undefined;
+  meta?: PostProjectSshKeyMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -287,6 +325,7 @@ export const PostProjectSshKeyResponse$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.SshKeyData$outboundSchema.optional(),
+    meta: z.lazy(() => PostProjectSshKeyMeta$outboundSchema).optional(),
   })
 );
 

@@ -146,7 +146,6 @@ export type VirtualMachinePlansRegionStockLevel = ClosedEnum<
 
 export type VirtualMachinePlansRegion = {
   name?: string | undefined;
-  available?: Array<string> | undefined;
   /**
    * Prices keyed by ISO 4217 currency code (e.g. USD, BRL).
    */
@@ -593,7 +592,6 @@ export const VirtualMachinePlansRegion$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     name: z.string().optional(),
-    available: z.array(z.string()).optional(),
     pricing: z.record(z.lazy(() => VirtualMachinePlansPricing$inboundSchema))
       .optional(),
     locations: z.lazy(() => VirtualMachinePlansLocations$inboundSchema)
@@ -608,7 +606,6 @@ export const VirtualMachinePlansRegion$inboundSchema: z.ZodType<
 /** @internal */
 export type VirtualMachinePlansRegion$Outbound = {
   name?: string | undefined;
-  available?: Array<string> | undefined;
   pricing?: { [k: string]: VirtualMachinePlansPricing$Outbound } | undefined;
   locations?: VirtualMachinePlansLocations$Outbound | undefined;
   stock_level?: string | undefined;
@@ -622,7 +619,6 @@ export const VirtualMachinePlansRegion$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     name: z.string().optional(),
-    available: z.array(z.string()).optional(),
     pricing: z.record(z.lazy(() => VirtualMachinePlansPricing$outboundSchema))
       .optional(),
     locations: z.lazy(() => VirtualMachinePlansLocations$outboundSchema)

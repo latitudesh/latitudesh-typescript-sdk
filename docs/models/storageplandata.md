@@ -12,9 +12,11 @@ let value: StoragePlanData = {
         pricing: {
           "USD": {
             month: 30,
+            year: 300,
           },
           "BRL": {
             month: 165,
+            year: 1650,
           },
         },
       },

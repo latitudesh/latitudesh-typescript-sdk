@@ -133,7 +133,10 @@ async function run() {
             mountPoint: "/data",
           },
         ],
-        bios: {},
+        bios: {
+          simultaneousMultithreading: "enabled",
+          processorCStates: "disabled",
+        },
       },
     },
   });
@@ -187,7 +190,10 @@ async function run() {
             mountPoint: "/data",
           },
         ],
-        bios: {},
+        bios: {
+          simultaneousMultithreading: "enabled",
+          processorCStates: "disabled",
+        },
       },
     },
   });

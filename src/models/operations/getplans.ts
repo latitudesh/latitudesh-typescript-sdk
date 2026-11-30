@@ -8,7 +8,6 @@ import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
 import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
-import * as models from "../index.js";
 
 /**
  * The stock level at the site to filter by
@@ -68,13 +67,6 @@ export type GetPlansRequest = {
    *                               [lte] to filter by values lower or equal to the provided value.
    */
   filterDisk?: number | undefined;
-};
-
-/**
- * Success
- */
-export type GetPlansResponse = {
-  data?: Array<models.PlanData> | undefined;
 };
 
 /** @internal */
@@ -167,48 +159,5 @@ export function getPlansRequestFromJSON(
     jsonString,
     (x) => GetPlansRequest$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'GetPlansRequest' from JSON`,
-  );
-}
-
-/** @internal */
-export const GetPlansResponse$inboundSchema: z.ZodType<
-  GetPlansResponse,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: z.array(models.PlanData$inboundSchema).optional(),
-  })
-);
-/** @internal */
-export type GetPlansResponse$Outbound = {
-  data?: Array<models.PlanData$Outbound> | undefined;
-};
-
-/** @internal */
-export const GetPlansResponse$outboundSchema: z.ZodType<
-  GetPlansResponse$Outbound,
-  z.ZodTypeDef,
-  GetPlansResponse
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: z.array(models.PlanData$outboundSchema).optional(),
-  })
-);
-
-export function getPlansResponseToJSON(
-  getPlansResponse: GetPlansResponse,
-): string {
-  return JSON.stringify(
-    GetPlansResponse$outboundSchema.parse(getPlansResponse),
-  );
-}
-export function getPlansResponseFromJSON(
-  jsonString: string,
-): SafeParseResult<GetPlansResponse, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => GetPlansResponse$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GetPlansResponse' from JSON`,
   );
 }

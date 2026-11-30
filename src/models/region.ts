@@ -42,8 +42,11 @@ export type DataRegions = {
   attributes?: RegionAttributes | undefined;
 };
 
+export type RegionMeta = {};
+
 export type Region = {
   data?: DataRegions | undefined;
+  meta?: RegionMeta | undefined;
 };
 
 /** @internal */
@@ -168,15 +171,46 @@ export function dataRegionsFromJSON(
 }
 
 /** @internal */
+export const RegionMeta$inboundSchema: z.ZodType<
+  RegionMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type RegionMeta$Outbound = {};
+
+/** @internal */
+export const RegionMeta$outboundSchema: z.ZodType<
+  RegionMeta$Outbound,
+  z.ZodTypeDef,
+  RegionMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function regionMetaToJSON(regionMeta: RegionMeta): string {
+  return JSON.stringify(RegionMeta$outboundSchema.parse(regionMeta));
+}
+export function regionMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<RegionMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RegionMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RegionMeta' from JSON`,
+  );
+}
+
+/** @internal */
 export const Region$inboundSchema: z.ZodType<Region, z.ZodTypeDef, unknown> =
   /* @__PURE__ */ lazySchema$(() =>
     z.object({
       data: z.lazy(() => DataRegions$inboundSchema).optional(),
+      meta: z.lazy(() => RegionMeta$inboundSchema).optional(),
     })
   );
 /** @internal */
 export type Region$Outbound = {
   data?: DataRegions$Outbound | undefined;
+  meta?: RegionMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -187,6 +221,7 @@ export const Region$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: z.lazy(() => DataRegions$outboundSchema).optional(),
+    meta: z.lazy(() => RegionMeta$outboundSchema).optional(),
   })
 );
 

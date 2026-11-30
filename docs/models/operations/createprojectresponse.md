@@ -12,6 +12,7 @@ let value: CreateProjectResponse = {};
 
 ## Fields
 
-| Field                                     | Type                                      | Required                                  | Description                               |
-| ----------------------------------------- | ----------------------------------------- | ----------------------------------------- | ----------------------------------------- |
-| `data`                                    | [models.Project](../../models/project.md) | :heavy_minus_sign:                        | N/A                                       |
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `data`                                                                       | [models.Project](../../models/project.md)                                    | :heavy_minus_sign:                                                           | N/A                                                                          |
+| `meta`                                                                       | [operations.CreateProjectMeta](../../models/operations/createprojectmeta.md) | :heavy_minus_sign:                                                           | N/A                                                                          |

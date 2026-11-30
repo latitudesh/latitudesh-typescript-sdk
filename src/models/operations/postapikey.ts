@@ -8,12 +8,44 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as models from "../index.js";
 
+export type PostApiKeyMeta = {};
+
 /**
  * Created
  */
 export type PostApiKeyResponse = {
   data?: models.ApiKey | undefined;
+  meta?: PostApiKeyMeta | undefined;
 };
+
+/** @internal */
+export const PostApiKeyMeta$inboundSchema: z.ZodType<
+  PostApiKeyMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PostApiKeyMeta$Outbound = {};
+
+/** @internal */
+export const PostApiKeyMeta$outboundSchema: z.ZodType<
+  PostApiKeyMeta$Outbound,
+  z.ZodTypeDef,
+  PostApiKeyMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function postApiKeyMetaToJSON(postApiKeyMeta: PostApiKeyMeta): string {
+  return JSON.stringify(PostApiKeyMeta$outboundSchema.parse(postApiKeyMeta));
+}
+export function postApiKeyMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<PostApiKeyMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PostApiKeyMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PostApiKeyMeta' from JSON`,
+  );
+}
 
 /** @internal */
 export const PostApiKeyResponse$inboundSchema: z.ZodType<
@@ -23,11 +55,13 @@ export const PostApiKeyResponse$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.ApiKey$inboundSchema.optional(),
+    meta: z.lazy(() => PostApiKeyMeta$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type PostApiKeyResponse$Outbound = {
   data?: models.ApiKey$Outbound | undefined;
+  meta?: PostApiKeyMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -38,6 +72,7 @@ export const PostApiKeyResponse$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.ApiKey$outboundSchema.optional(),
+    meta: z.lazy(() => PostApiKeyMeta$outboundSchema).optional(),
   })
 );
 

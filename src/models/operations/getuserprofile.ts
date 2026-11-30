@@ -8,12 +8,48 @@ import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as models from "../index.js";
 
+export type GetUserProfileMeta = {};
+
 /**
  * Success
  */
 export type GetUserProfileResponse = {
   data?: models.User | undefined;
+  meta?: GetUserProfileMeta | undefined;
 };
+
+/** @internal */
+export const GetUserProfileMeta$inboundSchema: z.ZodType<
+  GetUserProfileMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type GetUserProfileMeta$Outbound = {};
+
+/** @internal */
+export const GetUserProfileMeta$outboundSchema: z.ZodType<
+  GetUserProfileMeta$Outbound,
+  z.ZodTypeDef,
+  GetUserProfileMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function getUserProfileMetaToJSON(
+  getUserProfileMeta: GetUserProfileMeta,
+): string {
+  return JSON.stringify(
+    GetUserProfileMeta$outboundSchema.parse(getUserProfileMeta),
+  );
+}
+export function getUserProfileMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<GetUserProfileMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetUserProfileMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetUserProfileMeta' from JSON`,
+  );
+}
 
 /** @internal */
 export const GetUserProfileResponse$inboundSchema: z.ZodType<
@@ -23,11 +59,13 @@ export const GetUserProfileResponse$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.User$inboundSchema.optional(),
+    meta: z.lazy(() => GetUserProfileMeta$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type GetUserProfileResponse$Outbound = {
   data?: models.User$Outbound | undefined;
+  meta?: GetUserProfileMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -38,6 +76,7 @@ export const GetUserProfileResponse$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.User$outboundSchema.optional(),
+    meta: z.lazy(() => GetUserProfileMeta$outboundSchema).optional(),
   })
 );
 

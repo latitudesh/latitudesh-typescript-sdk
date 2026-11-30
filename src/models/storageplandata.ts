@@ -26,6 +26,7 @@ export type StoragePlanDataType = ClosedEnum<typeof StoragePlanDataType>;
 
 export type StoragePlanDataPricing = {
   month?: number | undefined;
+  year?: number | null | undefined;
 };
 
 export type StoragePlanDataRegion = {
@@ -67,11 +68,13 @@ export const StoragePlanDataPricing$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     month: z.number().optional(),
+    year: z.nullable(z.number()).optional(),
   })
 );
 /** @internal */
 export type StoragePlanDataPricing$Outbound = {
   month?: number | undefined;
+  year?: number | null | undefined;
 };
 
 /** @internal */
@@ -82,6 +85,7 @@ export const StoragePlanDataPricing$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     month: z.number().optional(),
+    year: z.nullable(z.number()).optional(),
   })
 );
 

@@ -5,14 +5,15 @@
 ### Available Operations
 
 * [getStorageUsage](#getstorageusage) - List storage usage
-* [postStorageAccessKeys](#poststorageaccesskeys) - Create access key
 * [getStorageAccessKeys](#getstorageaccesskeys) - List access keys
+* [postStorageAccessKeys](#poststorageaccesskeys) - Create access key
 * [deleteStorageAccessKeysUsername](#deletestorageaccesskeysusername) - Delete access key
 * [getStorageBucketAccessKeys](#getstoragebucketaccesskeys) - List bucket access keys
 * [getStorageBuckets](#getstoragebuckets) - List buckets
 * [postStorageBuckets](#poststoragebuckets) - Create bucket
 * [getStorageBucket](#getstoragebucket) - Retrieve bucket
 * [deleteStorageBuckets](#deletestoragebuckets) - Delete bucket
+* [patchStorageBuckets](#patchstoragebuckets) - Update bucket
 * [getStorageBucketLifecycleRules](#getstoragebucketlifecyclerules) - List lifecycle rules
 * [postStorageBucketLifecycleRules](#poststoragebucketlifecyclerules) - Create lifecycle rule
 * [getStorageBucketLifecycleRule](#getstoragebucketlifecyclerule) - Retrieve lifecycle rule
@@ -94,6 +95,80 @@ run();
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
+
+## getStorageAccessKeys
+
+Lists object storage access keys for a project, grouped by storage class. Secrets are never returned by this endpoint.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="get-storage-access-keys" method="get" path="/storage/access_keys" example="Success" -->
+```typescript
+import { Latitudesh } from "latitudesh-typescript-sdk";
+
+const latitudesh = new Latitudesh({
+  bearer: process.env["LATITUDESH_BEARER"] ?? "",
+});
+
+async function run() {
+  const result = await latitudesh.objectStorage.getStorageAccessKeys({
+    project: "<value>",
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { LatitudeshCore } from "latitudesh-typescript-sdk/core.js";
+import { objectStorageGetStorageAccessKeys } from "latitudesh-typescript-sdk/funcs/objectStorageGetStorageAccessKeys.js";
+
+// Use `LatitudeshCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const latitudesh = new LatitudeshCore({
+  bearer: process.env["LATITUDESH_BEARER"] ?? "",
+});
+
+async function run() {
+  const res = await objectStorageGetStorageAccessKeys(latitudesh, {
+    project: "<value>",
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("objectStorageGetStorageAccessKeys failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.GetStorageAccessKeysRequest](../../models/operations/getstorageaccesskeysrequest.md)                                                                               | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.GetStorageAccessKeysResponse](../../models/operations/getstorageaccesskeysresponse.md)\>**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.ErrorObject            | 403, 404                      | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## postStorageAccessKeys
@@ -393,7 +468,7 @@ run();
 
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [operations.PostStorageAccessKeysRequest](../../models/operations/poststorageaccesskeysrequest.md)                                                                             | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `request`                                                                                                                                                                      | [models.ObjectStorageAccessKeyPayload](../../models/objectstorageaccesskeypayload.md)                                                                                          | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
@@ -407,80 +482,6 @@ run();
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
 | errors.ErrorObject            | 403, 404, 422                 | application/vnd.api+json      |
-| errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
-
-## getStorageAccessKeys
-
-Lists object storage access keys for a project, grouped by storage class. Secrets are never returned by this endpoint.
-
-### Example Usage
-
-<!-- UsageSnippet language="typescript" operationID="get-storage-access-keys" method="get" path="/storage/access_keys" example="Success" -->
-```typescript
-import { Latitudesh } from "latitudesh-typescript-sdk";
-
-const latitudesh = new Latitudesh({
-  bearer: process.env["LATITUDESH_BEARER"] ?? "",
-});
-
-async function run() {
-  const result = await latitudesh.objectStorage.getStorageAccessKeys({
-    project: "<value>",
-  });
-
-  console.log(result);
-}
-
-run();
-```
-
-### Standalone function
-
-The standalone function version of this method:
-
-```typescript
-import { LatitudeshCore } from "latitudesh-typescript-sdk/core.js";
-import { objectStorageGetStorageAccessKeys } from "latitudesh-typescript-sdk/funcs/objectStorageGetStorageAccessKeys.js";
-
-// Use `LatitudeshCore` for best tree-shaking performance.
-// You can create one instance of it to use across an application.
-const latitudesh = new LatitudeshCore({
-  bearer: process.env["LATITUDESH_BEARER"] ?? "",
-});
-
-async function run() {
-  const res = await objectStorageGetStorageAccessKeys(latitudesh, {
-    project: "<value>",
-  });
-  if (res.ok) {
-    const { value: result } = res;
-    console.log(result);
-  } else {
-    console.log("objectStorageGetStorageAccessKeys failed:", res.error);
-  }
-}
-
-run();
-```
-
-### Parameters
-
-| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [operations.GetStorageAccessKeysRequest](../../models/operations/getstorageaccesskeysrequest.md)                                                                               | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
-| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
-| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
-| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
-
-### Response
-
-**Promise\<[operations.GetStorageAccessKeysResponse](../../models/operations/getstorageaccesskeysresponse.md)\>**
-
-### Errors
-
-| Error Type                    | Status Code                   | Content Type                  |
-| ----------------------------- | ----------------------------- | ----------------------------- |
-| errors.ErrorObject            | 403, 404                      | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## deleteStorageAccessKeysUsername
@@ -650,9 +651,11 @@ const latitudesh = new Latitudesh({
 });
 
 async function run() {
-  const result = await latitudesh.objectStorage.getStorageBuckets();
+  const result = await latitudesh.objectStorage.getStorageBuckets({});
 
-  console.log(result);
+  for await (const page of result) {
+    console.log(page);
+  }
 }
 
 run();
@@ -673,10 +676,12 @@ const latitudesh = new LatitudeshCore({
 });
 
 async function run() {
-  const res = await objectStorageGetStorageBuckets(latitudesh);
+  const res = await objectStorageGetStorageBuckets(latitudesh, {});
   if (res.ok) {
     const { value: result } = res;
-    console.log(result);
+    for await (const page of result) {
+    console.log(page);
+  }
   } else {
     console.log("objectStorageGetStorageBuckets failed:", res.error);
   }
@@ -696,13 +701,12 @@ run();
 
 ### Response
 
-**Promise\<[models.ObjectStorages](../../models/objectstorages.md)\>**
+**Promise\<[operations.GetStorageBucketsResponse](../../models/operations/getstoragebucketsresponse.md)\>**
 
 ### Errors
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| errors.ErrorObject            | 403                           | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## postStorageBuckets
@@ -1033,7 +1037,7 @@ run();
 
 | Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `request`                                                                                                                                                                      | [operations.PostStorageBucketsRequest](../../models/operations/poststoragebucketsrequest.md)                                                                                   | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `request`                                                                                                                                                                      | [models.ObjectStoragePayload](../../models/objectstoragepayload.md)                                                                                                            | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
 | `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
 | `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
 | `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
@@ -1121,7 +1125,7 @@ run();
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| errors.ErrorObject            | 403, 404                      | application/vnd.api+json      |
+| errors.ErrorObject            | 404                           | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## deleteStorageBuckets
@@ -1199,6 +1203,95 @@ run();
 | errors.ErrorObject            | 500                           | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
 
+## patchStorageBuckets
+
+Updates versioning, locking and bucket logging settings for an object storage bucket.
+
+### Example Usage
+
+<!-- UsageSnippet language="typescript" operationID="patch-storage-buckets" method="patch" path="/storage/buckets/{id}" example="OK" -->
+```typescript
+import { Latitudesh } from "latitudesh-typescript-sdk";
+
+const latitudesh = new Latitudesh({
+  bearer: process.env["LATITUDESH_BEARER"] ?? "",
+});
+
+async function run() {
+  const result = await latitudesh.objectStorage.patchStorageBuckets({
+    id: "bucket_KXgRdRyoOv9k5",
+    objectStorageUpdatePayload: {
+      data: {
+        type: "objects",
+        attributes: {
+          versioning: true,
+        },
+      },
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+```
+
+### Standalone function
+
+The standalone function version of this method:
+
+```typescript
+import { LatitudeshCore } from "latitudesh-typescript-sdk/core.js";
+import { objectStoragePatchStorageBuckets } from "latitudesh-typescript-sdk/funcs/objectStoragePatchStorageBuckets.js";
+
+// Use `LatitudeshCore` for best tree-shaking performance.
+// You can create one instance of it to use across an application.
+const latitudesh = new LatitudeshCore({
+  bearer: process.env["LATITUDESH_BEARER"] ?? "",
+});
+
+async function run() {
+  const res = await objectStoragePatchStorageBuckets(latitudesh, {
+    id: "bucket_KXgRdRyoOv9k5",
+    objectStorageUpdatePayload: {
+      data: {
+        type: "objects",
+        attributes: {
+          versioning: true,
+        },
+      },
+    },
+  });
+  if (res.ok) {
+    const { value: result } = res;
+    console.log(result);
+  } else {
+    console.log("objectStoragePatchStorageBuckets failed:", res.error);
+  }
+}
+
+run();
+```
+
+### Parameters
+
+| Parameter                                                                                                                                                                      | Type                                                                                                                                                                           | Required                                                                                                                                                                       | Description                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `request`                                                                                                                                                                      | [operations.PatchStorageBucketsRequest](../../models/operations/patchstoragebucketsrequest.md)                                                                                 | :heavy_check_mark:                                                                                                                                                             | The request object to use for the request.                                                                                                                                     |
+| `options`                                                                                                                                                                      | RequestOptions                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                             | Used to set various options for making HTTP requests.                                                                                                                          |
+| `options.fetchOptions`                                                                                                                                                         | [RequestInit](https://developer.mozilla.org/en-US/docs/Web/API/Request/Request#options)                                                                                        | :heavy_minus_sign:                                                                                                                                                             | Options that are passed to the underlying HTTP request. This can be used to inject extra headers for examples. All `Request` options, except `method` and `body`, are allowed. |
+| `options.retries`                                                                                                                                                              | [RetryConfig](../../lib/utils/retryconfig.md)                                                                                                                                  | :heavy_minus_sign:                                                                                                                                                             | Enables retrying HTTP requests under certain failure conditions.                                                                                                               |
+
+### Response
+
+**Promise\<[operations.PatchStorageBucketsResponse](../../models/operations/patchstoragebucketsresponse.md)\>**
+
+### Errors
+
+| Error Type                    | Status Code                   | Content Type                  |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
+
 ## getStorageBucketLifecycleRules
 
 Lists all lifecycle rules for a specific object storage bucket.
@@ -1270,7 +1363,7 @@ run();
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| errors.ErrorObject            | 403, 404                      | application/vnd.api+json      |
+| errors.ErrorObject            | 404                           | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## postStorageBucketLifecycleRules
@@ -1290,7 +1383,7 @@ const latitudesh = new Latitudesh({
 async function run() {
   const result = await latitudesh.objectStorage.postStorageBucketLifecycleRules({
     bucketId: "<id>",
-    requestBody: {
+    lifecycleRulePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1325,7 +1418,7 @@ const latitudesh = new LatitudeshCore({
 async function run() {
   const res = await objectStoragePostStorageBucketLifecycleRules(latitudesh, {
     bucketId: "<id>",
-    requestBody: {
+    lifecycleRulePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1359,7 +1452,7 @@ const latitudesh = new Latitudesh({
 async function run() {
   const result = await latitudesh.objectStorage.postStorageBucketLifecycleRules({
     bucketId: "<id>",
-    requestBody: {
+    lifecycleRulePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1396,7 +1489,7 @@ const latitudesh = new LatitudeshCore({
 async function run() {
   const res = await objectStoragePostStorageBucketLifecycleRules(latitudesh, {
     bucketId: "<id>",
-    requestBody: {
+    lifecycleRulePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1432,7 +1525,7 @@ const latitudesh = new Latitudesh({
 async function run() {
   const result = await latitudesh.objectStorage.postStorageBucketLifecycleRules({
     bucketId: "<id>",
-    requestBody: {
+    lifecycleRulePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1466,7 +1559,7 @@ const latitudesh = new LatitudeshCore({
 async function run() {
   const res = await objectStoragePostStorageBucketLifecycleRules(latitudesh, {
     bucketId: "<id>",
-    requestBody: {
+    lifecycleRulePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1499,7 +1592,7 @@ const latitudesh = new Latitudesh({
 async function run() {
   const result = await latitudesh.objectStorage.postStorageBucketLifecycleRules({
     bucketId: "<id>",
-    requestBody: {
+    lifecycleRulePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1533,7 +1626,7 @@ const latitudesh = new LatitudeshCore({
 async function run() {
   const res = await objectStoragePostStorageBucketLifecycleRules(latitudesh, {
     bucketId: "<id>",
-    requestBody: {
+    lifecycleRulePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1566,7 +1659,7 @@ const latitudesh = new Latitudesh({
 async function run() {
   const result = await latitudesh.objectStorage.postStorageBucketLifecycleRules({
     bucketId: "<id>",
-    requestBody: {
+    lifecycleRulePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1600,7 +1693,7 @@ const latitudesh = new LatitudeshCore({
 async function run() {
   const res = await objectStoragePostStorageBucketLifecycleRules(latitudesh, {
     bucketId: "<id>",
-    requestBody: {
+    lifecycleRulePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1715,7 +1808,7 @@ run();
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| errors.ErrorObject            | 403, 404                      | application/vnd.api+json      |
+| errors.ErrorObject            | 404                           | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## deleteStorageBucketLifecycleRule
@@ -1813,7 +1906,7 @@ async function run() {
   const result = await latitudesh.objectStorage.patchStorageBucketLifecycleRule({
     bucketId: "<id>",
     id: "<id>",
-    requestBody: {
+    lifecycleRuleUpdatePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1847,7 +1940,7 @@ async function run() {
   const res = await objectStoragePatchStorageBucketLifecycleRule(latitudesh, {
     bucketId: "<id>",
     id: "<id>",
-    requestBody: {
+    lifecycleRuleUpdatePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1880,7 +1973,7 @@ async function run() {
   const result = await latitudesh.objectStorage.patchStorageBucketLifecycleRule({
     bucketId: "<id>",
     id: "<id>",
-    requestBody: {
+    lifecycleRuleUpdatePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1914,7 +2007,7 @@ async function run() {
   const res = await objectStoragePatchStorageBucketLifecycleRule(latitudesh, {
     bucketId: "<id>",
     id: "<id>",
-    requestBody: {
+    lifecycleRuleUpdatePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1947,7 +2040,7 @@ async function run() {
   const result = await latitudesh.objectStorage.patchStorageBucketLifecycleRule({
     bucketId: "<id>",
     id: "<id>",
-    requestBody: {
+    lifecycleRuleUpdatePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -1981,7 +2074,7 @@ async function run() {
   const res = await objectStoragePatchStorageBucketLifecycleRule(latitudesh, {
     bucketId: "<id>",
     id: "<id>",
-    requestBody: {
+    lifecycleRuleUpdatePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -2014,7 +2107,7 @@ async function run() {
   const result = await latitudesh.objectStorage.patchStorageBucketLifecycleRule({
     bucketId: "<id>",
     id: "<id>",
-    requestBody: {
+    lifecycleRuleUpdatePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -2050,7 +2143,7 @@ async function run() {
   const res = await objectStoragePatchStorageBucketLifecycleRule(latitudesh, {
     bucketId: "<id>",
     id: "<id>",
-    requestBody: {
+    lifecycleRuleUpdatePayload: {
       data: {
         type: "lifecycle_rules",
         attributes: {
@@ -2164,5 +2257,5 @@ run();
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
-| errors.ErrorObject            | 403, 404                      | application/vnd.api+json      |
+| errors.ErrorObject            | 404                           | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |

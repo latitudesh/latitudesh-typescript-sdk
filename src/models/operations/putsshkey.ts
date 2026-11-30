@@ -38,11 +38,14 @@ export type PutSshKeyRequest = {
   requestBody: PutSshKeyRequestBody2;
 };
 
+export type PutSshKeyMeta = {};
+
 /**
  * Success
  */
 export type PutSshKeyResponse = {
   data?: models.SshKeyData | undefined;
+  meta?: PutSshKeyMeta | undefined;
 };
 
 /** @internal */
@@ -245,6 +248,35 @@ export function putSshKeyRequestFromJSON(
 }
 
 /** @internal */
+export const PutSshKeyMeta$inboundSchema: z.ZodType<
+  PutSshKeyMeta,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+/** @internal */
+export type PutSshKeyMeta$Outbound = {};
+
+/** @internal */
+export const PutSshKeyMeta$outboundSchema: z.ZodType<
+  PutSshKeyMeta$Outbound,
+  z.ZodTypeDef,
+  PutSshKeyMeta
+> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+
+export function putSshKeyMetaToJSON(putSshKeyMeta: PutSshKeyMeta): string {
+  return JSON.stringify(PutSshKeyMeta$outboundSchema.parse(putSshKeyMeta));
+}
+export function putSshKeyMetaFromJSON(
+  jsonString: string,
+): SafeParseResult<PutSshKeyMeta, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PutSshKeyMeta$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PutSshKeyMeta' from JSON`,
+  );
+}
+
+/** @internal */
 export const PutSshKeyResponse$inboundSchema: z.ZodType<
   PutSshKeyResponse,
   z.ZodTypeDef,
@@ -252,11 +284,13 @@ export const PutSshKeyResponse$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.SshKeyData$inboundSchema.optional(),
+    meta: z.lazy(() => PutSshKeyMeta$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type PutSshKeyResponse$Outbound = {
   data?: models.SshKeyData$Outbound | undefined;
+  meta?: PutSshKeyMeta$Outbound | undefined;
 };
 
 /** @internal */
@@ -267,6 +301,7 @@ export const PutSshKeyResponse$outboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     data: models.SshKeyData$outboundSchema.optional(),
+    meta: z.lazy(() => PutSshKeyMeta$outboundSchema).optional(),
   })
 );
 

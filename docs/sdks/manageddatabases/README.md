@@ -8,7 +8,7 @@ Managed database instances (PostgreSQL, ClickHouse)
 
 * [showManagedDatabaseMetrics](#showmanageddatabasemetrics) - Show managed database metrics
 * [listManagedDatabases](#listmanageddatabases) - List managed databases
-* [createManagedDatabase](#createmanageddatabase) - Create a managed database
+* [~~createManagedDatabase~~](#createmanageddatabase) - Create a managed database :warning: **Deprecated**
 * [showManagedDatabase](#showmanageddatabase) - Show a managed database
 * [destroyManagedDatabase](#destroymanageddatabase) - Destroy a managed database
 * [updateManagedDatabase](#updatemanageddatabase) - Update a managed database
@@ -162,13 +162,15 @@ run();
 | ----------------------------- | ----------------------------- | ----------------------------- |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
 
-## createManagedDatabase
+## ~~createManagedDatabase~~
 
-Create a managed database
+Managed Databases is in maintenance mode: new databases can no longer be created. This endpoint only accepts restores, which require `recovery.sourceDatabaseName` pointing to an existing database in the project.
+
+> :warning: **DEPRECATED**: This will be removed in a future release, please migrate away from it as soon as possible.
 
 ### Example Usage
 
-<!-- UsageSnippet language="typescript" operationID="create-managed-database" method="post" path="/managed_databases" -->
+<!-- UsageSnippet language="typescript" operationID="create-managed-database" method="post" path="/managed_databases" example="New databases are no longer accepted" -->
 ```typescript
 import { Latitudesh } from "latitudesh-typescript-sdk";
 
@@ -181,11 +183,14 @@ async function run() {
     data: {
       type: "managed_databases",
       attributes: {
-        name: "my-postgres-db",
+        name: "my-restored-db",
         projectId: "proj_ABC123",
         region: "ASH",
         plan: "db.psql.small",
         engine: "postgres",
+        recovery: {
+          sourceDatabaseName: "my-postgres-db",
+        },
       },
     },
   });
@@ -215,11 +220,14 @@ async function run() {
     data: {
       type: "managed_databases",
       attributes: {
-        name: "my-postgres-db",
+        name: "my-restored-db",
         projectId: "proj_ABC123",
         region: "ASH",
         plan: "db.psql.small",
         engine: "postgres",
+        recovery: {
+          sourceDatabaseName: "my-postgres-db",
+        },
       },
     },
   });
@@ -251,6 +259,7 @@ run();
 
 | Error Type                    | Status Code                   | Content Type                  |
 | ----------------------------- | ----------------------------- | ----------------------------- |
+| errors.ErrorObject            | 403                           | application/vnd.api+json      |
 | errors.LatitudeshDefaultError | 4XX, 5XX                      | \*/\*                         |
 
 ## showManagedDatabase

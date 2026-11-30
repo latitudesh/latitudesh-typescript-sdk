@@ -10,7 +10,9 @@ import { virtualMachinesDestroyVirtualMachineNetworkAttachment } from "../funcs/
 import { virtualMachinesGet } from "../funcs/virtualMachinesGet.js";
 import { virtualMachinesList } from "../funcs/virtualMachinesList.js";
 import { virtualMachinesListVirtualMachineNetworkAttachments } from "../funcs/virtualMachinesListVirtualMachineNetworkAttachments.js";
+import { virtualMachinesLockVirtualMachine } from "../funcs/virtualMachinesLockVirtualMachine.js";
 import { virtualMachinesShowVirtualMachineMetrics } from "../funcs/virtualMachinesShowVirtualMachineMetrics.js";
+import { virtualMachinesUnlockVirtualMachine } from "../funcs/virtualMachinesUnlockVirtualMachine.js";
 import { virtualMachinesUpdateVirtualMachine } from "../funcs/virtualMachinesUpdateVirtualMachine.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
@@ -93,7 +95,8 @@ export class VirtualMachines extends ClientSDK {
    * Update VM
    *
    * @remarks
-   * Updates a Virtual Machine's display name (hostname).
+   * Updates a Virtual Machine: its display name (hostname), tags or billing cycle (200), or, sent on its
+   * own, its `plan` for a vertical upgrade (202).
    */
   async updateVirtualMachine(
     request: operations.UpdateVirtualMachineRequest,
@@ -203,6 +206,40 @@ export class VirtualMachines extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.DestroyVirtualMachineNetworkAttachmentResponse> {
     return unwrapAsync(virtualMachinesDestroyVirtualMachineNetworkAttachment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Lock virtual machine
+   *
+   * @remarks
+   * Locks the virtual machine. A locked virtual machine cannot be deleted or modified and no actions can be performed on it.
+   */
+  async lockVirtualMachine(
+    request: operations.LockVirtualMachineRequest,
+    options?: RequestOptions,
+  ): Promise<models.VirtualMachine> {
+    return unwrapAsync(virtualMachinesLockVirtualMachine(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Unlock virtual machine
+   *
+   * @remarks
+   * Unlocks the virtual machine. A locked virtual machine cannot be deleted or modified and no actions can be performed on it.
+   */
+  async unlockVirtualMachine(
+    request: operations.UnlockVirtualMachineRequest,
+    options?: RequestOptions,
+  ): Promise<models.VirtualMachine> {
+    return unwrapAsync(virtualMachinesUnlockVirtualMachine(
       this,
       request,
       options,

@@ -9,101 +9,11 @@ import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 
-export const PostStorageAccessKeysTypeRequestBody = {
+export const PostStorageAccessKeysType = {
   AccessKeys: "access_keys",
 } as const;
-export type PostStorageAccessKeysTypeRequestBody = ClosedEnum<
-  typeof PostStorageAccessKeysTypeRequestBody
->;
-
-/**
- * Backend storage tier. `standard` provisions the key on Wasabi; `high_performance` provisions it on VAST.
- */
-export const AccessKeyStorageClass = {
-  Standard: "standard",
-  HighPerformance: "high_performance",
-} as const;
-/**
- * Backend storage tier. `standard` provisions the key on Wasabi; `high_performance` provisions it on VAST.
- */
-export type AccessKeyStorageClass = ClosedEnum<typeof AccessKeyStorageClass>;
-
-/**
- * `fullaccess` grants access to all of the project's buckets. `limited_access` restricts the key to the buckets listed in `bucket_permissions`.
- */
-export const AccessScope = {
-  Fullaccess: "fullaccess",
-  LimitedAccess: "limited_access",
-} as const;
-/**
- * `fullaccess` grants access to all of the project's buckets. `limited_access` restricts the key to the buckets listed in `bucket_permissions`.
- */
-export type AccessScope = ClosedEnum<typeof AccessScope>;
-
-/**
- * `readonly` grants read-only access; `rw` grants read and write access.
- */
-export const Permission = {
-  Readonly: "readonly",
-  Rw: "rw",
-} as const;
-/**
- * `readonly` grants read-only access; `rw` grants read and write access.
- */
-export type Permission = ClosedEnum<typeof Permission>;
-
-export type BucketPermission = {
-  /**
-   * Bucket (object storage) ID to grant access to.
-   */
-  bucketId: string;
-  /**
-   * `readonly` grants read-only access; `rw` grants read and write access.
-   */
-  permission: Permission;
-};
-
-export type PostStorageAccessKeysAttributesRequestBody = {
-  /**
-   * Project ID or slug the access key belongs to.
-   */
-  project: string;
-  /**
-   * Backend storage tier. `standard` provisions the key on Wasabi; `high_performance` provisions it on VAST.
-   */
-  accessKeyStorageClass: AccessKeyStorageClass;
-  /**
-   * Name for the access key. Normalized server-side (lowercased, with special characters replaced by hyphens).
-   */
-  name: string;
-  /**
-   * `fullaccess` grants access to all of the project's buckets. `limited_access` restricts the key to the buckets listed in `bucket_permissions`.
-   */
-  accessScope: AccessScope;
-  /**
-   * Region slug (e.g., `DAL`, `SAO2`). Selects the VAST cluster for `high_performance` storage. Required for all requests.
-   */
-  region: string;
-  /**
-   * Per-bucket permissions. Required when `access_scope` is `limited_access`; ignored for `fullaccess`.
-   */
-  bucketPermissions?: Array<BucketPermission> | undefined;
-};
-
-export type PostStorageAccessKeysDataRequest = {
-  type: PostStorageAccessKeysTypeRequestBody;
-  attributes: PostStorageAccessKeysAttributesRequestBody;
-};
-
-export type PostStorageAccessKeysRequest = {
-  data: PostStorageAccessKeysDataRequest;
-};
-
-export const PostStorageAccessKeysTypeResponse = {
-  AccessKeys: "access_keys",
-} as const;
-export type PostStorageAccessKeysTypeResponse = ClosedEnum<
-  typeof PostStorageAccessKeysTypeResponse
+export type PostStorageAccessKeysType = ClosedEnum<
+  typeof PostStorageAccessKeysType
 >;
 
 /**
@@ -129,7 +39,7 @@ export type AccessKey = {
   /**
    * Access key name.
    */
-  name?: string | undefined;
+  name?: string | null | undefined;
   /**
    * Access key status (e.g., `Active`).
    */
@@ -140,301 +50,55 @@ export type AccessKey = {
   username?: string | undefined;
 };
 
-export type PostStorageAccessKeysAttributesResponse = {
+/**
+ * Provider-side IAM user the access key belongs to.
+ */
+export type User = {
+  /**
+   * Provider user ID (a string for Wasabi, an integer for VAST).
+   */
+  userId?: any | undefined;
+  /**
+   * Provider user name.
+   */
+  username?: string | undefined;
+  /**
+   * Provider user ARN or identifier.
+   */
+  arn?: string | undefined;
+};
+
+export type PostStorageAccessKeysAttributes = {
   /**
    * The newly created access key. The secret is included only in this create response and cannot be retrieved again. Field names depend on the provider: `standard` (Wasabi) returns `access_key_id` and `secret_access_key`; `high_performance` (VAST) returns `access_key` and `secret_key`.
    */
   accessKey?: AccessKey | undefined;
+  /**
+   * Provider-side IAM user the access key belongs to.
+   */
+  user?: User | undefined;
 };
 
-export type PostStorageAccessKeysDataResponse = {
-  type?: PostStorageAccessKeysTypeResponse | undefined;
-  attributes?: PostStorageAccessKeysAttributesResponse | undefined;
+export type PostStorageAccessKeysData = {
+  type?: PostStorageAccessKeysType | undefined;
+  attributes?: PostStorageAccessKeysAttributes | undefined;
 };
 
 /**
  * Created
  */
 export type PostStorageAccessKeysResponse = {
-  data?: PostStorageAccessKeysDataResponse | undefined;
+  data?: PostStorageAccessKeysData | undefined;
 };
 
 /** @internal */
-export const PostStorageAccessKeysTypeRequestBody$inboundSchema:
-  z.ZodNativeEnum<typeof PostStorageAccessKeysTypeRequestBody> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.nativeEnum(PostStorageAccessKeysTypeRequestBody)
-    );
+export const PostStorageAccessKeysType$inboundSchema: z.ZodNativeEnum<
+  typeof PostStorageAccessKeysType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(PostStorageAccessKeysType));
 /** @internal */
-export const PostStorageAccessKeysTypeRequestBody$outboundSchema:
-  z.ZodNativeEnum<typeof PostStorageAccessKeysTypeRequestBody> =
-    PostStorageAccessKeysTypeRequestBody$inboundSchema;
-
-/** @internal */
-export const AccessKeyStorageClass$inboundSchema: z.ZodNativeEnum<
-  typeof AccessKeyStorageClass
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AccessKeyStorageClass));
-/** @internal */
-export const AccessKeyStorageClass$outboundSchema: z.ZodNativeEnum<
-  typeof AccessKeyStorageClass
-> = AccessKeyStorageClass$inboundSchema;
-
-/** @internal */
-export const AccessScope$inboundSchema: z.ZodNativeEnum<typeof AccessScope> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(AccessScope));
-/** @internal */
-export const AccessScope$outboundSchema: z.ZodNativeEnum<typeof AccessScope> =
-  AccessScope$inboundSchema;
-
-/** @internal */
-export const Permission$inboundSchema: z.ZodNativeEnum<typeof Permission> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Permission));
-/** @internal */
-export const Permission$outboundSchema: z.ZodNativeEnum<typeof Permission> =
-  Permission$inboundSchema;
-
-/** @internal */
-export const BucketPermission$inboundSchema: z.ZodType<
-  BucketPermission,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    bucket_id: z.string(),
-    permission: Permission$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "bucket_id": "bucketId",
-    });
-  })
-);
-/** @internal */
-export type BucketPermission$Outbound = {
-  bucket_id: string;
-  permission: string;
-};
-
-/** @internal */
-export const BucketPermission$outboundSchema: z.ZodType<
-  BucketPermission$Outbound,
-  z.ZodTypeDef,
-  BucketPermission
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    bucketId: z.string(),
-    permission: Permission$outboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      bucketId: "bucket_id",
-    });
-  })
-);
-
-export function bucketPermissionToJSON(
-  bucketPermission: BucketPermission,
-): string {
-  return JSON.stringify(
-    BucketPermission$outboundSchema.parse(bucketPermission),
-  );
-}
-export function bucketPermissionFromJSON(
-  jsonString: string,
-): SafeParseResult<BucketPermission, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => BucketPermission$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'BucketPermission' from JSON`,
-  );
-}
-
-/** @internal */
-export const PostStorageAccessKeysAttributesRequestBody$inboundSchema:
-  z.ZodType<PostStorageAccessKeysAttributesRequestBody, z.ZodTypeDef, unknown> =
-    /* @__PURE__ */ lazySchema$(() =>
-      z.object({
-        project: z.string(),
-        storage_class: AccessKeyStorageClass$inboundSchema,
-        name: z.string(),
-        access_scope: AccessScope$inboundSchema,
-        region: z.string(),
-        bucket_permissions: z.array(
-          z.lazy(() => BucketPermission$inboundSchema),
-        ).optional(),
-      }).transform((v) => {
-        return remap$(v, {
-          "storage_class": "accessKeyStorageClass",
-          "access_scope": "accessScope",
-          "bucket_permissions": "bucketPermissions",
-        });
-      })
-    );
-/** @internal */
-export type PostStorageAccessKeysAttributesRequestBody$Outbound = {
-  project: string;
-  storage_class: string;
-  name: string;
-  access_scope: string;
-  region: string;
-  bucket_permissions?: Array<BucketPermission$Outbound> | undefined;
-};
-
-/** @internal */
-export const PostStorageAccessKeysAttributesRequestBody$outboundSchema:
-  z.ZodType<
-    PostStorageAccessKeysAttributesRequestBody$Outbound,
-    z.ZodTypeDef,
-    PostStorageAccessKeysAttributesRequestBody
-  > = /* @__PURE__ */ lazySchema$(() =>
-    z.object({
-      project: z.string(),
-      accessKeyStorageClass: AccessKeyStorageClass$outboundSchema,
-      name: z.string(),
-      accessScope: AccessScope$outboundSchema,
-      region: z.string(),
-      bucketPermissions: z.array(z.lazy(() => BucketPermission$outboundSchema))
-        .optional(),
-    }).transform((v) => {
-      return remap$(v, {
-        accessKeyStorageClass: "storage_class",
-        accessScope: "access_scope",
-        bucketPermissions: "bucket_permissions",
-      });
-    })
-  );
-
-export function postStorageAccessKeysAttributesRequestBodyToJSON(
-  postStorageAccessKeysAttributesRequestBody:
-    PostStorageAccessKeysAttributesRequestBody,
-): string {
-  return JSON.stringify(
-    PostStorageAccessKeysAttributesRequestBody$outboundSchema.parse(
-      postStorageAccessKeysAttributesRequestBody,
-    ),
-  );
-}
-export function postStorageAccessKeysAttributesRequestBodyFromJSON(
-  jsonString: string,
-): SafeParseResult<
-  PostStorageAccessKeysAttributesRequestBody,
-  SDKValidationError
-> {
-  return safeParse(
-    jsonString,
-    (x) =>
-      PostStorageAccessKeysAttributesRequestBody$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'PostStorageAccessKeysAttributesRequestBody' from JSON`,
-  );
-}
-
-/** @internal */
-export const PostStorageAccessKeysDataRequest$inboundSchema: z.ZodType<
-  PostStorageAccessKeysDataRequest,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    type: PostStorageAccessKeysTypeRequestBody$inboundSchema,
-    attributes: z.lazy(() =>
-      PostStorageAccessKeysAttributesRequestBody$inboundSchema
-    ),
-  })
-);
-/** @internal */
-export type PostStorageAccessKeysDataRequest$Outbound = {
-  type: string;
-  attributes: PostStorageAccessKeysAttributesRequestBody$Outbound;
-};
-
-/** @internal */
-export const PostStorageAccessKeysDataRequest$outboundSchema: z.ZodType<
-  PostStorageAccessKeysDataRequest$Outbound,
-  z.ZodTypeDef,
-  PostStorageAccessKeysDataRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    type: PostStorageAccessKeysTypeRequestBody$outboundSchema,
-    attributes: z.lazy(() =>
-      PostStorageAccessKeysAttributesRequestBody$outboundSchema
-    ),
-  })
-);
-
-export function postStorageAccessKeysDataRequestToJSON(
-  postStorageAccessKeysDataRequest: PostStorageAccessKeysDataRequest,
-): string {
-  return JSON.stringify(
-    PostStorageAccessKeysDataRequest$outboundSchema.parse(
-      postStorageAccessKeysDataRequest,
-    ),
-  );
-}
-export function postStorageAccessKeysDataRequestFromJSON(
-  jsonString: string,
-): SafeParseResult<PostStorageAccessKeysDataRequest, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PostStorageAccessKeysDataRequest$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PostStorageAccessKeysDataRequest' from JSON`,
-  );
-}
-
-/** @internal */
-export const PostStorageAccessKeysRequest$inboundSchema: z.ZodType<
-  PostStorageAccessKeysRequest,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: z.lazy(() => PostStorageAccessKeysDataRequest$inboundSchema),
-  })
-);
-/** @internal */
-export type PostStorageAccessKeysRequest$Outbound = {
-  data: PostStorageAccessKeysDataRequest$Outbound;
-};
-
-/** @internal */
-export const PostStorageAccessKeysRequest$outboundSchema: z.ZodType<
-  PostStorageAccessKeysRequest$Outbound,
-  z.ZodTypeDef,
-  PostStorageAccessKeysRequest
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    data: z.lazy(() => PostStorageAccessKeysDataRequest$outboundSchema),
-  })
-);
-
-export function postStorageAccessKeysRequestToJSON(
-  postStorageAccessKeysRequest: PostStorageAccessKeysRequest,
-): string {
-  return JSON.stringify(
-    PostStorageAccessKeysRequest$outboundSchema.parse(
-      postStorageAccessKeysRequest,
-    ),
-  );
-}
-export function postStorageAccessKeysRequestFromJSON(
-  jsonString: string,
-): SafeParseResult<PostStorageAccessKeysRequest, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PostStorageAccessKeysRequest$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PostStorageAccessKeysRequest' from JSON`,
-  );
-}
-
-/** @internal */
-export const PostStorageAccessKeysTypeResponse$inboundSchema: z.ZodNativeEnum<
-  typeof PostStorageAccessKeysTypeResponse
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.nativeEnum(PostStorageAccessKeysTypeResponse)
-);
-/** @internal */
-export const PostStorageAccessKeysTypeResponse$outboundSchema: z.ZodNativeEnum<
-  typeof PostStorageAccessKeysTypeResponse
-> = PostStorageAccessKeysTypeResponse$inboundSchema;
+export const PostStorageAccessKeysType$outboundSchema: z.ZodNativeEnum<
+  typeof PostStorageAccessKeysType
+> = PostStorageAccessKeysType$inboundSchema;
 
 /** @internal */
 export const AccessKey$inboundSchema: z.ZodType<
@@ -447,7 +111,7 @@ export const AccessKey$inboundSchema: z.ZodType<
     secret_access_key: z.string().optional(),
     access_key: z.string().optional(),
     secret_key: z.string().optional(),
-    name: z.string().optional(),
+    name: z.nullable(z.string()).optional(),
     status: z.string().optional(),
     username: z.string().optional(),
   }).transform((v) => {
@@ -465,7 +129,7 @@ export type AccessKey$Outbound = {
   secret_access_key?: string | undefined;
   access_key?: string | undefined;
   secret_key?: string | undefined;
-  name?: string | undefined;
+  name?: string | null | undefined;
   status?: string | undefined;
   username?: string | undefined;
 };
@@ -481,7 +145,7 @@ export const AccessKey$outboundSchema: z.ZodType<
     secretAccessKey: z.string().optional(),
     accessKey: z.string().optional(),
     secretKey: z.string().optional(),
-    name: z.string().optional(),
+    name: z.nullable(z.string()).optional(),
     status: z.string().optional(),
     username: z.string().optional(),
   }).transform((v) => {
@@ -508,13 +172,61 @@ export function accessKeyFromJSON(
 }
 
 /** @internal */
-export const PostStorageAccessKeysAttributesResponse$inboundSchema: z.ZodType<
-  PostStorageAccessKeysAttributesResponse,
+export const User$inboundSchema: z.ZodType<User, z.ZodTypeDef, unknown> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      user_id: z.any().optional(),
+      username: z.string().optional(),
+      arn: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "user_id": "userId",
+      });
+    })
+  );
+/** @internal */
+export type User$Outbound = {
+  user_id?: any | undefined;
+  username?: string | undefined;
+  arn?: string | undefined;
+};
+
+/** @internal */
+export const User$outboundSchema: z.ZodType<User$Outbound, z.ZodTypeDef, User> =
+  /* @__PURE__ */ lazySchema$(() =>
+    z.object({
+      userId: z.any().optional(),
+      username: z.string().optional(),
+      arn: z.string().optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        userId: "user_id",
+      });
+    })
+  );
+
+export function userToJSON(user: User): string {
+  return JSON.stringify(User$outboundSchema.parse(user));
+}
+export function userFromJSON(
+  jsonString: string,
+): SafeParseResult<User, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => User$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'User' from JSON`,
+  );
+}
+
+/** @internal */
+export const PostStorageAccessKeysAttributes$inboundSchema: z.ZodType<
+  PostStorageAccessKeysAttributes,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     access_key: z.lazy(() => AccessKey$inboundSchema).optional(),
+    user: z.lazy(() => User$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "access_key": "accessKey",
@@ -522,18 +234,20 @@ export const PostStorageAccessKeysAttributesResponse$inboundSchema: z.ZodType<
   })
 );
 /** @internal */
-export type PostStorageAccessKeysAttributesResponse$Outbound = {
+export type PostStorageAccessKeysAttributes$Outbound = {
   access_key?: AccessKey$Outbound | undefined;
+  user?: User$Outbound | undefined;
 };
 
 /** @internal */
-export const PostStorageAccessKeysAttributesResponse$outboundSchema: z.ZodType<
-  PostStorageAccessKeysAttributesResponse$Outbound,
+export const PostStorageAccessKeysAttributes$outboundSchema: z.ZodType<
+  PostStorageAccessKeysAttributes$Outbound,
   z.ZodTypeDef,
-  PostStorageAccessKeysAttributesResponse
+  PostStorageAccessKeysAttributes
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
     accessKey: z.lazy(() => AccessKey$outboundSchema).optional(),
+    user: z.lazy(() => User$outboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       accessKey: "access_key",
@@ -541,81 +255,70 @@ export const PostStorageAccessKeysAttributesResponse$outboundSchema: z.ZodType<
   })
 );
 
-export function postStorageAccessKeysAttributesResponseToJSON(
-  postStorageAccessKeysAttributesResponse:
-    PostStorageAccessKeysAttributesResponse,
+export function postStorageAccessKeysAttributesToJSON(
+  postStorageAccessKeysAttributes: PostStorageAccessKeysAttributes,
 ): string {
   return JSON.stringify(
-    PostStorageAccessKeysAttributesResponse$outboundSchema.parse(
-      postStorageAccessKeysAttributesResponse,
+    PostStorageAccessKeysAttributes$outboundSchema.parse(
+      postStorageAccessKeysAttributes,
     ),
   );
 }
-export function postStorageAccessKeysAttributesResponseFromJSON(
+export function postStorageAccessKeysAttributesFromJSON(
   jsonString: string,
-): SafeParseResult<
-  PostStorageAccessKeysAttributesResponse,
-  SDKValidationError
-> {
+): SafeParseResult<PostStorageAccessKeysAttributes, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) =>
-      PostStorageAccessKeysAttributesResponse$inboundSchema.parse(
-        JSON.parse(x),
-      ),
-    `Failed to parse 'PostStorageAccessKeysAttributesResponse' from JSON`,
+    (x) => PostStorageAccessKeysAttributes$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PostStorageAccessKeysAttributes' from JSON`,
   );
 }
 
 /** @internal */
-export const PostStorageAccessKeysDataResponse$inboundSchema: z.ZodType<
-  PostStorageAccessKeysDataResponse,
+export const PostStorageAccessKeysData$inboundSchema: z.ZodType<
+  PostStorageAccessKeysData,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    type: PostStorageAccessKeysTypeResponse$inboundSchema.optional(),
-    attributes: z.lazy(() =>
-      PostStorageAccessKeysAttributesResponse$inboundSchema
-    ).optional(),
+    type: PostStorageAccessKeysType$inboundSchema.optional(),
+    attributes: z.lazy(() => PostStorageAccessKeysAttributes$inboundSchema)
+      .optional(),
   })
 );
 /** @internal */
-export type PostStorageAccessKeysDataResponse$Outbound = {
+export type PostStorageAccessKeysData$Outbound = {
   type?: string | undefined;
-  attributes?: PostStorageAccessKeysAttributesResponse$Outbound | undefined;
+  attributes?: PostStorageAccessKeysAttributes$Outbound | undefined;
 };
 
 /** @internal */
-export const PostStorageAccessKeysDataResponse$outboundSchema: z.ZodType<
-  PostStorageAccessKeysDataResponse$Outbound,
+export const PostStorageAccessKeysData$outboundSchema: z.ZodType<
+  PostStorageAccessKeysData$Outbound,
   z.ZodTypeDef,
-  PostStorageAccessKeysDataResponse
+  PostStorageAccessKeysData
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    type: PostStorageAccessKeysTypeResponse$outboundSchema.optional(),
-    attributes: z.lazy(() =>
-      PostStorageAccessKeysAttributesResponse$outboundSchema
-    ).optional(),
+    type: PostStorageAccessKeysType$outboundSchema.optional(),
+    attributes: z.lazy(() => PostStorageAccessKeysAttributes$outboundSchema)
+      .optional(),
   })
 );
 
-export function postStorageAccessKeysDataResponseToJSON(
-  postStorageAccessKeysDataResponse: PostStorageAccessKeysDataResponse,
+export function postStorageAccessKeysDataToJSON(
+  postStorageAccessKeysData: PostStorageAccessKeysData,
 ): string {
   return JSON.stringify(
-    PostStorageAccessKeysDataResponse$outboundSchema.parse(
-      postStorageAccessKeysDataResponse,
-    ),
+    PostStorageAccessKeysData$outboundSchema.parse(postStorageAccessKeysData),
   );
 }
-export function postStorageAccessKeysDataResponseFromJSON(
+export function postStorageAccessKeysDataFromJSON(
   jsonString: string,
-): SafeParseResult<PostStorageAccessKeysDataResponse, SDKValidationError> {
+): SafeParseResult<PostStorageAccessKeysData, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => PostStorageAccessKeysDataResponse$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PostStorageAccessKeysDataResponse' from JSON`,
+    (x) => PostStorageAccessKeysData$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PostStorageAccessKeysData' from JSON`,
   );
 }
 
@@ -626,13 +329,12 @@ export const PostStorageAccessKeysResponse$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    data: z.lazy(() => PostStorageAccessKeysDataResponse$inboundSchema)
-      .optional(),
+    data: z.lazy(() => PostStorageAccessKeysData$inboundSchema).optional(),
   })
 );
 /** @internal */
 export type PostStorageAccessKeysResponse$Outbound = {
-  data?: PostStorageAccessKeysDataResponse$Outbound | undefined;
+  data?: PostStorageAccessKeysData$Outbound | undefined;
 };
 
 /** @internal */
@@ -642,8 +344,7 @@ export const PostStorageAccessKeysResponse$outboundSchema: z.ZodType<
   PostStorageAccessKeysResponse
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    data: z.lazy(() => PostStorageAccessKeysDataResponse$outboundSchema)
-      .optional(),
+    data: z.lazy(() => PostStorageAccessKeysData$outboundSchema).optional(),
   })
 );
 

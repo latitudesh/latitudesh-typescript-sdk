@@ -8,6 +8,9 @@ import { ManagedDatabase } from "latitudesh-typescript-sdk/models";
 let value: ManagedDatabase = {
   data: {
     id: "db_a1b2c3d4",
+    attributes: {
+      status: "running",
+    },
   },
 };
 ```

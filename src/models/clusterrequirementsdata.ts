@@ -24,7 +24,7 @@ export type ClusterRequirementsDataType = ClosedEnum<
 >;
 
 /**
- * draft while they're being prepared; awaiting_signature to review and sign; signed once an owner or administrator signs. Any later change asks for a new signature.
+ * draft while they're being prepared; awaiting_signature to review, change and sign; signed once an owner or administrator signs. Signed requirements are locked: changing them or their node groups answers 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them.
  */
 export const RequirementsState = {
   Draft: "draft",
@@ -32,7 +32,7 @@ export const RequirementsState = {
   Signed: "signed",
 } as const;
 /**
- * draft while they're being prepared; awaiting_signature to review and sign; signed once an owner or administrator signs. Any later change asks for a new signature.
+ * draft while they're being prepared; awaiting_signature to review, change and sign; signed once an owner or administrator signs. Signed requirements are locked: changing them or their node groups answers 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them.
  */
 export type RequirementsState = ClosedEnum<typeof RequirementsState>;
 
@@ -131,7 +131,7 @@ export type Signoff = {
 
 export type ClusterRequirementsDataAttributes = {
   /**
-   * draft while they're being prepared; awaiting_signature to review and sign; signed once an owner or administrator signs. Any later change asks for a new signature.
+   * draft while they're being prepared; awaiting_signature to review, change and sign; signed once an owner or administrator signs. Signed requirements are locked: changing them or their node groups answers 409 REQUIREMENTS_SIGNED until your Latitude.sh contact reopens them.
    */
   requirementsState?: RequirementsState | undefined;
   requirementsDueDate?: RFCDate | null | undefined;

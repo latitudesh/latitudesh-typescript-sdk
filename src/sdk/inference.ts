@@ -3,14 +3,20 @@
  */
 
 import { inferenceDeleteInferenceApiKey } from "../funcs/inferenceDeleteInferenceApiKey.js";
+import { inferenceDeleteInferenceEndpoint } from "../funcs/inferenceDeleteInferenceEndpoint.js";
 import { inferenceGetInferenceApiKeys } from "../funcs/inferenceGetInferenceApiKeys.js";
+import { inferenceGetInferenceEndpoint } from "../funcs/inferenceGetInferenceEndpoint.js";
+import { inferenceGetInferenceEndpoints } from "../funcs/inferenceGetInferenceEndpoints.js";
 import { inferenceGetInferenceModels } from "../funcs/inferenceGetInferenceModels.js";
 import { inferenceGetInferenceUsage } from "../funcs/inferenceGetInferenceUsage.js";
+import { inferencePatchInferenceEndpoint } from "../funcs/inferencePatchInferenceEndpoint.js";
 import { inferencePostInferenceApiKey } from "../funcs/inferencePostInferenceApiKey.js";
+import { inferencePostInferenceEndpoint } from "../funcs/inferencePostInferenceEndpoint.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 export class Inference extends ClientSDK {
   /**
@@ -87,13 +93,100 @@ export class Inference extends ClientSDK {
    * Get inference usage for a project
    *
    * @remarks
-   * Returns the project's inference requests, tokens and estimated cost for the window, per model and as a time series. The estimate uses current model prices.
+   * Returns the project's inference requests, tokens and estimated cost for the window, per model and as a time series. The estimate uses current model prices and charges cached input tokens at the cached input price.
    */
   async getInferenceUsage(
     request: operations.GetInferenceUsageRequest,
     options?: RequestOptions,
   ): Promise<models.InferenceUsage> {
     return unwrapAsync(inferenceGetInferenceUsage(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List dedicated inference endpoints
+   *
+   * @remarks
+   * **Beta.** Lists the project's dedicated endpoints, newest first. Deleted endpoints aren't listed.
+   */
+  async getInferenceEndpoints(
+    request: operations.GetInferenceEndpointsRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<operations.GetInferenceEndpointsResponse, { page: number }>
+  > {
+    return unwrapResultIterator(inferenceGetInferenceEndpoints(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Order a dedicated inference endpoint
+   *
+   * @remarks
+   * **Beta.** Orders a dedicated endpoint that runs a catalog model on GPUs reserved for the project. The endpoint starts as `provisioning` and becomes `running` once its replicas are ready. Call it by sending its `name` as `model` with one of the project's inference API keys.
+   */
+  async postInferenceEndpoint(
+    request: models.CreateInferenceEndpoint,
+    options?: RequestOptions,
+  ): Promise<operations.PostInferenceEndpointResponse> {
+    return unwrapAsync(inferencePostInferenceEndpoint(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Retrieve a dedicated inference endpoint
+   *
+   * @remarks
+   * **Beta.** Returns one dedicated endpoint. `status` and `replicas.ready` follow the replicas running on the GPUs.
+   */
+  async getInferenceEndpoint(
+    request: operations.GetInferenceEndpointRequest,
+    options?: RequestOptions,
+  ): Promise<operations.GetInferenceEndpointResponse> {
+    return unwrapAsync(inferenceGetInferenceEndpoint(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete a dedicated inference endpoint
+   *
+   * @remarks
+   * **Beta.** Deletes the endpoint. It is gone from every listing at once, its name is never reused, and its replicas stop in the background.
+   */
+  async deleteInferenceEndpoint(
+    request: operations.DeleteInferenceEndpointRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(inferenceDeleteInferenceEndpoint(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Scale a dedicated inference endpoint
+   *
+   * @remarks
+   * **Beta.** Changes how many replicas the endpoint runs; nothing else about an endpoint can change. The status stays as it is while new replicas load, and `replicas.ready` catches up with `replicas.desired`. A `failed` endpoint can't be scaled: delete it and order a new one.
+   */
+  async patchInferenceEndpoint(
+    request: operations.PatchInferenceEndpointRequest,
+    options?: RequestOptions,
+  ): Promise<operations.PatchInferenceEndpointResponse> {
+    return unwrapAsync(inferencePatchInferenceEndpoint(
       this,
       request,
       options,

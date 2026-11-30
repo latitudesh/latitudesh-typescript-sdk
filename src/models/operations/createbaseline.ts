@@ -41,10 +41,55 @@ export const CreateBaselineRaid2 = {
  */
 export type CreateBaselineRaid2 = ClosedEnum<typeof CreateBaselineRaid2>;
 
+export const CpuVirtualization2 = {
+  Enabled: "enabled",
+  Disabled: "disabled",
+} as const;
+export type CpuVirtualization2 = ClosedEnum<typeof CpuVirtualization2>;
+
+export const SimultaneousMultithreading2 = {
+  Enabled: "enabled",
+  Disabled: "disabled",
+} as const;
+export type SimultaneousMultithreading2 = ClosedEnum<
+  typeof SimultaneousMultithreading2
+>;
+
+export const Iommu2 = {
+  Enabled: "enabled",
+  Disabled: "disabled",
+} as const;
+export type Iommu2 = ClosedEnum<typeof Iommu2>;
+
+export const SrIov2 = {
+  Enabled: "enabled",
+  Disabled: "disabled",
+} as const;
+export type SrIov2 = ClosedEnum<typeof SrIov2>;
+
+export const ProcessorCStates2 = {
+  Enabled: "enabled",
+  Disabled: "disabled",
+} as const;
+export type ProcessorCStates2 = ClosedEnum<typeof ProcessorCStates2>;
+
+export const TurboBoost2 = {
+  Enabled: "enabled",
+  Disabled: "disabled",
+} as const;
+export type TurboBoost2 = ClosedEnum<typeof TurboBoost2>;
+
 /**
- * Expected BIOS settings, keyed by setting id
+ * Expected BIOS settings, keyed by setting id. Each value is the string 'enabled' or 'disabled'. Whether a server supports a setting is checked when the baseline is delivered
  */
-export type CreateBaselineBios2 = {};
+export type CreateBaselineBios2 = {
+  cpuVirtualization?: CpuVirtualization2 | undefined;
+  simultaneousMultithreading?: SimultaneousMultithreading2 | undefined;
+  iommu?: Iommu2 | undefined;
+  srIov?: SrIov2 | undefined;
+  processorCStates?: ProcessorCStates2 | undefined;
+  turboBoost?: TurboBoost2 | undefined;
+};
 
 export type CreateBaselineAttributes2 = {
   /**
@@ -84,7 +129,7 @@ export type CreateBaselineAttributes2 = {
    */
   raid?: CreateBaselineRaid2 | null | undefined;
   /**
-   * Expected BIOS settings, keyed by setting id
+   * Expected BIOS settings, keyed by setting id. Each value is the string 'enabled' or 'disabled'. Whether a server supports a setting is checked when the baseline is delivered
    */
   bios?: CreateBaselineBios2 | undefined;
 };
@@ -124,20 +169,113 @@ export const CreateBaselineRaid2$outboundSchema: z.ZodNativeEnum<
 > = CreateBaselineRaid2$inboundSchema;
 
 /** @internal */
+export const CpuVirtualization2$inboundSchema: z.ZodNativeEnum<
+  typeof CpuVirtualization2
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(CpuVirtualization2));
+/** @internal */
+export const CpuVirtualization2$outboundSchema: z.ZodNativeEnum<
+  typeof CpuVirtualization2
+> = CpuVirtualization2$inboundSchema;
+
+/** @internal */
+export const SimultaneousMultithreading2$inboundSchema: z.ZodNativeEnum<
+  typeof SimultaneousMultithreading2
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(SimultaneousMultithreading2)
+);
+/** @internal */
+export const SimultaneousMultithreading2$outboundSchema: z.ZodNativeEnum<
+  typeof SimultaneousMultithreading2
+> = SimultaneousMultithreading2$inboundSchema;
+
+/** @internal */
+export const Iommu2$inboundSchema: z.ZodNativeEnum<typeof Iommu2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Iommu2));
+/** @internal */
+export const Iommu2$outboundSchema: z.ZodNativeEnum<typeof Iommu2> =
+  Iommu2$inboundSchema;
+
+/** @internal */
+export const SrIov2$inboundSchema: z.ZodNativeEnum<typeof SrIov2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(SrIov2));
+/** @internal */
+export const SrIov2$outboundSchema: z.ZodNativeEnum<typeof SrIov2> =
+  SrIov2$inboundSchema;
+
+/** @internal */
+export const ProcessorCStates2$inboundSchema: z.ZodNativeEnum<
+  typeof ProcessorCStates2
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ProcessorCStates2));
+/** @internal */
+export const ProcessorCStates2$outboundSchema: z.ZodNativeEnum<
+  typeof ProcessorCStates2
+> = ProcessorCStates2$inboundSchema;
+
+/** @internal */
+export const TurboBoost2$inboundSchema: z.ZodNativeEnum<typeof TurboBoost2> =
+  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(TurboBoost2));
+/** @internal */
+export const TurboBoost2$outboundSchema: z.ZodNativeEnum<typeof TurboBoost2> =
+  TurboBoost2$inboundSchema;
+
+/** @internal */
 export const CreateBaselineBios2$inboundSchema: z.ZodType<
   CreateBaselineBios2,
   z.ZodTypeDef,
   unknown
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cpu_virtualization: CpuVirtualization2$inboundSchema.optional(),
+    simultaneous_multithreading: SimultaneousMultithreading2$inboundSchema
+      .optional(),
+    iommu: Iommu2$inboundSchema.optional(),
+    sr_iov: SrIov2$inboundSchema.optional(),
+    processor_c_states: ProcessorCStates2$inboundSchema.optional(),
+    turbo_boost: TurboBoost2$inboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "cpu_virtualization": "cpuVirtualization",
+      "simultaneous_multithreading": "simultaneousMultithreading",
+      "sr_iov": "srIov",
+      "processor_c_states": "processorCStates",
+      "turbo_boost": "turboBoost",
+    });
+  })
+);
 /** @internal */
-export type CreateBaselineBios2$Outbound = {};
+export type CreateBaselineBios2$Outbound = {
+  cpu_virtualization?: string | undefined;
+  simultaneous_multithreading?: string | undefined;
+  iommu?: string | undefined;
+  sr_iov?: string | undefined;
+  processor_c_states?: string | undefined;
+  turbo_boost?: string | undefined;
+};
 
 /** @internal */
 export const CreateBaselineBios2$outboundSchema: z.ZodType<
   CreateBaselineBios2$Outbound,
   z.ZodTypeDef,
   CreateBaselineBios2
-> = /* @__PURE__ */ lazySchema$(() => z.object({}));
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    cpuVirtualization: CpuVirtualization2$outboundSchema.optional(),
+    simultaneousMultithreading: SimultaneousMultithreading2$outboundSchema
+      .optional(),
+    iommu: Iommu2$outboundSchema.optional(),
+    srIov: SrIov2$outboundSchema.optional(),
+    processorCStates: ProcessorCStates2$outboundSchema.optional(),
+    turboBoost: TurboBoost2$outboundSchema.optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      cpuVirtualization: "cpu_virtualization",
+      simultaneousMultithreading: "simultaneous_multithreading",
+      srIov: "sr_iov",
+      processorCStates: "processor_c_states",
+      turboBoost: "turbo_boost",
+    });
+  })
+);
 
 export function createBaselineBios2ToJSON(
   createBaselineBios2: CreateBaselineBios2,

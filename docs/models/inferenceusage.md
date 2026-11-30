@@ -11,6 +11,14 @@ let value: InferenceUsage = {
     {
       model: "qwen3-30b-a3b-fp8",
       estimatedCost: "0.000599",
+      estimatedCostByMeter: {
+        input: "0.000125",
+        cachedInput: "0.000125",
+        output: "0.000125",
+      },
+      ttftMs: {
+        p50: 412,
+      },
     },
   ],
   series: [

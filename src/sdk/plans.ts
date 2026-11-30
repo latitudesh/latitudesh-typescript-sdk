@@ -31,7 +31,7 @@ export class Plans extends ClientSDK {
   async list(
     request?: operations.GetPlansRequest | undefined,
     options?: RequestOptions,
-  ): Promise<operations.GetPlansResponse> {
+  ): Promise<models.Plans> {
     return unwrapAsync(plansList(
       this,
       request,

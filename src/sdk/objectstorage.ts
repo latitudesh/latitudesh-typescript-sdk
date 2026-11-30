@@ -14,6 +14,7 @@ import { objectStorageGetStorageBucketMetrics } from "../funcs/objectStorageGetS
 import { objectStorageGetStorageBuckets } from "../funcs/objectStorageGetStorageBuckets.js";
 import { objectStorageGetStorageUsage } from "../funcs/objectStorageGetStorageUsage.js";
 import { objectStoragePatchStorageBucketLifecycleRule } from "../funcs/objectStoragePatchStorageBucketLifecycleRule.js";
+import { objectStoragePatchStorageBuckets } from "../funcs/objectStoragePatchStorageBuckets.js";
 import { objectStoragePostStorageAccessKeys } from "../funcs/objectStoragePostStorageAccessKeys.js";
 import { objectStoragePostStorageBucketLifecycleRules } from "../funcs/objectStoragePostStorageBucketLifecycleRules.js";
 import { objectStoragePostStorageBuckets } from "../funcs/objectStoragePostStorageBuckets.js";
@@ -21,6 +22,7 @@ import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 export class ObjectStorage extends ClientSDK {
   /**
@@ -41,23 +43,6 @@ export class ObjectStorage extends ClientSDK {
   }
 
   /**
-   * Create access key
-   *
-   * @remarks
-   * Creates an object storage IAM access key for a project. The secret is returned only once, in this response, and cannot be retrieved again. The provider is selected by `storage_class`: `standard` provisions the key on Wasabi and `high_performance` provisions it on VAST.
-   */
-  async postStorageAccessKeys(
-    request: operations.PostStorageAccessKeysRequest,
-    options?: RequestOptions,
-  ): Promise<operations.PostStorageAccessKeysResponse> {
-    return unwrapAsync(objectStoragePostStorageAccessKeys(
-      this,
-      request,
-      options,
-    ));
-  }
-
-  /**
    * List access keys
    *
    * @remarks
@@ -68,6 +53,23 @@ export class ObjectStorage extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.GetStorageAccessKeysResponse> {
     return unwrapAsync(objectStorageGetStorageAccessKeys(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create access key
+   *
+   * @remarks
+   * Creates an object storage IAM access key for a project. The secret is returned only once, in this response, and cannot be retrieved again. The provider is selected by `storage_class`: `standard` provisions the key on Wasabi and `high_performance` provisions it on VAST.
+   */
+  async postStorageAccessKeys(
+    request: models.ObjectStorageAccessKeyPayload,
+    options?: RequestOptions,
+  ): Promise<operations.PostStorageAccessKeysResponse> {
+    return unwrapAsync(objectStoragePostStorageAccessKeys(
       this,
       request,
       options,
@@ -117,8 +119,10 @@ export class ObjectStorage extends ClientSDK {
   async getStorageBuckets(
     request?: operations.GetStorageBucketsRequest | undefined,
     options?: RequestOptions,
-  ): Promise<models.ObjectStorages> {
-    return unwrapAsync(objectStorageGetStorageBuckets(
+  ): Promise<
+    PageIterator<operations.GetStorageBucketsResponse, { page: number }>
+  > {
+    return unwrapResultIterator(objectStorageGetStorageBuckets(
       this,
       request,
       options,
@@ -132,7 +136,7 @@ export class ObjectStorage extends ClientSDK {
    * Creates a new object storage bucket for a project.
    */
   async postStorageBuckets(
-    request: operations.PostStorageBucketsRequest,
+    request: models.ObjectStoragePayload,
     options?: RequestOptions,
   ): Promise<operations.PostStorageBucketsResponse> {
     return unwrapAsync(objectStoragePostStorageBuckets(
@@ -170,6 +174,23 @@ export class ObjectStorage extends ClientSDK {
     options?: RequestOptions,
   ): Promise<void> {
     return unwrapAsync(objectStorageDeleteStorageBuckets(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update bucket
+   *
+   * @remarks
+   * Updates versioning, locking and bucket logging settings for an object storage bucket.
+   */
+  async patchStorageBuckets(
+    request: operations.PatchStorageBucketsRequest,
+    options?: RequestOptions,
+  ): Promise<operations.PatchStorageBucketsResponse> {
+    return unwrapAsync(objectStoragePatchStorageBuckets(
       this,
       request,
       options,

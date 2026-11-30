@@ -42,7 +42,7 @@ export type CreateKubernetesClusterAttributes = {
    */
   workerPlan?: string | null | undefined;
   /**
-   * The Kubernetes version to install. Defaults to v1.34.3+rke2r1.
+   * The Kubernetes version to install. Defaults to the latest available version.
    */
   kubernetesVersion?: string | null | undefined;
   /**
@@ -57,6 +57,10 @@ export type CreateKubernetesClusterAttributes = {
    * The operating system for the nodes. Defaults to ubuntu_24_04_x64_lts.
    */
   operatingSystem?: string | null | undefined;
+  /**
+   * Operating system slug override for worker nodes. Falls back to operating_system, then to the worker plan default (auto-resolves to ubuntu24_ml_in_a_box for GPU plans).
+   */
+  workerOperatingSystem?: string | null | undefined;
 };
 
 export type CreateKubernetesClusterData = {
@@ -96,6 +100,7 @@ export const CreateKubernetesClusterAttributes$inboundSchema: z.ZodType<
     control_plane_count: z.nullable(z.number().int()).optional(),
     worker_count: z.nullable(z.number().int()).optional(),
     operating_system: z.nullable(z.string()).optional(),
+    worker_operating_system: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       "project_id": "projectId",
@@ -105,6 +110,7 @@ export const CreateKubernetesClusterAttributes$inboundSchema: z.ZodType<
       "control_plane_count": "controlPlaneCount",
       "worker_count": "workerCount",
       "operating_system": "operatingSystem",
+      "worker_operating_system": "workerOperatingSystem",
     });
   })
 );
@@ -120,6 +126,7 @@ export type CreateKubernetesClusterAttributes$Outbound = {
   control_plane_count?: number | null | undefined;
   worker_count?: number | null | undefined;
   operating_system?: string | null | undefined;
+  worker_operating_system?: string | null | undefined;
 };
 
 /** @internal */
@@ -139,6 +146,7 @@ export const CreateKubernetesClusterAttributes$outboundSchema: z.ZodType<
     controlPlaneCount: z.nullable(z.number().int()).optional(),
     workerCount: z.nullable(z.number().int()).optional(),
     operatingSystem: z.nullable(z.string()).optional(),
+    workerOperatingSystem: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       projectId: "project_id",
@@ -148,6 +156,7 @@ export const CreateKubernetesClusterAttributes$outboundSchema: z.ZodType<
       controlPlaneCount: "control_plane_count",
       workerCount: "worker_count",
       operatingSystem: "operating_system",
+      workerOperatingSystem: "worker_operating_system",
     });
   })
 );

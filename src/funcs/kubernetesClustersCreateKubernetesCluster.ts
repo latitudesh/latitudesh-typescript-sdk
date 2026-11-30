@@ -98,7 +98,7 @@ async function $do(
   const path = pathToFunc("/kubernetes_clusters")();
 
   const headers = new Headers(compactMap({
-    "Content-Type": "application/vnd.api+json",
+    "Content-Type": "application/json",
     Accept: "application/vnd.api+json",
   }));
 
