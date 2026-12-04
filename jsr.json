@@ -2,7 +2,7 @@
 
 {
   "name": "latitudesh-typescript-sdk",
-  "version": "0.9.4",
+  "version": "0.9.5",
   "exports": {
     ".": "./src/index.ts",
     "./node": "./src/node.ts",
