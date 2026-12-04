@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: c8245324-f3d7-42c7-8124-ce79579cbff5
 management:
-  docChecksum: da55aa4883af6be86a9d83b3d4cccc4d
+  docChecksum: f84bd910d238ea9423a2180e96c2f3d0
   docVersion: "2023-06-01"
-  speakeasyVersion: 1.813.1
-  generationVersion: 2.969.4
-  releaseVersion: 0.9.4
-  configChecksum: 203358471b99a942a6a5f8e18a178aca
+  speakeasyVersion: 1.813.4
+  generationVersion: 2.969.7
+  releaseVersion: 0.9.5
+  configChecksum: 658835d1c08e8b4a4497537edf27a56a
   repoURL: https://github.com/latitudesh/latitudesh-typescript-sdk.git
   installationURL: https://github.com/latitudesh/latitudesh-typescript-sdk
   published: true
 persistentEdits:
-  generation_id: ee7c02de-054d-460b-b77f-d207be5af781
-  pristine_commit_hash: e3a8ee6225aeca128a47d680cfdb07b9e09031b5
-  pristine_tree_hash: 333fed66f99fec8cbac6944d38a24cd5ea8f1d15
+  generation_id: fdfed216-50a6-4bdc-90f9-3f1cf70c2211
+  pristine_commit_hash: fffba1442c3bd30f6c17c5d26b0209194c2918fe
+  pristine_tree_hash: 4d555d2932fef6fcf8b93ef4f95b15662400d6d1
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -5406,12 +5406,12 @@ trackedFiles:
     pristine_git_object: 249e5d9837dbad499fc14718cebf96fd4875a9e8
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:770312fced84fe1ba2978fcebf29a6ad9b732c3a
-    pristine_git_object: 1b5be9330af919c7073792cc59b483eaed032fdc
+    last_write_checksum: sha1:13167fff2f5ab8c272fc087764471feabb9d5972
+    pristine_git_object: ea5649ff887aa56e387779ed6fda11260850c4fe
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:b921738f23adf35ac98ab5e485b6dafd41619c01
-    pristine_git_object: 7fb46ff5af3d69977aeaf178054cbee2b6ea0bf6
+    last_write_checksum: sha1:4f020d01d63c585db052599b164b3c030bde2d2f
+    pristine_git_object: b6c5bc8163b853091c22fca10e22987357625ad5
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:9bb7b3807363b77f27dbdb87d6d10e9605f723d6
@@ -6334,8 +6334,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:4537228e2ecc664fc6c81c332914a4d40a0bd39b
-    pristine_git_object: 33b39e4184dedcf21e458047c9a8d1be2c8da67b
+    last_write_checksum: sha1:38f0b64742107358686d31ea2e06c77b2dc11391
+    pristine_git_object: 4a1aa321b244c3afe45857ee15070729c55b2b6f
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -6410,8 +6410,8 @@ trackedFiles:
     pristine_git_object: 0955a573c2ce989d63c737410ab8cc28706d9f74
   src/mcp-server/mcp-server.ts:
     id: aabbc4ab07c1
-    last_write_checksum: sha1:039107e99cf2e718026f761d63c40f1c4e7667b6
-    pristine_git_object: e9d4ae9057fe90db5fa496869ff120a3e36b329c
+    last_write_checksum: sha1:3f033ceb176b377c237cff4b162f257e19540a72
+    pristine_git_object: 6b51b1457ae9771e5a08a9c57be98b5b98de913a
   src/mcp-server/prompts.ts:
     id: 26f3d73cbf31
     last_write_checksum: sha1:a84646a3726a008952cf59e1f0f258d8aec22ea6
@@ -6426,8 +6426,8 @@ trackedFiles:
     pristine_git_object: c25696d4c4f70e081fa5d87ad6891874c509a577
   src/mcp-server/server.ts:
     id: 2784dd48e82a
-    last_write_checksum: sha1:601c3a4b89eba43e4dc87d10be5d2861c61685de
-    pristine_git_object: 53ea8291586eff7a1ed890e6bcf09f4a7b2141e1
+    last_write_checksum: sha1:570d8ded6c756e58b97a938f9daacf8947c45448
+    pristine_git_object: 58fa6bab903d73e10261d874c77a414c9b257ac9
   src/mcp-server/shared.ts:
     id: 074e80d4be1e
     last_write_checksum: sha1:c4c1d8169a3a283584b8f13ea1533e438fe6fd69
@@ -10047,7 +10047,7 @@ examples:
         application/vnd.api+json: {"data": {"type": "out_of_band", "attributes": {"ssh_key_id": "ssh_3YjJOLMydvZ87"}}}
       responses:
         "201":
-          application/vnd.api+json: {"data": {"id": "obc_mw49QDB5qagKb", "type": "out_of_band", "attributes": {"ssh_key": {"id": "ssh_3YjJOLMydvZ87", "description": "wisozk-gislason.example", "fingerprint": "14:e2:8e:b3:9e:f5:08:31:b6:c7:43:6d:f5:1e:6d:b2"}, "created_at": "2026-01-14T15:56:58+00:00", "username": "server-1", "credentials": {"user": "donn", "password": "398ig362ci"}, "port": "2222", "access_ip": "189.1.2.0", "server_id": "sv_8NkvdyGKDeLpx", "status": "connected"}}, "meta": {}}
+          application/vnd.api+json: {"data": {"id": "obc_mw49QDB5qagKb", "type": "out_of_band", "attributes": {"ssh_key": {"id": "ssh_3YjJOLMydvZ87", "description": "wisozk-gislason.example", "fingerprint": "14:e2:8e:b3:9e:f5:08:31:b6:c7:43:6d:f5:1e:6d:b2"}, "created_at": "2026-01-14T15:56:58+00:00", "username": "sv_GnzRD5j2OM5yw", "credentials": {"user": "donn", "password": "398ig362ci"}, "port": "2222", "access_ip": "189.1.2.0", "server_id": "sv_8NkvdyGKDeLpx", "status": "connected"}}, "meta": {}}
   create-server-action:
     Created:
       parameters:
@@ -12993,7 +12993,6 @@ examples:
           application/vnd.api+json: {"data": {"id": "vm_0MoLqJZ0q57pY", "type": "virtual_machines", "attributes": {"name": "my-vm", "created_at": "2026-11-27T16:45:10+00:00", "status": "Starting", "primary_ipv4": null, "operating_system": null, "site": "SYD1024", "billing": "hourly", "user_data": null, "marketplace_app": null, "plan": {"id": "plan_W6Q2D94EqKLpr", "name": "g3.a100.small-1112", "slug": "g3-a100-small-1112"}, "specs": {"vcpu": 14, "ram": "16 GB", "storage": "150 GB", "nic": "1 x 1 Gbps", "gpu": "1 x NVIDIA H100 Tensor Core GPU"}, "tags": [], "team": {"id": "team_zgKlyMy0lWf3Na0p5o5YH1NwQ05R", "name": "3202 Team", "slug": "3202-team", "description": "3202 Team", "address": "Apt. 677 3060 Veola Stream, East Manuelamouth, IN 54109-5800", "currency": {"id": "cur_AW6Q2D9lqKLpr", "code": "BRL", "name": "Brazilian Real", "currency_id": null}, "status": "verified"}, "project": {"id": "proj_8NkvdynP1qeLp", "name": "Awesome Copper Plate n2271", "slug": "awesome-copper-plate-n2271", "description": "Practical Concrete Coat", "billing_type": "Normal", "billing_method": "Normal", "bandwidth_alert": false, "environment": null, "billing": {"subscription_id": null, "type": "Normal", "method": "Normal"}, "stats": {"databases": 0, "ip_addresses": 0, "prefixes": 0, "servers": 0, "storages": 0, "virtual_machines": 1, "vlans": 0}}, "apply_network_on_boot": false, "public_ip_type": null, "vpc": null, "locked": false}}}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Typescript SDK Changes:\n* `latitudesh.publicNetworks.getPublicNetwork()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.managedDatabases.createManagedDatabase()`: \n  *  `request.data.attributes.recovery` **Changed** (Breaking ⚠️)\n  *  `error.status[403]` **Added**\n* `latitudesh.virtualMachineRestores.get()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.virtualMachineRestores.list()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.virtualMachineRestores.listForBackup()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.virtualMachineRestores.listForVirtualMachineBackup()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.virtualMachineBackups.get()`: \n  *  `response.data.attributes.progress` **Added**\n  *  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.virtualMachineBackups.list()`: \n  *  `response.data[].attributes.progress` **Added**\n  *  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.virtualMachineBackups.listForVirtualMachine()`: \n  *  `response.data[].attributes.progress` **Added**\n  *  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.filesystemStorage.createFilesystem()`:  `error.status[503]` **Removed** (Breaking ⚠️)\n* `latitudesh.servers.reinstall()`: \n  *  `request.requestBody.data.attributes.diskLayout[].filesystem` **Changed** (Breaking ⚠️)\n* `latitudesh.servers.updateDeployConfig()`:  `response.data.attributes.bios` **Removed** (Breaking ⚠️)\n* `latitudesh.servers.getDeployConfig()`:  `response.data.attributes.bios` **Removed** (Breaking ⚠️)\n* `latitudesh.events.list()`:  `response.data[].attributes.properties` **Removed** (Breaking ⚠️)\n* `latitudesh.elasticIps.listElasticIps()`:  `response.data[].attributes` **Changed** (Breaking ⚠️)\n* `latitudesh.elasticIps.createElasticIp()`:  `response.data.attributes` **Changed** (Breaking ⚠️)\n* `latitudesh.elasticIps.getElasticIp()`:  `response.data.attributes` **Changed** (Breaking ⚠️)\n* `latitudesh.elasticIps.updateElasticIp()`:  `response.data.attributes` **Changed** (Breaking ⚠️)\n* `latitudesh.servers.create()`: \n  *  `request.data.attributes.diskLayout[].filesystem` **Changed** (Breaking ⚠️)\n  *  `response.data.attributes.vpc` **Added**\n* `latitudesh.objectStorage.getStorageBucketMetrics()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.objectStorage.patchStorageBucketLifecycleRule()`:  `request` **Changed** (Breaking ⚠️)\n* `latitudesh.objectStorage.getStorageBucketLifecycleRule()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.objectStorage.postStorageBucketLifecycleRules()`:  `request` **Changed** (Breaking ⚠️)\n* `latitudesh.teams.create()`:  `response` **Changed** (Breaking ⚠️)\n* `latitudesh.objectStorage.getStorageBucketLifecycleRules()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.objectStorage.getStorageBucket()`: \n  *  `request.extraFields[objectStorages]` **Added**\n  *  `response.data.attributes` **Changed**\n  *  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.kubernetesClusters.createKubernetesCluster()`: \n  *  `request` **Changed**\n  *  `response.data` **Changed** (Breaking ⚠️)\n* `latitudesh.objectStorage.getStorageBuckets()`: \n  *  `request` **Changed**\n  *  `response` **Changed**\n  *  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.objectStorage.getStorageAccessKeys()`:  `response.data` **Changed** (Breaking ⚠️)\n* `latitudesh.objectStorage.postStorageAccessKeys()`: \n  *  `request` **Changed**\n  *  `response.data.attributes` **Changed** (Breaking ⚠️)\n* `latitudesh.publicNetworks.destroyPublicNetwork()`:  `response.status[202]` **Added** (Breaking ⚠️)\n* `latitudesh.plans.vm.list()`:  `response.data[].attributes.regions[].available` **Removed** (Breaking ⚠️)\n* `latitudesh.publicNetworks.getPublicNetworks()`:  `error.status[403]` **Removed** (Breaking ⚠️)\n* `latitudesh.teams.get()`:  `response.data[].type` **Added**\n* `latitudesh.servers.lock()`:  `response.data.attributes.vpc` **Added**\n* `latitudesh.projects.create()`:  `response.meta` **Added**\n* `latitudesh.projects.update()`:  `response.meta` **Added**\n* `latitudesh.projects.sshKeys.postProjectSshKey()`:  `response.meta` **Added**\n* `latitudesh.sshKeys.get()`:  `response.meta` **Added**\n* `latitudesh.sshKeys.modifyProjectKey()`:  `response.meta` **Added**\n* `latitudesh.sshKeys.listAll()`:  `request` **Changed**\n* `latitudesh.sshKeys.create()`:  `response.meta` **Added**\n* `latitudesh.sshKeys.retrieve()`:  `response.meta` **Added**\n* `latitudesh.sshKeys.update()`:  `response.meta` **Added**\n* `latitudesh.plans.list()`:  `response.meta` **Added**\n* `latitudesh.kubernetesClusters.updateKubernetesCluster()`: \n  *  `request.updateKubernetesCluster` **Changed**\n* `latitudesh.kubernetesClusters.getKubernetesCluster()`:  `response.data.attributes.nodes[].version` **Added**\n* `latitudesh.objectStorage.postStorageBuckets()`: \n  *  `request` **Changed**\n  *  `response.data.attributes` **Changed**\n* `latitudesh.teamMembers.postTeamMembers()`:  `response` **Changed**\n* `latitudesh.teams.update()`:  `response` **Changed**\n* `latitudesh.inference.getInferenceEndpoints()`: **Added**\n* `latitudesh.elasticIps.deleteElasticIpBgpSession()`:  `error` **Changed**\n* `latitudesh.elasticIps.getElasticIpBgpSession()`:  `error.status[404]` **Added**\n* `latitudesh.elasticIps.createElasticIpBgpSession()`:  `error` **Changed**\n* `latitudesh.clusters.updateProjectClusterNodeGroup()`:  `error.status[409]` **Added**\n* `latitudesh.regions.fetch()`:  `response.meta` **Added**\n* `latitudesh.servers.list()`:  `response.data[].attributes.vpc` **Added**\n* `latitudesh.elasticIps.listElasticIpBgpSessions()`:  `error.status[404]` **Added**\n* `latitudesh.servers.get()`:  `response.data.attributes.vpc` **Added**\n* `latitudesh.servers.update()`:  `response.data.attributes.vpc` **Added**\n* `latitudesh.baselines(preview).createBaseline()`: \n  *  `request.data.attributes.bios` **Changed**\n* `latitudesh.inference.getInferenceUsage()`:  `response.byModel[]` **Changed**\n* `latitudesh.plans.listStorage()`:  `response.data[].attributes.regions[].pricing.Map<pricing>.year` **Added**\n* `latitudesh.servers.unlock()`:  `response.data.attributes.vpc` **Added**\n* `latitudesh.servers.scheduleDeletion()`:  `response.meta` **Added**\n* `latitudesh.apiKeys.updateApiKey()`:  `response.meta` **Added**\n* `latitudesh.apiKeys.update()`:  `response.meta` **Added**\n* `latitudesh.filesystemStorage.listFilesystems()`: \n  *  `request` **Changed**\n  *  `response.meta.stats` **Added**\n* `latitudesh.blockStorage.listVolumes()`: \n  *  `request` **Changed**\n  *  `response.meta` **Added**\n* `latitudesh.userProfile.get()`:  `response.meta` **Added**\n* `latitudesh.virtualMachines.create()`:  `response.data.attributes` **Changed**\n* `latitudesh.virtualMachines.list()`:  `response.data[].attributes` **Changed**\n* `latitudesh.virtualMachines.get()`:  `response.data.attributes` **Changed**\n* `latitudesh.virtualMachines.updateVirtualMachine()`:  `response.data.attributes` **Changed**\n* `latitudesh.apiKeys.create()`:  `response.meta` **Added**\n* `latitudesh.virtualMachineBackups.createForVirtualMachine()`:  `response.data.attributes.progress` **Added**\n* `latitudesh.virtualMachines.unlockVirtualMachine()`: **Added**\n* `latitudesh.virtualMachineBackups.create()`:  `response.data.attributes.progress` **Added**\n* `latitudesh.virtualMachines.lockVirtualMachine()`: **Added**\n* `latitudesh.virtualMachineBackups.delete()`:  `response.data.attributes.progress` **Added**\n* `latitudesh.objectStorage.patchStorageBuckets()`: **Added**\n* `latitudesh.inference.patchInferenceEndpoint()`: **Added**\n* `latitudesh.inference.deleteInferenceEndpoint()`: **Added**\n* `latitudesh.inference.getInferenceEndpoint()`: **Added**\n* `latitudesh.privateNetworks.list()`:  `response.data[].attributes.site` **Added**\n* `latitudesh.privateNetworks.create()`:  `response.data.attributes.site` **Added**\n* `latitudesh.privateNetworks.update()`:  `response.data.attributes.site` **Added**\n* `latitudesh.privateNetworks.get()`:  `response.data.attributes.site` **Added**\n* `latitudesh.privateNetworks.listAssignments()`:  `response.data[].attributes.serverId` **Added**\n* `latitudesh.privateNetworks.assign()`:  `response.data.attributes.serverId` **Added**\n* `latitudesh.managedDatabases.createManagedDatabase()`: **Deprecated**\n* `latitudesh.inference.postInferenceEndpoint()`: **Added**\n"
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json

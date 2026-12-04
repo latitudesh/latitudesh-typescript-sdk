@@ -249,7 +249,7 @@ export function createMCPServer(deps: {
 }) {
   const server = new McpServer({
     name: "Latitudesh",
-    version: "0.9.4",
+    version: "0.9.5",
   });
 
   const client = new LatitudeshCore({
